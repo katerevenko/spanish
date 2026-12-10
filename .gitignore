@@ -1,0 +1,9 @@
+# Учебники (PDF) — не храним в git
+books/
+*.pdf
+
+# Локальное
+.DS_Store
+.claude/
+.env
+.env.*
