@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок 01. Алфавит, гласные и согласные, ударение</title>
+<style>
+  :root { --fg:#1d1d1f; --muted:#6b6b70; --bg:#fff; --soft:#f4f4f6; --line:#dedee3; --accent:#b3261e; --ok:#1b7f3b; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin:0; font:17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; color:var(--fg); background:var(--bg); }
+  main { max-width: 760px; margin: 0 auto; padding: 12px 16px 80px; }
+  h1 { font-size: 1.45em; line-height:1.25; margin: 8px 0 4px; }
+  h2 { font-size: 1.2em; margin: 32px 0 8px; padding-top: 8px; border-top: 2px solid var(--line); }
+  h3 { font-size: 1.05em; margin: 20px 0 6px; }
+  p { margin: 8px 0; }
+  .muted { color: var(--muted); font-size: .92em; }
+  .es { font-style: italic; }
+  .w { font-style: italic; text-decoration: underline dotted #999; text-underline-offset: 3px; cursor: pointer; }
+  .w:active { background: #ffe9a8; }
+  .box { background: var(--soft); border-radius: 10px; padding: 10px 14px; margin: 10px 0; }
+  .nb { border-left: 4px solid var(--accent); }
+  .tablewrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 8px 0; }
+  table { border-collapse: collapse; font-size: .93em; min-width: 100%; }
+  th, td { border: 1px solid var(--line); padding: 5px 7px; vertical-align: top; text-align: left; }
+  th { background: var(--soft); }
+  td.l { font-weight: 700; white-space: nowrap; }
+  .alpha td { text-align: center; }
+  ul, ol { padding-left: 22px; }
+  li { margin: 3px 0; }
+  .plan li { margin: 1px 0; }
+  .task { background: #fafafa; border: 1px solid var(--line); border-radius: 12px; padding: 4px 14px 14px; margin: 18px 0; }
+  .task h3 { margin-top: 12px; }
+  .item { display: block; margin: 10px 0; }
+  .item .q { display: block; margin-bottom: 3px; }
+  input[type=text], textarea, select { width: 100%; font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid #c8c8ce; border-radius: 8px; background: #fff; color: var(--fg); }
+  textarea { min-height: 70px; resize: vertical; }
+  input:focus, textarea:focus, select:focus { outline: 2px solid #8ab4f8; border-color: #8ab4f8; }
+  .row { display: flex; gap: 10px; align-items: center; }
+  .row .q { flex: 0 0 auto; min-width: 7.5em; margin: 0; }
+  .row input, .row select { flex: 1 1 auto; }
+  #timer { position: sticky; top: 0; z-index: 5; background: rgba(255,255,255,.95); border-bottom: 1px solid var(--line); padding: 6px 16px; font-size: .9em; color: var(--muted); display: flex; justify-content: space-between; }
+  #timer b { color: var(--fg); font-variant-numeric: tabular-nums; }
+  button { font: inherit; font-size: 17px; padding: 12px 18px; border-radius: 10px; border: 0; background: var(--accent); color: #fff; cursor: pointer; }
+  button.secondary { background: var(--soft); color: var(--fg); border: 1px solid var(--line); font-size: 15px; padding: 8px 12px; }
+  #copyOut { margin-top: 12px; min-height: 220px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; display: none; }
+  #copyMsg { margin-top: 8px; font-weight: 600; }
+  #copyMsg.ok { color: var(--ok); }
+  .saved { color: var(--ok); font-size: .85em; }
+  a { color: #1a56c4; }
+  @media (max-width: 420px) { .row { display: block; } .row .q { margin-bottom: 3px; } }
+</style>
+</head>
+<body>
+<div id="timer"><span><a href="../../">← все уроки</a></span><span>⏱ на странице: <b id="timeVal">0:00</b></span></div>
+<main>
+
+<h1>Урок 01. Алфавит, гласные и согласные, ударение</h1>
+<p class="muted">Источники: Дышлевая, «Курс испанского языка для начинающих» (2012) — вводная фонетическая часть, с. 5–13; Дышлевая, «Gramática en uso» (2010) — Unidad 1, с. 3–8.</p>
+
+<div class="box">
+  <b>Как работать с уроком (~45 минут)</b>
+  <ol class="plan">
+    <li>Теория: алфавит, гласные, согласные, ударение — ~20 мин. Все испанские слова читайте <b>вслух</b>.</li>
+    <li>Задания 1–9 — ~25 мин. Ответы сохраняются сами (можно закрыть страницу и вернуться).</li>
+    <li>В конце нажмите «Скопировать ответы» и пришлите текст.</li>
+  </ol>
+  <p class="muted" id="ttsNote">Подсказка: на подчёркнутое пунктиром испанское слово можно нажать — браузер его произнесёт (это синтез речи телефона, не диктор: используйте как ориентир).</p>
+</div>
+
+<!-- ================= ТЕОРИЯ ================= -->
+<h2>1. Алфавит (el alfabeto)</h2>
+<p>Испанский язык — романский (иберороманский). На нём говорят в Испании, в 18 странах Латинской Америки и частично на Филиппинах. Латиноамериканские варианты отличаются произношением и лексикой; в учебниках за основу взят кастильский (европейский) вариант.</p>
+<div class="tablewrap">
+<table class="alpha">
+  <tr><th>Буква</th><th>Название</th><th>Буква</th><th>Название</th><th>Буква</th><th>Название</th></tr>
+  <tr><td>A a</td><td class="w">a</td><td>J j</td><td class="w">jota</td><td>R r</td><td class="w">erre</td></tr>
+  <tr><td>B b</td><td class="w">be</td><td>K k</td><td class="w">ka</td><td>S s</td><td class="w">ese</td></tr>
+  <tr><td>C c</td><td class="w">ce</td><td>L l</td><td class="w">ele</td><td>T t</td><td class="w">te</td></tr>
+  <tr><td>Ch ch</td><td class="w">che</td><td>Ll ll</td><td class="w">elle</td><td>U u</td><td class="w">u</td></tr>
+  <tr><td>D d</td><td class="w">de</td><td>M m</td><td class="w">eme</td><td>V v</td><td class="w">uve</td></tr>
+  <tr><td>E e</td><td class="w">e</td><td>N n</td><td class="w">ene</td><td>W w</td><td class="w">uve doble</td></tr>
+  <tr><td>F f</td><td class="w">efe</td><td>Ñ ñ</td><td class="w">eñe</td><td>X x</td><td class="w">equis</td></tr>
+  <tr><td>G g</td><td class="w">ge</td><td>O o</td><td class="w">o</td><td>Y y</td><td class="w">i griega / ye</td></tr>
+  <tr><td>H h</td><td class="w">hache</td><td>P p</td><td class="w">pe</td><td>Z z</td><td class="w">zeta</td></tr>
+  <tr><td>I i</td><td class="w">i</td><td>Q q</td><td class="w">cu</td><td></td><td></td></tr>
+</table>
+</div>
+<div class="box nb">
+  <b>NB.</b> В учебниках <b>ch</b> и <b>ll</b> даны как отдельные буквы (так было принято раньше). Сейчас Испанская королевская академия считает их сочетаниями двух букв (диграфами), но читаются они по-прежнему как один звук. Сочетание <b>rr</b> (<span class="w">erre doble</span>) тоже читается как один звук. Буквы <b>k</b> и <b>w</b> встречаются только в заимствованных словах (<span class="w">kilo</span>, <span class="w">whisky</span>).
+</div>
+
+<h2>2. Гласные (las vocales)</h2>
+<p>В испанском 5 гласных: <b>a, e, i, o, u</b>. Главное отличие от русского: испанские гласные <b>НЕ редуцируются</b> — в безударном слоге они звучат так же чётко и напряжённо, как в ударном. Русское «малако» вместо «молоко» в испанском невозможно: <span class="w">poco</span> читается [póko], а не [пóка].</p>
+<div class="tablewrap">
+<table>
+  <tr><th>Буква</th><th>Как произносится</th><th>Пример</th></tr>
+  <tr><td class="l">a</td><td>как русское ударное «а» (мама, аист)</td><td><span class="w">amar</span> [amár]</td></tr>
+  <tr><td class="l">e</td><td>как русское ударное «э», уголки губ сильно оттянуты в стороны (как в слове <i>эти</i>)</td><td><span class="w">tema</span> [téma]</td></tr>
+  <tr><td class="l">i</td><td>как русское ударное «и», уголки губ предельно оттянуты в стороны (<i>иней, ива</i>)</td><td><span class="w">pino</span> [píno]</td></tr>
+  <tr><td class="l">o</td><td>более закрытый и огубленный, чем русский ударный «о»; губы немного вытянуты вперёд (<i>оба, окорок</i>)</td><td><span class="w">hora</span> [óra]</td></tr>
+  <tr><td class="l">u</td><td>губы округлены и вытянуты вперёд сильнее, чем при «о» (<i>улей, умный</i>)</td><td><span class="w">cuna</span> [kúna]</td></tr>
+</table>
+</div>
+<p>Гласные <b>a, e, o</b> называют <i>сильными</i>, <b>i, u</b> — <i>слабыми</i>. Это пригодится в следующем уроке, когда будем разбирать дифтонги (<span class="w">bueno</span>, <span class="w">piano</span>, <span class="w">hay</span>).</p>
+
+<h2>3. Согласные (las consonantes)</h2>
+<h3>3.1. Почти как в русском</h3>
+<p><b>k</b> [k], <b>m</b> [m], <b>n</b> [n], <b>p</b> [p], <b>t</b> [t], <b>q(u)</b> [k]. Эти звуки почти не меняются в зависимости от позиции в слове и, в отличие от русских, <b>не смягчаются перед e, i</b>: <span class="w">tema</span> [téma], а не «тема» с мягким «т»; <span class="w">nena</span>, <span class="w">mismo</span>, <span class="w">tío</span>.</p>
+<p><b>q</b> всегда пишется с <b>u</b>, которая <b>не читается</b>: <span class="w">que</span> [ke], <span class="w">quien</span> [kjen], <span class="w">Quito</span> [kíto].</p>
+
+<h3>3.2. Буквы с особенностями</h3>
+<div class="tablewrap">
+<table>
+  <tr><th>Буква</th><th>Звук и как произносится</th><th>Когда</th><th>Примеры</th></tr>
+  <tr><td class="l" rowspan="2">b, v</td><td>[b] — как русское «б», но энергичнее</td><td>после паузы (в начале фразы), после m, n</td><td><span class="w">vaca</span> [báka], <span class="w">cambio</span> [kámbjo], <span class="w">un vaso</span> [umbáso]</td></tr>
+  <tr><td>[β] — нечто среднее между «б» и «в»: губы не смыкаются, а образуют щель</td><td>во всех остальных позициях</td><td><span class="w">bobo</span> [bóβo], <span class="w">vivo</span> [bíβo], <span class="w">la vista</span> [laβísta]</td></tr>
+  <tr><td colspan="4" class="muted">b и v читаются одинаково! Русского звука «в» в испанском нет. Перед b, v буква n произносится как [m]: <span class="w">invito</span> [imbíto].</td></tr>
+  <tr><td class="l" rowspan="2">c</td><td>[θ] — межзубный глухой, как в английском <i>think</i> (в Латинской Америке и на юге Испании — как русское «с»)</td><td>перед <b>e, i</b></td><td><span class="w">cine</span> [θíne], <span class="w">cena</span> [θéna]</td></tr>
+  <tr><td>[k] — как русское «к»</td><td>во всех остальных случаях: перед a, o, u и согласными</td><td><span class="w">casa</span> [kása], <span class="w">creer</span> [kreér], <span class="w">acto</span> [ákto]</td></tr>
+  <tr><td class="l">ch</td><td>[č] — как русское «ч», но твёрже и напряжённее; кончик языка упирается в нижние зубы</td><td>всегда</td><td><span class="w">muchacho</span> [mučáčo], <span class="w">chico</span> [číko]</td></tr>
+  <tr><td class="l" rowspan="2">d</td><td>[d] — как твёрдое русское «д», не смягчается перед e, i</td><td>после паузы, после n, l</td><td><span class="w">donde</span> [dónde], <span class="w">el dolor</span></td></tr>
+  <tr><td>[đ] — щелевой: кончик языка почти касается верхних резцов (в конце слова едва слышен)</td><td>во всех остальных случаях</td><td><span class="w">nada</span> [náđa], <span class="w">todo</span> [tóđo], <span class="w">Madrid</span> [mađríđ]</td></tr>
+  <tr><td class="l">f</td><td>[f] — как «ф», но нижняя губа касается нижних зубов (как английское f)</td><td>всегда</td><td><span class="w">faro</span> [fáro]</td></tr>
+  <tr><td class="l" rowspan="3">g</td><td>[g] — как русское «г»</td><td>после паузы, в начале слова (не перед e, i) и после n</td><td><span class="w">gato</span> [gáto], <span class="w">tengo</span> [téngo]</td></tr>
+  <tr><td>[x] — похож на русское «х», но глубже и шершавее (как при откашливании)</td><td>перед <b>e, i</b></td><td><span class="w">gente</span> [xénte], <span class="w">general</span> [xenerál]</td></tr>
+  <tr><td>[γ] — щелевой «г», как в быстро сказанном «Слава Богу», немного похож на украинское «г»</td><td>в потоке речи между гласными (кроме перед e, i), между согласным (кроме n) и гласным</td><td><span class="w">amigo</span> [amíγo], <span class="w">lago</span> [láγo], <span class="w">algo</span> [álγo]</td></tr>
+  <tr><td colspan="4" class="muted">Чтобы получить звук [g]/[γ] перед e, i, пишут <b>gu</b>: <span class="w">guerra</span> [géřa], <span class="w">Miguel</span> [miγél] — здесь u не читается. Если u надо прочитать, над ней ставят две точки: <span class="w">vergüenza</span>.</td></tr>
+  <tr><td class="l">h</td><td>не произносится никогда</td><td>всегда</td><td><span class="w">hablar</span> [aβlár], <span class="w">hora</span> [óra]</td></tr>
+  <tr><td class="l">j</td><td>[x] — как g перед e, i</td><td>всегда</td><td><span class="w">jefe</span> [xéfe], <span class="w">jamón</span> [xamón]</td></tr>
+  <tr><td class="l">l</td><td>[l] — мягче русского твёрдого «л», но твёрже мягкого «ль»; кончик языка касается верхних альвеол</td><td>всегда</td><td><span class="w">cola</span> [kóla], <span class="w">sol</span></td></tr>
+  <tr><td class="l">ll</td><td>[y] — похоже на русское «й»: кончик языка упирается в нижние зубы, спинка языка плотно прижата к нёбу</td><td>всегда</td><td><span class="w">calle</span> [káye], <span class="w">llamo</span> [yámo]</td></tr>
+  <tr><td class="l">ñ</td><td>[ɲ] — немного похож на русское «нь»; кончик языка упирается в нижние резцы</td><td>всегда</td><td><span class="w">niña</span> [níɲa], <span class="w">España</span></td></tr>
+  <tr><td class="l" rowspan="2">r</td><td>[r] — одноударный дрожащий: кончик языка один раз касается альвеол и отскакивает</td><td>в середине и конце слова</td><td><span class="w">oro</span> [óro], <span class="w">pero</span></td></tr>
+  <tr><td>[ř] — многоударный дрожащий, сильное раскатистое «р»</td><td>в начале слова, после n, l, s, а также всегда для <b>rr</b></td><td><span class="w">Rosa</span> [řósa], <span class="w">Enrique</span> [enříke], <span class="w">perro</span> [péřo]</td></tr>
+  <tr><td class="l" rowspan="2">s</td><td>[s] — нечто среднее между русскими «с» и «ш»</td><td>в начале слова, между гласными, перед глухими согласными</td><td><span class="w">esposo</span> [espóso], <span class="w">casa</span></td></tr>
+  <tr><td>[z] — звонкий вариант</td><td>перед звонкими согласными</td><td><span class="w">isla</span> [ízla], <span class="w">mismo</span> [mízmo]</td></tr>
+  <tr><td class="l" rowspan="2">x</td><td>[ks]</td><td>между гласными</td><td><span class="w">examen</span> [eksámen]</td></tr>
+  <tr><td>[s]</td><td>перед согласной (сейчас всё чаще и тут [ks])</td><td><span class="w">texto</span> [tésto]</td></tr>
+  <tr><td class="l" rowspan="2">y</td><td>[i] — как «и»</td><td>в союзе <i>y</i> («и») и на конце слова</td><td><span class="w">Ana y Pedro</span>, <span class="w">hoy</span></td></tr>
+  <tr><td>[y] — как «й» (= ll)</td><td>перед гласной</td><td><span class="w">mayo</span> [máyo], <span class="w">yo</span></td></tr>
+  <tr><td class="l">z</td><td>[θ] — межзубный глухой (как c перед e, i); перед звонкими согласными — звонкий [ð]</td><td>всегда</td><td><span class="w">zapato</span>, <span class="w">empezar</span> [empeθár], <span class="w">lápiz</span></td></tr>
+</table>
+</div>
+<div class="box">
+  <b>Шпаргалка: одна буква — разные звуки, один звук — разные буквы</b>
+  <ul>
+    <li>[k]: <b>ca, co, cu</b>, <b>que, qui</b>, (k) — <span class="w">casa</span>, <span class="w">queso</span>, <span class="w">kilo</span></li>
+    <li>[θ]: <b>za, zo, zu</b>, <b>ce, ci</b> — <span class="w">zapato</span>, <span class="w">cena</span>, <span class="w">cine</span></li>
+    <li>[g]/[γ]: <b>ga, go, gu</b>, <b>gue, gui</b> — <span class="w">gato</span>, <span class="w">guerra</span>, <span class="w">guitarra</span></li>
+    <li>[x]: <b>ja, jo, ju, je, ji</b>, <b>ge, gi</b> — <span class="w">jota</span>, <span class="w">gente</span>, <span class="w">gitano</span></li>
+    <li>не читаются: <b>h</b> всегда; <b>u</b> в que, qui, gue, gui</li>
+  </ul>
+</div>
+
+<h2>4. Ударение и знак ударения</h2>
+<ol>
+  <li>Слово оканчивается на <b>гласную</b> или на <b>n, s</b> → ударение на <b>предпоследний</b> слог: <span class="w">sabes</span> [SA-bes], <span class="w">pereza</span> [pe-RE-za], <span class="w">adivinas</span>, <span class="w">comen</span> [CO-men].</li>
+  <li>Слово оканчивается на <b>согласную, кроме n, s</b> → ударение на <b>последний</b> слог: <span class="w">saber</span> [sa-BER], <span class="w">ciudad</span> [ciu-DAD], <span class="w">albornoz</span>.</li>
+  <li>Если слово произносится <b>не по этим правилам</b>, ставится письменный знак ударения (´): <span class="w">balcón</span>, <span class="w">estás</span>, <span class="w">difícil</span>, <span class="w">teléfono</span>.</li>
+  <li>Иногда знак ударения различает смысл одинаково звучащих слов: <span class="w">té</span> (чай) — <span class="w">te</span> (тебе, тебя), <span class="w">sí</span> (да) — <span class="w">si</span> (если), <span class="w">él</span> (он) — <span class="w">el</span> (артикль).</li>
+</ol>
+<p class="muted">Слоги делятся так: один согласный между гласными отходит к следующему слогу (<i>ca-sa, a-mi-go</i>); ch, ll, rr не разрываются (<i>mu-cha-cho, ca-lle, pe-rro</i>). Сочетание сильной и слабой гласной (ue, ia, ai…) — один слог: <i>bue-no, pia-no</i>.</p>
+
+<!-- ================= ЗАДАНИЯ ================= -->
+<h2>Задания</h2>
+<p class="muted">Правильных ответов на странице нет — я проверю их, когда вы пришлёте ответы. Если сомневаетесь, напишите свой вариант и поставьте «?».</p>
+
+<section class="task" data-task="1" data-title="Названия букв">
+  <h3>Задание 1. Как называются эти буквы по-испански?</h3>
+  <p class="muted">Напишите название буквы (как в таблице алфавита), постарайтесь сначала вспомнить, не подглядывая.</p>
+  <label class="item row"><span class="q">1) <b>b</b></span><input type="text" data-q="1" data-label="b" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+  <label class="item row"><span class="q">2) <b>g</b></span><input type="text" data-q="2" data-label="g" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+  <label class="item row"><span class="q">3) <b>h</b></span><input type="text" data-q="3" data-label="h" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+  <label class="item row"><span class="q">4) <b>j</b></span><input type="text" data-q="4" data-label="j" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+  <label class="item row"><span class="q">5) <b>ñ</b></span><input type="text" data-q="5" data-label="ñ" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+  <label class="item row"><span class="q">6) <b>q</b></span><input type="text" data-q="6" data-label="q" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+  <label class="item row"><span class="q">7) <b>v</b></span><input type="text" data-q="7" data-label="v" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+  <label class="item row"><span class="q">8) <b>x</b></span><input type="text" data-q="8" data-label="x" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+  <label class="item row"><span class="q">9) <b>y</b></span><input type="text" data-q="9" data-label="y" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+  <label class="item row"><span class="q">10) <b>z</b></span><input type="text" data-q="10" data-label="z" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+</section>
+
+<section class="task" data-task="2" data-title="Чтение вслух">
+  <h3>Задание 2. Прочитайте вслух</h3>
+  <p class="muted">Читайте медленно, следите, чтобы безударные гласные не «съедались», а t, d, n, l не смягчались перед e, i. Каждую строку прочитайте 2 раза. Можно сверять с озвучкой, нажимая на слова.</p>
+  <p><b>а) гласные:</b> <span class="w">papa</span>, <span class="w">mano</span>, <span class="w">cantar</span>, <span class="w">Paco</span>, <span class="w">pena</span>, <span class="w">tema</span>, <span class="w">meter</span>, <span class="w">Pepe</span>, <span class="w">familia</span>, <span class="w">vivir</span>, <span class="w">mínimo</span>, <span class="w">polo</span>, <span class="w">poco</span>, <span class="w">monólogo</span>, <span class="w">nombre</span>, <span class="w">uno</span>, <span class="w">luna</span>, <span class="w">último</span>, <span class="w">mundo</span>.</p>
+  <p><b>б) b / v:</b> <span class="w">vivo</span>, <span class="w">un beso</span>, <span class="w">tabaco</span>, <span class="w">árbol</span>, <span class="w">invito</span>, <span class="w">hablar</span>, <span class="w">un vaso</span>, <span class="w">cambio</span>, <span class="w">un libro</span>, <span class="w">Cuba</span>, <span class="w">la boca</span>, <span class="w">posible</span>, <span class="w">la vez</span>.</p>
+  <p><b>в) [θ] и [k]:</b> <span class="w">casa</span>, <span class="w">cine</span>, <span class="w">que</span>, <span class="w">canal</span>, <span class="w">vecino</span>, <span class="w">caza</span>, <span class="w">cinco</span>, <span class="w">quemar</span>, <span class="w">cerveza</span>, <span class="w">Quito</span>, <span class="w">difícil</span>, <span class="w">lápiz</span>, <span class="w">plaza</span>, <span class="w">música</span>, <span class="w">oficina</span>.</p>
+  <p><b>г) ch, d, j/g:</b> <span class="w">chica</span>, <span class="w">noche</span>, <span class="w">chocolate</span>, <span class="w">dedo</span>, <span class="w">donde</span>, <span class="w">Madrid</span>, <span class="w">verdad</span>, <span class="w">gente</span>, <span class="w">jamón</span>, <span class="w">José</span>, <span class="w">mujer</span>, <span class="w">amigo</span>, <span class="w">tengo</span>, <span class="w">lago</span>, <span class="w">Miguel</span>.</p>
+  <p><b>д) пары — почувствуйте разницу:</b> <span class="w">pero — perro</span>, <span class="w">caro — carro</span>, <span class="w">coro — corro</span>; <span class="w">polo — pollo</span>, <span class="w">lama — llama</span>, <span class="w">vale — valle</span>; <span class="w">una — uña</span>, <span class="w">pena — peña</span>, <span class="w">mano — maño</span>.</p>
+  <label class="item"><span class="q">Какие звуки или слова дались труднее всего? (коротко)</span><textarea data-q="1" data-label="Трудные звуки/слова"></textarea></label>
+</section>
+
+<section class="task" data-task="3" data-title="Какой звук?">
+  <h3>Задание 3. Какой звук передаёт выделенная буква?</h3>
+  <p class="muted">Слово произносится отдельно (как будто после паузы).</p>
+  <div id="t3"></div>
+</section>
+
+<section class="task" data-task="4" data-title="Непроизносимые буквы">
+  <h3>Задание 4. Какая буква в слове не произносится?</h3>
+  <p class="muted">Напишите эту букву (если таких букв нет — напишите «нет»).</p>
+  <label class="item row"><span class="q">1) <span class="w">hablar</span></span><input type="text" data-q="1" data-label="hablar" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+  <label class="item row"><span class="q">2) <span class="w">queso</span></span><input type="text" data-q="2" data-label="queso" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+  <label class="item row"><span class="q">3) <span class="w">guitarra</span></span><input type="text" data-q="3" data-label="guitarra" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+  <label class="item row"><span class="q">4) <span class="w">ahora</span></span><input type="text" data-q="4" data-label="ahora" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+  <label class="item row"><span class="q">5) <span class="w">agua</span></span><input type="text" data-q="5" data-label="agua" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+  <label class="item row"><span class="q">6) <span class="w">vergüenza</span></span><input type="text" data-q="6" data-label="vergüenza" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+</section>
+
+<section class="task" data-task="5" data-title="Ударный слог">
+  <h3>Задание 5. Найдите ударный слог</h3>
+  <p class="muted">Напишите ударный слог. Образец: <i>pereza</i> → <b>re</b>; <i>ciudad</i> → <b>dad</b>. Определяйте по правилам из раздела 4, а не по памяти.</p>
+  <div id="t5"></div>
+</section>
+
+<section class="task" data-task="6" data-title="Зачем знак ударения">
+  <h3>Задание 6. Почему в этих словах стоит знак ударения?</h3>
+  <p class="muted">Выберите объяснение.</p>
+  <div id="t6"></div>
+</section>
+
+<section class="task" data-task="7" data-title="Догадайтесь о значении">
+  <h3>Задание 7. Прочитайте и постарайтесь догадаться, что означают эти слова</h3>
+  <p class="muted">Напишите перевод на русский.</p>
+  <div id="t7"></div>
+</section>
+
+<section class="task" data-task="8" data-title="По буквам">
+  <h3>Задание 8. Произнесите по буквам имена и фамилии</h3>
+  <p class="muted">Запишите названия букв через пробел. Образец: <i>Cruz</i> → <b>ce erre u zeta</b>. Потом произнесите вслух.</p>
+  <label class="item"><span class="q">1) Pablo Picasso</span><input type="text" data-q="1" data-label="Pablo Picasso" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+  <label class="item"><span class="q">2) Che Guevara</span><input type="text" data-q="2" data-label="Che Guevara" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+  <label class="item"><span class="q">3) Enrique Iglesias</span><input type="text" data-q="3" data-label="Enrique Iglesias" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+  <label class="item"><span class="q">4) ваше имя и фамилия латиницей</span><input type="text" data-q="4" data-label="Своё имя" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+</section>
+
+<section class="task" data-task="9" data-title="Вопросы и заметки">
+  <h3>Задание 9. Вопросы и заметки</h3>
+  <label class="item"><span class="q">Что осталось непонятным? Есть вопросы по уроку? (необязательно)</span><textarea data-q="1" data-label="Вопросы"></textarea></label>
+</section>
+
+<h2>Отправка ответов</h2>
+<p>Нажмите кнопку — в буфер обмена скопируется текст с номером урока, датой, временем на странице и всеми ответами. Вставьте его в сообщение и отправьте.</p>
+<button id="copyBtn" type="button">Скопировать ответы</button>
+<div id="copyMsg" role="status"></div>
+<textarea id="copyOut" readonly></textarea>
+<p class="muted" style="margin-top:24px">Ответы сохраняются в этом браузере автоматически <span class="saved" id="savedMark"></span>. <button class="secondary" id="resetBtn" type="button">Очистить ответы</button></p>
+
+</main>
+<script>
+(function () {
+  'use strict';
+  var LESSON = '01';
+  var TITLE = 'Алфавит, гласные и согласные, ударение';
+  var KEY = 'spanish-course:lesson-' + LESSON;
+
+  // ---------- генерация однотипных заданий ----------
+  function el(html) { var d = document.createElement('div'); d.innerHTML = html.trim(); return d.firstChild; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function selectRow(n, labelHtml, label, opts) {
+    var o = '<option value="">— выберите —</option>' + opts.map(function (x) { return '<option>' + esc(x) + '</option>'; }).join('');
+    return '<label class="item"><span class="q">' + n + ') ' + labelHtml + '</span><select data-q="' + n + '" data-label="' + esc(label) + '">' + o + '</select></label>';
+  }
+  function inputRow(n, labelHtml, label) {
+    return '<label class="item row"><span class="q">' + n + ') ' + labelHtml + '</span><input type="text" data-q="' + n + '" data-label="' + esc(label) + '" autocomplete="off" autocapitalize="off" spellcheck="false"></label>';
+  }
+  // Задание 3: слово с выделенной буквой
+  var C_OPTS = ['[k] — «к»', '[θ] — межзубный'];
+  var G_OPTS = ['[g] — «г»', '[γ] — щелевой «г»', '[x] — «х»'];
+  var t3 = [
+    ['<b>c</b>asa', 'casa (c)', C_OPTS], ['<b>c</b>ine', 'cine (c)', C_OPTS], ['<b>c</b>erveza', 'cerveza (c)', C_OPTS],
+    ['a<b>c</b>to', 'acto (c)', C_OPTS], ['<b>c</b>una', 'cuna (c)', C_OPTS], ['ha<b>c</b>e', 'hace (c)', C_OPTS],
+    ['<b>g</b>ato', 'gato (g)', G_OPTS], ['<b>g</b>ente', 'gente (g)', G_OPTS], ['ami<b>g</b>o', 'amigo (g)', G_OPTS],
+    ['ten<b>g</b>o', 'tengo (g)', G_OPTS], ['<b>g</b>eneral', 'general (g)', G_OPTS], ['la<b>g</b>o', 'lago (g)', G_OPTS],
+    ['<b>g</b>uerra', 'guerra (g)', G_OPTS], ['<b>g</b>itano', 'gitano (g)', G_OPTS]
+  ];
+  var box3 = document.getElementById('t3');
+  t3.forEach(function (r, i) { box3.appendChild(el(selectRow(i + 1, '<span class="es">' + r[0] + '</span>', r[1], r[2]))); });
+
+  // Задание 5: ударный слог
+  var t5 = ['casa', 'hablar', 'examen', 'joven', 'Madrid', 'español', 'mujer', 'trabajo', 'teléfono', 'comen', 'reloj', 'chocolate', 'papel', 'lápiz', 'naranja', 'usted'];
+  var box5 = document.getElementById('t5');
+  t5.forEach(function (w, i) { box5.appendChild(el(inputRow(i + 1, '<span class="w">' + w + '</span>', w))); });
+
+  // Задание 6: зачем знак ударения
+  var A_OPTS = [
+    'ударение на последнем слоге, хотя слово на гласную / n / s',
+    'ударение на предпоследнем слоге, хотя слово на согласную (не n, s)',
+    'ударение на третьем слоге от конца',
+    'различает значение одинаковых слов'
+  ];
+  var t6 = ['café', 'lápiz', 'autobús', 'árbol', 'teléfono', 'sí (да)', 'balcón', 'difícil'];
+  var box6 = document.getElementById('t6');
+  t6.forEach(function (w, i) { box6.appendChild(el(selectRow(i + 1, '<span class="w">' + w.replace(/ \(.*\)/, '') + '</span>' + (w.indexOf('(') > 0 ? ' (да)' : ''), w, A_OPTS))); });
+
+  // Задание 7: интернациональные слова
+  var t7 = ['metro', 'teléfono', 'sistema', 'problema', 'chaqueta', 'blusa', 'enciclopedia', 'autobús', 'mamá', 'móvil', 'museo', 'pasaporte'];
+  var box7 = document.getElementById('t7');
+  t7.forEach(function (w, i) { box7.appendChild(el(inputRow(i + 1, '<span class="w">' + w + '</span>', w))); });
+
+  // ---------- хранение ----------
+  var state;
+  try { state = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { state = {}; }
+  state.answers = state.answers || {};
+  state.seconds = state.seconds || 0;
+  var storageOk = true;
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); storageOk = true; } catch (e) { storageOk = false; }
+  }
+  function fieldId(f) { return f.closest('[data-task]').getAttribute('data-task') + '.' + f.getAttribute('data-q'); }
+  var fields = Array.prototype.slice.call(document.querySelectorAll('[data-task] [data-q]'));
+  fields.forEach(function (f) {
+    var id = fieldId(f);
+    if (state.answers[id] != null) f.value = state.answers[id];
+    var h = function () {
+      state.answers[id] = f.value; save();
+      var m = document.getElementById('savedMark'); m.textContent = storageOk ? '✓ сохранено' : '⚠ не удалось сохранить (приватный режим?)';
+    };
+    f.addEventListener('input', h); f.addEventListener('change', h);
+  });
+
+  // ---------- таймер (только когда вкладка видима) ----------
+  var timeVal = document.getElementById('timeVal');
+  function fmt(s) {
+    s = Math.floor(s); var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), ss = s % 60;
+    return (h ? h + ':' + (m < 10 ? '0' : '') : '') + m + ':' + (ss < 10 ? '0' : '') + ss;
+  }
+  function fmtLong(s) {
+    s = Math.floor(s); var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), ss = s % 60;
+    return (h ? h + ' ч ' : '') + m + ' мин ' + ss + ' с';
+  }
+  var last = Date.now();
+  function tick() {
+    var now = Date.now();
+    if (document.visibilityState === 'visible') {
+      var d = (now - last) / 1000;
+      if (d > 0 && d < 5) { state.seconds += d; save(); } // большие разрывы (сон устройства) не считаем
+    }
+    last = now;
+    timeVal.textContent = fmt(state.seconds);
+  }
+  document.addEventListener('visibilitychange', function () { last = Date.now(); if (document.visibilityState !== 'visible') save(); });
+  window.addEventListener('pagehide', save);
+  timeVal.textContent = fmt(state.seconds);
+  setInterval(tick, 1000);
+
+  // ---------- копирование ответов ----------
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function buildText() {
+    var d = new Date();
+    var lines = [
+      'Урок ' + LESSON + '. ' + TITLE,
+      'Дата: ' + pad(d.getDate()) + '.' + pad(d.getMonth() + 1) + '.' + d.getFullYear() + ', ' + pad(d.getHours()) + ':' + pad(d.getMinutes()),
+      'Время на странице: ' + fmtLong(state.seconds)
+    ];
+    Array.prototype.forEach.call(document.querySelectorAll('[data-task]'), function (sec) {
+      lines.push('');
+      lines.push('Задание ' + sec.getAttribute('data-task') + '. ' + sec.getAttribute('data-title'));
+      Array.prototype.forEach.call(sec.querySelectorAll('[data-q]'), function (f) {
+        var v = (f.value || '').trim();
+        lines.push(sec.getAttribute('data-task') + '.' + f.getAttribute('data-q') + ') ' + f.getAttribute('data-label') + ' — ' + (v ? v.replace(/\s*\n\s*/g, ' / ') : '(нет ответа)'));
+      });
+    });
+    return lines.join('\n');
+  }
+  var out = document.getElementById('copyOut'), msg = document.getElementById('copyMsg');
+  function fallback(text) {
+    out.style.display = 'block'; out.value = text;
+    out.focus(); out.select(); try { out.setSelectionRange(0, text.length); } catch (e) {}
+    var ok = false; try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    if (ok) { msg.className = 'ok'; msg.textContent = 'Скопировано ✓ Вставьте текст в сообщение.'; }
+    else { msg.className = ''; msg.textContent = 'Автоматически скопировать не получилось. Текст ниже выделен — скопируйте его вручную (долгое нажатие → «Копировать»).'; }
+  }
+  document.getElementById('copyBtn').addEventListener('click', function () {
+    tick();
+    var text = buildText();
+    out.value = text;
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () {
+        out.style.display = 'block';
+        msg.className = 'ok'; msg.textContent = 'Скопировано ✓ Вставьте текст в сообщение. Ниже — что именно скопировано.';
+      }, function () { fallback(text); });
+    } else { fallback(text); }
+  });
+  document.getElementById('resetBtn').addEventListener('click', function () {
+    if (!confirm('Удалить все ответы этого урока? Время на странице сохранится.')) return;
+    state.answers = {}; save();
+    fields.forEach(function (f) { f.value = ''; });
+  });
+
+  // ---------- озвучка (Web Speech API, если есть) ----------
+  var synth = window.speechSynthesis;
+  if (!synth || typeof SpeechSynthesisUtterance === 'undefined') {
+    var n = document.getElementById('ttsNote'); if (n) n.style.display = 'none';
+    Array.prototype.forEach.call(document.querySelectorAll('.w'), function (w) { w.className = 'es'; });
+    return;
+  }
+  var voice = null;
+  function pickVoice() {
+    var vs = synth.getVoices() || [];
+    voice = vs.filter(function (v) { return /^es[-_]ES/i.test(v.lang); })[0] || vs.filter(function (v) { return /^es/i.test(v.lang); })[0] || null;
+  }
+  pickVoice();
+  if (synth.addEventListener) synth.addEventListener('voiceschanged', pickVoice); else synth.onvoiceschanged = pickVoice;
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target.closest('.w') : null;
+    if (!t) return;
+    e.preventDefault();
+    var u = new SpeechSynthesisUtterance(t.textContent.replace(/[—\/]/g, ', '));
+    u.lang = 'es-ES'; u.rate = 0.8; if (voice) u.voice = voice;
+    synth.cancel(); synth.speak(u);
+  });
+})();
+</script>
+</body>
+</html>
