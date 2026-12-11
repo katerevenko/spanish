@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок 03. Личные местоимения, артикль, род существительных</title>
+<style>
+  :root { --fg:#1d1d1f; --muted:#6b6b70; --bg:#fff; --soft:#f4f4f6; --line:#dedee3; --accent:#b3261e; --ok:#1b7f3b; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin:0; font:17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; color:var(--fg); background:var(--bg); }
+  main { max-width: 760px; margin: 0 auto; padding: 12px 16px 80px; }
+  h1 { font-size: 1.45em; line-height:1.25; margin: 8px 0 4px; }
+  h2 { font-size: 1.2em; margin: 32px 0 8px; padding-top: 8px; border-top: 2px solid var(--line); }
+  h3 { font-size: 1.05em; margin: 20px 0 6px; }
+  p { margin: 8px 0; }
+  .muted { color: var(--muted); font-size: .92em; }
+  .es { font-style: italic; }
+  .w { font-style: italic; text-decoration: underline dotted #999; text-underline-offset: 3px; cursor: pointer; }
+  .w:active { background: #ffe9a8; }
+  .box { background: var(--soft); border-radius: 10px; padding: 10px 14px; margin: 10px 0; }
+  .nb { border-left: 4px solid var(--accent); }
+  .tablewrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 8px 0; }
+  table { border-collapse: collapse; font-size: .93em; min-width: 100%; }
+  th, td { border: 1px solid var(--line); padding: 5px 7px; vertical-align: top; text-align: left; }
+  th { background: var(--soft); }
+  td.l { font-weight: 700; white-space: nowrap; }
+  ul, ol { padding-left: 22px; }
+  li { margin: 3px 0; }
+  .plan li { margin: 1px 0; }
+  .bad { color: var(--accent); text-decoration: line-through; }
+  .good { color: var(--ok); font-weight: 700; }
+  .sample { background: #eef6ee; border-radius: 8px; padding: 6px 10px; margin: 6px 0; font-size: .95em; }
+  .task { background: #fafafa; border: 1px solid var(--line); border-radius: 12px; padding: 4px 14px 14px; margin: 18px 0; }
+  .task h3 { margin-top: 12px; }
+  .item { display: block; margin: 10px 0; }
+  .item .q { display: block; margin-bottom: 3px; }
+  input[type=text], textarea, select { width: 100%; font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid #c8c8ce; border-radius: 8px; background: #fff; color: var(--fg); }
+  textarea { min-height: 70px; resize: vertical; }
+  input:focus, textarea:focus, select:focus { outline: 2px solid #8ab4f8; border-color: #8ab4f8; }
+  .row { display: flex; gap: 10px; align-items: center; }
+  .row .q { flex: 0 0 auto; min-width: 7.5em; margin: 0; }
+  .row input, .row select { flex: 1 1 auto; }
+  #timer { position: sticky; top: 0; z-index: 5; background: rgba(255,255,255,.95); border-bottom: 1px solid var(--line); padding: 6px 16px; font-size: .9em; color: var(--muted); display: flex; justify-content: space-between; }
+  #timer b { color: var(--fg); font-variant-numeric: tabular-nums; }
+  button { font: inherit; font-size: 17px; padding: 12px 18px; border-radius: 10px; border: 0; background: var(--accent); color: #fff; cursor: pointer; }
+  button.secondary { background: var(--soft); color: var(--fg); border: 1px solid var(--line); font-size: 15px; padding: 8px 12px; }
+  #copyOut { margin-top: 12px; min-height: 220px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; display: none; }
+  #copyMsg { margin-top: 8px; font-weight: 600; }
+  #copyMsg.ok { color: var(--ok); }
+  .saved { color: var(--ok); font-size: .85em; }
+  a { color: #1a56c4; }
+  @media (max-width: 420px) { .row { display: block; } .row .q { margin-bottom: 3px; } }
+</style>
+</head>
+<body>
+<div id="timer"><span><a href="../../">← все уроки</a></span><span>⏱ на странице: <b id="timeVal">0:00</b></span></div>
+<main>
+
+<h1>Урок 03. Личные местоимения, артикль, род существительных</h1>
+<p class="muted">Источники: Дышлевая, «Курс испанского языка для начинающих» (2012) — Unidad 1, с. 21–24 (личные местоимения, артикль, род существительных); Дышлевая, «Gramática en uso» (2010) — Unidad 2, с. 9–12 (род существительных, артикль; упр. 1–2 адаптированы). Разбор урока 02 и алгоритм деления на слоги — сверх учебников.</p>
+
+<div class="box">
+  <b>Как работать с уроком (~45–50 минут)</b>
+  <ol class="plan">
+    <li>Разбор ошибок урока 02 — ~10 мин. Главное — раздел 1.1 о слогах.</li>
+    <li>Теория: личные местоимения, артикль, род существительных — ~12 мин.</li>
+    <li>Задания 1–13 — ~25 мин. У каждого задания есть <b>образец</b> (зелёная плашка). Ответы сохраняются сами: можно закрыть страницу и вернуться.</li>
+    <li>В конце нажмите «Скопировать ответы» и пришлите текст.</li>
+  </ol>
+  <p class="muted" id="ttsNote">На подчёркнутое пунктиром испанское слово можно нажать, и браузер его произнесёт (это синтез речи телефона, а не диктор). Это необязательно.</p>
+</div>
+
+<div class="box">
+  <b>Как набрать á, ñ, ü, ¿ на телефоне.</b> Включите в клавиатуре испанский язык или <b>подержите палец</b> на букве: на <i>a</i> появится <i>á</i>, на <i>n</i> — <i>ñ</i>, на <i>u</i> — <i>ú, ü</i>, на <i>?</i> — <i>¿</i>, на <i>!</i> — <i>¡</i>.
+</div>
+
+<!-- ================= РАЗБОР УРОКА 02 ================= -->
+<h2>1. Разбор урока 02</h2>
+<p>35 минут — хороший темп. Без единой ошибки: «читается ли u» (12 из 12) и интонация (12 из 12). Главная трудность — <b>деление на слоги</b>. От него зависят ударение, знак ударения и дифтонги, поэтому начнём с него. Ниже <span class="bad">так было</span> → <span class="good">так правильно</span>.</p>
+
+<h3>1.1. Как делить слово на слоги (задания 6, 9, 11, 12)</h3>
+<div class="box nb">
+  <b>Алгоритм: три шага</b>
+  <ol>
+    <li><b>Найдите гласные.</b> Соседние гласные объедините в одно «ядро», если это дифтонг:
+      <ul>
+        <li>слабая гласная (i, u, y на конце слова) <b>без знака ударения</b> рядом с любой другой гласной → <b>одно</b> ядро: <i>ia, ie, io, ua, ue, uo, ai, au, ei, eu, oi, iu, ui</i>;</li>
+        <li>две сильные (a, e, o) → <b>два</b> ядра: <i>le-o, te-a-tro</i>;</li>
+        <li>i или u <b>со знаком</b> → отдельное ядро: <i>Ma-rí-a</i>.</li>
+      </ul>
+    </li>
+    <li><b>Сколько ядер, столько слогов.</b></li>
+    <li><b>Распределите согласные</b> между ядрами:
+      <ul>
+        <li>одна согласная → в <b>следующий</b> слог: <i>a-lum-no, e-jem-plo</i>;</li>
+        <li>две → по одной в каждый слог: <i>car-ta, ven-ta-na</i>;</li>
+        <li>но <i>bl, br, cl, cr, dr, fl, fr, gl, gr, pl, pr, tr</i> и <i>ch, ll, rr</i> не разрываются: <i>li-bro, ca-ba-llo</i>;</li>
+        <li>три → две в предыдущий, одна в следующий (<i>ins-tan-te</i>), а если последние две — неразрывная пара, то одна + пара: <i>nom-bre</i>.</li>
+      </ul>
+    </li>
+  </ol>
+  <b>Проверка:</b> внутри слова слог начинается с согласной, если перед гласной есть согласная. С гласной слог начинается только в начале слова (<i>a-lum-no</i>) или сразу после другой гласной (<i>te-a-tro</i>). В русской школе делят «ка-рта», в испанском так нельзя: <i>car-ta</i>.
+</div>
+<p><b>Пример 1.</b> <span class="w">aeropuerto</span>: гласные a, e, o, ue, o. a и e — две сильные, это два ядра; ue — дифтонг, одно ядро. Ядер 5 → <b>a-e-ro-puer-to</b> (5 слогов).<br>
+<b>Пример 2.</b> <span class="w">estudiante</span>: гласные e, u, ia, e. ia — дифтонг. Ядер 4 → <b>es-tu-dian-te</b>.</p>
+
+<p><b>Задание 6:</b> <span class="bad">ca rta</span> → <span class="good">car-ta</span>, <span class="bad">no mbre</span> → <span class="good">nom-bre</span>, <span class="bad">ve nta na</span> → <span class="good">ven-ta-na</span> (две согласные делятся); <span class="bad">al um no</span> → <span class="good">a-lum-no</span>, <span class="bad">ej em plo</span> → <span class="good">e-jem-plo</span> (одна согласная уходит вперёд).</p>
+<p><b>Задание 9</b> (верно только Eu-se-bio; ma-íz разделено верно, но без знака). Правило было применено наоборот: дифтонги разорваны (<span class="bad">di an, si em, nu eve</span>), а две сильные гласные слиты (<span class="bad">leo, feo</span>). Правильно:</p>
+<p class="good" style="font-weight:400">es-tu-dian-te, gra-cias, siem-pre, es-cue-la, nue-ve, oi-go, Ma-rí-a, le-o, te-a-tro, ma-íz, U-ru-guay, cui-da-do, a-e-ro-puer-to, rui-do, fe-o.</p>
+<p><b>Задание 11</b> (верно: muy, ciudad, reír, guapo). Правильно: Dios — 1, Luis — 1, estudiáis — 3 (es-tu-diáis), limpiáis — 2 (lim-piáis), Uruguay — 3, poesía — 4 (po-e-sí-a), oigo — 2, Europa — 3 (Eu-ro-pa), aéreo — 4 (a-é-re-o), océano — 4 (o-cé-a-no), aula — 2 (au-la).</p>
+<p><b>Задание 12.</b> h не читается, поэтому в слогах её нет. В одном слоге не может быть двух гласных, если это не дифтонг.</p>
+<ul>
+  <li><span class="bad">elho mbre</span> → <span class="good">e-lom-bre</span>; <span class="bad">el ho tel</span> → <span class="good">e-lo-tel</span>; <span class="bad">mi shi jos</span> → <span class="good">mi-si-jos</span></li>
+  <li><span class="bad">unu ño</span> → <span class="good">u-na-ño</span>; <span class="bad">esu sted</span> → <span class="good">e-sus-ted</span></li>
+  <li><span class="bad">ela gua</span> → <span class="good">e-la-gua</span>; <span class="bad">uno jo</span> → <span class="good">u-no-jo</span>; <span class="bad">una bue lo</span> → <span class="good">u-na-bue-lo</span></li>
+</ul>
+
+<h3>1.2. Ударный слог (задание 10)</h3>
+<p>Нужно было написать слог <b>целиком</b>. Место ударения часто найдено верно, но вместо слога записан кусок букв. Поэтому в этом уроке ударный слог отмечается внутри всего слова заглавными буквами.</p>
+<ul>
+  <li><span class="bad">ag</span> → A-gua; <span class="bad">pa</span> → PAU-la; <span class="bad">el</span> → Ma-NUEL; <span class="bad">to</span> → es-TOY; <span class="bad">al</span> → i-GUAL (дифтонг — часть слога, его не отрывают).</li>
+  <li><span class="bad">ev</span> → NUE-vo; <span class="bad">ete</span> → SIE-te; <span class="bad">en</span> → Eu-GE-nio.</li>
+  <li>cuidado: <span class="bad">dad</span> → cui-DA-do. Слово на гласную, значит, ударение на предпоследнем слоге.</li>
+</ul>
+
+<h3>1.3. Дифтонги (задания 7 и 8)</h3>
+<p><b>Задание 7</b>, пропущенные дифтонги: aire — <b>ai</b>, hoy — <b>oy</b>, muy — <b>uy</b>, causa — <b>au</b>, viene — <b>ie</b>, estudio — <b>io</b>. Слабая гласная без знака рядом с другой гласной — это <b>всегда</b> дифтонг. y на конце слова — это гласная i.</p>
+<p><b>Задание 8</b> было сформулировано неудачно. Звук на слух определять не нужно: достаточно посмотреть, <b>какая</b> буква слабая и стоит ли она <b>до или после</b> сильной. Правильные ответы:</p>
+<div class="tablewrap">
+<table>
+  <tr><th>Слабая гласная</th><th>Звук</th><th>Дифтонг</th><th>Слова из урока 02</th></tr>
+  <tr><td>i <b>перед</b> сильной</td><td>[j] — полусогласный</td><td>восходящий</td><td>piano, nieve, novio</td></tr>
+  <tr><td>u <b>перед</b> сильной</td><td>[w] — полусогласный</td><td>восходящий</td><td>cuatro, puerta, suave</td></tr>
+  <tr><td>i (y) <b>после</b> сильной</td><td>[i̯] — полугласный</td><td>нисходящий</td><td>ley, doy, aceite</td></tr>
+  <tr><td>u <b>после</b> сильной</td><td>[u̯] — полугласный</td><td>нисходящий</td><td>jaula, deuda, flauta</td></tr>
+</table>
+</div>
+
+<h3>1.4. Знак ударения (задание 5, 7 из 16)</h3>
+<ul>
+  <li><span class="bad">melon, sofa, camion, peru</span> → <span class="good">melón, sofá, camión, Perú</span>: ударение на последнем слоге, а слово кончается на гласную или n. По правилу ударение было бы на предпоследнем, поэтому знак <b>обязателен</b>. Это самая частая ошибка.</li>
+  <li><span class="bad">estacíon</span> → <span class="good">estación</span>: в дифтонге знак ставится на <b>сильную</b> гласную (o), а не на i.</li>
+  <li><span class="bad">jóven</span> → <span class="good">joven</span>: слово на n, ударение на предпоследнем — всё по правилу, знак не нужен.</li>
+  <li><span class="bad">musica, azucar</span> → <span class="good">música, azúcar</span>: música — третий слог от конца (знак нужен всегда); azúcar — слово на r, а ударение на предпоследнем.</li>
+  <li><span class="bad">fásil</span> → <span class="good">fácil</span>: знак верно, но буква c (см. 1.7).</li>
+</ul>
+<div class="box">
+  <b>Алгоритм «нужен ли знак»</b>: (1) на что кончается слово: гласная, n, s → по правилу ударение на <b>предпоследнем</b> слоге; другая согласная → на <b>последнем</b>. (2) Где ударение на самом деле? (3) Совпало → знака нет; не совпало → знак над ударной гласной (в дифтонге — над сильной).
+</div>
+
+<h3>1.5. Звуки g и b/v (задания 2 и 4)</h3>
+<p>Главное: <b>звук зависит не от буквы, а от того, что стоит перед ней</b>. Буквы b и v читаются одинаково. В ответах v почти везде была [β], а b почти везде [b] — так не бывает.</p>
+<div class="box">
+  <b>b, v:</b> после паузы (первое слово, слово отдельно) и после m, n → [b]; во всех остальных случаях (между гласными, после l, r, s…) → [β].<br>
+  <b>g:</b> (1) после g стоит e или i? → [x]. (2) Иначе: после паузы или после n → [g]. (3) Всё остальное → [γ].
+</div>
+<ul>
+  <li>b/v: <span class="bad">[β]</span> → <span class="good">[b]</span>: vino (после паузы), un vino, invierno (после n). <span class="bad">[b]</span> → <span class="good">[β]</span>: Cuba, lobo, Isabel (между гласными), Alba (после l).</li>
+  <li>g перед e, i → <span class="good">[x]</span>: página, Argentina, elegir.</li>
+  <li>g между гласными и после l → <span class="good">[γ]</span>: agosto, agua, el gato, la guerra, alguien.</li>
+  <li>g после n → <span class="good">[g]</span>: lengua.</li>
+</ul>
+
+<h3>1.6. Буквы (задание 1, 9 из 11)</h3>
+<p>i griega, a → <span class="bad">iya</span> → <span class="good">ya</span>: «i griega» — название буквы <b>y</b>. elle, a, uve, e → <span class="bad">lave</span> → <span class="good">llave</span>: «elle» — название буквы <b>ll</b>.</p>
+
+<h3>1.7. Фразы (задание 14)</h3>
+<p><b>«Меня зовут»</b> по-испански — «я называюсь»: <i>me llamo</i>. Слова «имя» и глагола <i>es</i> здесь нет.</p>
+<div class="tablewrap">
+<table>
+  <tr><th>Кто</th><th>Форма</th><th>Пример</th></tr>
+  <tr><td>yo (я)</td><td><b>me llamo</b></td><td><span class="w">Me llamo María.</span> — Меня зовут Мария.</td></tr>
+  <tr><td>tú (ты)</td><td><b>te llamas</b></td><td><span class="w">¿Te llamas Pedro?</span> — Тебя зовут Педро?</td></tr>
+  <tr><td>él, ella, usted (он, она, Вы)</td><td><b>se llama</b></td><td><span class="w">Se llama Lucía.</span> — Её зовут Лусия. <span class="w">¿Se llama usted Ricardo?</span> — Вас зовут Рикардо?</td></tr>
+</table>
+</div>
+<p><b>«Быть из»</b> — <i>ser <b>de</b></i>: <span class="w">soy de Rusia</span> (я из России). Без <i>de</i> получается «я — Россия».</p>
+<ul>
+  <li><span class="bad">mi llamo es maria</span> → <span class="good">Me llamo María.</span></li>
+  <li><span class="bad">ella nombre es lucia</span> → <span class="good">Se llama Lucía.</span> (или Ella se llama Lucía.)</li>
+  <li><span class="bad">como le llamas karlos</span> → <span class="good">¿Cómo se llama Carlos?</span></li>
+  <li><span class="bad">usted llames ricardo</span> → <span class="good">¿Se llama usted Ricardo?</span></li>
+  <li><span class="bad">tu eres españa?</span> → <span class="good">¿Eres de España?</span></li>
+  <li><span class="bad">usted es madrid, verdad?</span> → <span class="good">Usted es de Madrid, ¿verdad?</span></li>
+  <li><span class="bad">bien, grasias</span> → <span class="good">Bien, gracias.</span>; <span class="bad">el no es frances</span> → <span class="good">Él no es francés.</span></li>
+  <li>Остальное верно по словам, но нужны знаки и заглавные: <i>¿Te llamas Pedro?</i>, <i>¡Hola! ¿Qué tal?</i>, <i>No, soy de Rusia.</i></li>
+</ul>
+<div class="box">
+  <b>Написание</b>
+  <ul>
+    <li>Звук [θ] (как английское th) пишется <b>c</b> перед e, i (<i>gracias, fácil, cinco</i>) и <b>z</b> перед a, o, u (<i>zumo, azul</i>). Буква <b>s</b> — это звук [s]. Там, где в русском слышится «с», в испанском часто стоит c: это нужно запоминать.</li>
+    <li>Звук [k]: c перед a, o, u и согласными (<i>Carlos, Cuba, clase</i>), qu перед e, i (<i>queso</i>). Буква k — только в заимствованиях (<i>kilo</i>).</li>
+    <li>¿ и ¡ ставятся в <b>начале</b> вопроса и восклицания. Имена, города и страны — с заглавной (<i>María, Madrid, Rusia</i>); национальности — со строчной (<i>rusa, francés</i>).</li>
+  </ul>
+</div>
+
+<!-- ================= ТЕОРИЯ ================= -->
+<h2>2. Личные местоимения</h2>
+<div class="tablewrap">
+<table>
+  <tr><th>Единственное число</th><th>Множественное число</th></tr>
+  <tr><td><span class="w">yo</span> — я</td><td><span class="w">nosotros</span> — мы (мужчины или смешанная группа)<br><span class="w">nosotras</span> — мы (только женщины)</td></tr>
+  <tr><td><span class="w">tú</span> — ты</td><td><span class="w">vosotros</span> — вы (мужчины или смешанная группа)<br><span class="w">vosotras</span> — вы (только женщины)</td></tr>
+  <tr><td><span class="w">él</span> — он<br><span class="w">ella</span> — она</td><td><span class="w">ellos</span> — они (мужчины или смешанная группа)<br><span class="w">ellas</span> — они (только женщины)</td></tr>
+  <tr><td><span class="w">usted</span> (Ud.) — Вы (одному человеку)</td><td><span class="w">ustedes</span> (Uds.) — Вы (нескольким людям)</td></tr>
+</table>
+</div>
+<ul>
+  <li><b>usted</b> — вежливое «Вы» одному человеку. Пишется со строчной буквы, сокращённо <b>Ud.</b> (от <i>vuestra merced</i> — «ваша милость»), но читается всегда полностью.</li>
+  <li><b>ustedes</b> — нескольким людям, с каждым из которых вы на «Вы». <b>vosotros / vosotras</b> — группе людей, с каждым из которых вы на «ты» (друзьям, родственникам). Это норма Испании; в Латинской Америке <i>vosotros</i> не употребляют, там всем говорят <i>ustedes</i>.</li>
+  <li>Если в группе есть хотя бы один мужчина, используется <b>мужской</b> род: <i>Pedro y Lucía → ellos</i>; <i>Lucía y yo</i> (я — мужчина) <i>→ nosotros</i>. Форма на <b>-as</b> — только если все в группе женщины.</li>
+  <li>Обычно местоимение <b>не говорят</b>: форма глагола и так показывает лицо. <span class="w">¿Eres médico?</span> (а не <i>¿Eres tú médico?</i>) — Ты врач? <i>usted, ustedes</i> часто сохраняют, потому что форма <i>es</i> подходит и для «он», и для «она», и для «Вы».</li>
+  <li>Местоимение нужно, чтобы <b>выделить или противопоставить</b> людей: <span class="w">Yo soy de Rusia y él es de Cuba.</span> — Я из России, а он с Кубы. (<i>y</i> — «и», «а».)</li>
+  <li>Знак ударения различает слова: <b>él</b> (он) — <b>el</b> (артикль), <b>tú</b> (ты) — <b>tu</b> (твой).</li>
+</ul>
+
+<h2>3. Артикль</h2>
+<p>Перед существительным в испанском обычно стоит артикль. Он показывает <b>род</b> и <b>число</b> существительного.</p>
+<div class="tablewrap">
+<table>
+  <tr><th></th><th>Неопределённый, ед. ч.</th><th>Неопределённый, мн. ч.</th><th>Определённый, ед. ч.</th><th>Определённый, мн. ч.</th></tr>
+  <tr><td class="l">м. р.</td><td><span class="w">un</span></td><td><span class="w">unos</span></td><td><span class="w">el</span></td><td><span class="w">los</span></td></tr>
+  <tr><td class="l">ж. р.</td><td><span class="w">una</span></td><td><span class="w">unas</span></td><td><span class="w">la</span></td><td><span class="w">las</span></td></tr>
+</table>
+</div>
+<ul>
+  <li><b>un, una</b> — «один, какой-то»: предмет упоминается впервые, или неважно, какой именно. <b>el, la</b> — «этот, тот самый»: понятно, о каком предмете речь. <b>unos, unas</b> — «какие-то, несколько». Подробно об употреблении будет позже (Unidad 12), сейчас главное — правильная <b>форма</b>.</li>
+  <li><b>de + el = del</b>, <b>a + el = al</b>: <span class="w">el libro del chico</span> — книга парня; <span class="w">al cine</span> — в кино. С <i>la</i> слияния нет: <i>de la casa, a la casa</i>. С названиями, в которые входит El, слияния тоже нет: <span class="w">Voy a El Cairo.</span> — Еду в Каир. <span class="w">Es un artículo de El País.</span> — Это статья из «Эль Паис».</li>
+  <li>Существительные <b>женского</b> рода, которые начинаются с <b>ударного</b> a или ha, в единственном числе берут артикль <b>el, un</b>: <span class="w">el agua</span> (вода), <span class="w">el alma</span> (душа), <span class="w">el hada</span> (фея). Род у них всё равно женский. Если первый слог безударный, артикль обычный: <span class="w">la abeja</span> (a-BE-ja, пчела).</li>
+</ul>
+
+<h2>4. Род существительных</h2>
+<p>Существительное бывает <b>мужского</b> или <b>женского</b> рода, и род часто не совпадает с русским: <i>el libro</i> (книга) — мужской род. От рода зависят артикль и прилагательные. Учите слова сразу с артиклем: не «libro», а «<b>el</b> libro».</p>
+<div class="tablewrap">
+<table>
+  <tr><th>Мужской род</th><th>Женский род</th></tr>
+  <tr><td>обычно на <b>-o</b>: <span class="w">el libro</span> (книга), <span class="w">el vaso</span> (стакан), <span class="w">el dinero</span> (деньги)</td><td>обычно на <b>-a</b>: <span class="w">la casa</span> (дом), <span class="w">la mesa</span> (стол), <span class="w">la palabra</span> (слово)</td></tr>
+  <tr><td>исключения на -a: <span class="w">el día</span> (день) и слова греческого происхождения на <b>-ma, -ta</b>: <span class="w">el problema</span>, <span class="w">el tema</span> (тема), <span class="w">el clima</span> (климат), <span class="w">el idioma</span> (язык), <span class="w">el mapa</span> (карта), <span class="w">el pijama</span></td><td>исключения на -o: <span class="w">la mano</span> (рука), <span class="w">la radio</span>, <span class="w">la foto</span> (= la fotografía), <span class="w">la moto</span> (= la motocicleta)</td></tr>
+  <tr><td>на <b>-aje</b>: <span class="w">el masaje</span> (массаж), <span class="w">el paisaje</span> (пейзаж)</td><td>на <b>-dad, -tad</b>: <span class="w">la ciudad</span> (город), <span class="w">la edad</span> (возраст), <span class="w">la amistad</span> (дружба)</td></tr>
+  <tr><td>на <b>-or</b>: <span class="w">el amor</span> (любовь), <span class="w">el olor</span> (запах); но <span class="w">la flor</span> (цветок)</td><td>на <b>-ción, -sión</b>: <span class="w">la canción</span> (песня), <span class="w">la profesión</span> (профессия); но <span class="w">el avión</span> (самолёт), <span class="w">el camión</span> (грузовик) — мужского рода</td></tr>
+  <tr><td>часто на <b>-e, -i, -u</b>: <span class="w">el café</span>, <span class="w">el nombre</span> (имя), <span class="w">el espíritu</span> (дух). Но бывают и женского: <span class="w">la noche</span> (ночь), <span class="w">la calle</span> (улица)</td><td></td></tr>
+  <tr><td>часто на <b>-l, -n, -r, -s</b>: <span class="w">el papel</span> (бумага), <span class="w">el pan</span> (хлеб), <span class="w">el mes</span> (месяц)</td><td>бывают и женского рода на согласную: <span class="w">la luz</span> (свет), <span class="w">la miel</span> (мёд) — их запоминают</td></tr>
+</table>
+</div>
+
+<h3>Люди: мужчина и женщина</h3>
+<p>У людей род определяется полом. Форма мужского рода — основная (так слово записано в словаре).</p>
+<div class="tablewrap">
+<table>
+  <tr><th>Правило</th><th>Мужчина</th><th>Женщина</th></tr>
+  <tr><td><b>-o → -a</b></td><td><span class="w">el chico</span> (парень), <span class="w">el maestro</span> (учитель)</td><td><span class="w">la chica</span>, <span class="w">la maestra</span></td></tr>
+  <tr><td>согласная → <b>+a</b> (-or → -ora)</td><td><span class="w">el pintor</span> (художник), <span class="w">el director</span>; <span class="w">español</span>, <span class="w">francés</span></td><td><span class="w">la pintora</span>, <span class="w">la directora</span>; <span class="w">española</span>, <span class="w">francesa</span></td></tr>
+  <tr><td><b>-e, -ista, -nte</b>: слово не меняется, меняется только артикль</td><td><span class="w">el artista</span>, <span class="w">el cantante</span> (певец)</td><td><span class="w">la artista</span>, <span class="w">la cantante</span> (певица)</td></tr>
+  <tr><td>исключения</td><td><span class="w">el jefe</span> (начальник), <span class="w">el presidente</span>, <span class="w">el actor</span></td><td><span class="w">la jefa</span>, <span class="w">la presidenta</span>, <span class="w">la actriz</span></td></tr>
+  <tr><td>разные слова</td><td><span class="w">el padre</span> (отец), <span class="w">el rey</span> (король)</td><td><span class="w">la madre</span> (мать), <span class="w">la reina</span> (королева)</td></tr>
+</table>
+</div>
+
+<!-- ================= ЗАДАНИЯ ================= -->
+<h2>Задания</h2>
+<p class="muted">Правильных ответов на странице нет: я проверю их, когда вы пришлёте ответы. Если сомневаетесь, напишите свой вариант и поставьте «?». Задания 1–6 — повторение урока 02, 7–13 — новая тема.</p>
+
+<section class="task" data-task="1" data-title="Слоги">
+  <h3>Задание 1. Разделите слово на слоги</h3>
+  <p class="muted">Пишите слоги через дефис, без пробелов. Знаки ударения сохраняйте. Действуйте по алгоритму из раздела 1.1: гласные-ядра → число слогов → согласные.</p>
+  <div class="sample">Образец: <i>naranja</i> → <b>na-ran-ja</b>; <i>bueno</i> → <b>bue-no</b>; <i>teatro</i> → <b>te-a-tro</b></div>
+  <div id="t1"></div>
+</section>
+
+<section class="task" data-task="2" data-title="Ударный слог">
+  <h3>Задание 2. Разделите слово на слоги и напишите ударный слог ЗАГЛАВНЫМИ буквами</h3>
+  <p class="muted">Знаков ударения в этих словах нет, значит, ударение стоит по правилу: слово на гласную, n, s → предпоследний слог; на другую согласную → последний. Пишите всё слово, а не один слог.</p>
+  <div class="sample">Образец: <i>familia</i> → <b>fa-MI-lia</b>; <i>Paula</i> → <b>PAU-la</b>; <i>papel</i> → <b>pa-PEL</b></div>
+  <div id="t2"></div>
+</section>
+
+<section class="task" data-task="3" data-title="Нужен ли знак ударения">
+  <h3>Задание 3. Напишите слово целиком; если нужен знак ударения — поставьте его</h3>
+  <p class="muted">Слово разбито на слоги, ударный слог написан ЗАГЛАВНЫМИ. Алгоритм — в разделе 1.4. Само слово пишите обычными буквами.</p>
+  <div class="sample">Образец: <i>bal-CON</i> → <b>balcón</b>; <i>CA-sa</i> → <b>casa</b>; <i>LA-piz</i> → <b>lápiz</b>; <i>es-ta-CION</i> → <b>estación</b></div>
+  <div id="t3"></div>
+</section>
+
+<section class="task" data-task="4" data-title="Звук слабой гласной в дифтонге">
+  <h3>Задание 4. Дифтонг выделен жирным. Какая в нём слабая гласная и где она стоит?</h3>
+  <p class="muted">Посмотрите на выделенные буквы: слабая гласная (i, y или u) стоит перед сильной (a, e, o) или после неё? Варианты ответа — таблица из раздела 1.3.</p>
+  <div class="sample">Образец: <i>b<b>ue</b>no</i> → <b>[w] — u перед сильной</b>; <i>b<b>ai</b>le</i> → <b>[i̯] — i (y) после сильной</b></div>
+  <div id="t4"></div>
+</section>
+
+<section class="task" data-task="5" data-title="Звук буквы g">
+  <h3>Задание 5. Каким звуком читается выделенная буква g?</h3>
+  <p class="muted">Слово без артикля произносится отдельно (после паузы). С артиклем — вместе с ним, как одно слово. Шаги — в разделе 1.5.</p>
+  <div class="sample">Образец: <i><b>g</b>ato</i> → <b>[g]</b>; <i><b>g</b>ente</i> → <b>[x]</b>; <i>la<b>g</b>o</i> → <b>[γ]</b></div>
+  <div id="t5"></div>
+</section>
+
+<section class="task" data-task="6" data-title="Звук букв b, v">
+  <h3>Задание 6. Каким звуком читается выделенная буква b или v?</h3>
+  <p class="muted">Смотрите не на букву, а на то, что стоит перед ней (раздел 1.5).</p>
+  <div class="sample">Образец: <i><b>v</b>aca</i> (отдельно) → <b>[b]</b>; <i>la <b>v</b>ista</i> → <b>[β]</b>; <i>hom<b>b</b>re</i> → <b>[b]</b></div>
+  <div id="t6"></div>
+</section>
+
+<section class="task" data-task="7" data-title="Замените местоимением">
+  <h3>Задание 7. Каким личным местоимением можно заменить слова?</h3>
+  <p class="muted">Раздел 2. Пишите местоимение по-испански, со знаком ударения, если он нужен.</p>
+  <div class="sample">Образец: <i>Carmen</i> → <b>ella</b>; <i>Alfonso y Rosa</i> → <b>ellos</b></div>
+  <div id="t7"></div>
+</section>
+
+<section class="task" data-task="8" data-title="Как обратиться">
+  <h3>Задание 8. Как вы обратитесь к этим людям в Испании?</h3>
+  <p class="muted">Выберите местоимение «ты / Вы / вы» (раздел 2).</p>
+  <div class="sample">Образец: <i>к сестре</i> → <b>tú</b></div>
+  <div id="t8"></div>
+</section>
+
+<section class="task" data-task="9" data-title="Род: el или la">
+  <h3>Задание 9. Определите род по окончанию и выберите артикль el или la</h3>
+  <p class="muted">Таблица — в разделе 4. Не забудьте исключения из раздела 3 (ударное a в начале слова).</p>
+  <div class="sample">Образец: <i>vaso (стакан)</i> → <b>el</b>; <i>mesa (стол)</i> → <b>la</b></div>
+  <div id="t9"></div>
+</section>
+
+<section class="task" data-task="10" data-title="Артикль un или una">
+  <h3>Задание 10. Выберите неопределённый артикль un или una</h3>
+  <p class="muted">Род людей — по полу; остальных — по окончанию (раздел 4).</p>
+  <div class="sample">Образец: <i>libro (книга)</i> → <b>un</b>; <i>chica (девушка)</i> → <b>una</b></div>
+  <div id="t10"></div>
+</section>
+
+<section class="task" data-task="11" data-title="Женский род">
+  <h3>Задание 11. Напишите, как называют женщину. С артиклем</h3>
+  <p class="muted">Таблица «Люди: мужчина и женщина» в разделе 4.</p>
+  <div class="sample">Образец: <i>el chico</i> → <b>la chica</b></div>
+  <div id="t11"></div>
+</section>
+
+<section class="task" data-task="12" data-title="del, al">
+  <h3>Задание 12. Напишите, как это пишется (слитно или раздельно)</h3>
+  <p class="muted">Раздел 3: <i>de + el, a + el</i>.</p>
+  <div class="sample">Образец: <i>de + el libro</i> → <b>del libro</b>; <i>a + la casa</i> → <b>a la casa</b></div>
+  <div id="t12"></div>
+</section>
+
+<section class="task" data-task="13" data-title="Перевод фраз">
+  <h3>Задание 13. Переведите на испанский</h3>
+  <p class="muted">Используйте таблицу <i>me llamo / te llamas / se llama</i> (раздел 1.7) и <i>ser de</i>. Ставьте ¿ ? в начале и в конце вопроса, знаки ударения, заглавные буквы в именах. Местоимение можно не писать, кроме случаев, когда противопоставляете людей. «Вы» с большой буквы — вежливое обращение к одному человеку (usted).</p>
+  <div class="sample">Образец: <i>Как тебя зовут?</i> → <b>¿Cómo te llamas?</b>; <i>Она из России.</i> → <b>Es de Rusia.</b></div>
+  <div id="t13"></div>
+</section>
+
+<section class="task" data-task="14" data-title="Вопросы и заметки">
+  <h3>Вопросы и заметки (необязательно)</h3>
+  <label class="item"><span class="q">Что осталось непонятным? Какое задание было неясным или неудобным?</span><textarea data-q="1" data-label="Вопросы"></textarea></label>
+</section>
+
+<h2>Отправка ответов</h2>
+<p>Нажмите кнопку — в буфер обмена скопируется текст с номером урока, датой, временем на странице и всеми ответами. Вставьте его в сообщение и отправьте.</p>
+<button id="copyBtn" type="button">Скопировать ответы</button>
+<div id="copyMsg" role="status"></div>
+<textarea id="copyOut" readonly></textarea>
+<p class="muted" style="margin-top:24px">Ответы сохраняются в этом браузере автоматически <span class="saved" id="savedMark"></span>. <button class="secondary" id="resetBtn" type="button">Очистить ответы</button></p>
+
+</main>
+<script>
+(function () {
+  'use strict';
+  var LESSON = '03';
+  var TITLE = 'Личные местоимения, артикль, род существительных';
+  var KEY = 'spanish-course:lesson-' + LESSON;
+
+  // ---------- генерация однотипных заданий ----------
+  function el(html) { var d = document.createElement('div'); d.innerHTML = html.trim(); return d.firstChild; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function selectRow(n, labelHtml, label, opts) {
+    var o = '<option value="">— выберите —</option>' + opts.map(function (x) { return '<option>' + esc(x) + '</option>'; }).join('');
+    return '<label class="item"><span class="q">' + n + ') ' + labelHtml + '</span><select data-q="' + n + '" data-label="' + esc(label) + '">' + o + '</select></label>';
+  }
+  function inputRow(n, labelHtml, label, wide) {
+    return '<label class="item' + (wide ? '' : ' row') + '"><span class="q">' + n + ') ' + labelHtml + '</span><input type="text" data-q="' + n + '" data-label="' + esc(label) + '" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label>';
+  }
+  // items: [labelHtml, label] или строка (тогда labelHtml = <span class="es">строка</span>)
+  function norm(it) { return typeof it === 'string' ? ['<span class="es">' + esc(it) + '</span>', it] : it; }
+  function fillInputs(id, items, wide) {
+    var box = document.getElementById(id);
+    items.forEach(function (it, i) { it = norm(it); box.appendChild(el(inputRow(i + 1, it[0], it[1], wide))); });
+  }
+  function fillSelects(id, items, opts) {
+    var box = document.getElementById(id);
+    items.forEach(function (it, i) { it = norm(it); box.appendChild(el(selectRow(i + 1, it[0], it[1], opts))); });
+  }
+  // слово с выделенными буквами: 'la <b>g</b>uerra' → подпись 'la guerra (g)'
+  function hl(html) { return ['<span class="es">' + html + '</span>', html.replace(/<\/?b>/g, '') + ' (' + (html.match(/<b>(.*?)<\/b>/) || ['', ''])[1] + ')']; }
+  // испанское слово + русский перевод: ['museo', 'музей'] → «museo (музей)»
+  function gl(p) { return ['<span class="es">' + esc(p[0]) + '</span> <span class="muted">(' + esc(p[1]) + ')</span>', p[0] + ' (' + p[1] + ')']; }
+  // русская подпись без курсива
+  function ru(s) { return [esc(s), s]; }
+
+  // Задание 1: слоги
+  fillInputs('t1', ['amistad', 'canción', 'paisaje', 'idioma', 'apellido', 'ingeniera', 'Sofía', 'sombrero', 'pregunta',
+    'leer', 'Inglaterra', 'actriz']);
+
+  // Задание 2: ударный слог заглавными
+  fillInputs('t2', ['Venezuela', 'Ecuador', 'Asturias', 'Antonio', 'Daniel', 'señora', 'ustedes', 'nosotros', 'mujer',
+    'trabajo', 'hermano', 'Gabriela']);
+
+  // Задание 3: знак ударения
+  fillInputs('t3', ['SA-ba-do', 'ma-MA', 'AR-bol', 'E-xa-men', 'VIER-nes', 'co-MER', 'por-tu-GUES', 're-SU-men',
+    'Ja-PON', 'MA-la-ga', 'TU-nel', 'pa-RED']);
+
+  // Задание 4: звук слабой гласной
+  fillSelects('t4', ['Ital<b>ia</b>', 'L<b>au</b>ra', 'v<b>ei</b>nte', 'J<b>ua</b>n', 'f<b>ue</b>go', 'b<b>oi</b>na',
+    'b<b>ie</b>n', 'n<b>eu</b>tro', 'r<b>ey</b>', 'rad<b>io</b>', 'Ed<b>ua</b>rdo', 'p<b>au</b>sa'].map(hl),
+    ['[j] — i перед сильной', '[w] — u перед сильной', '[i̯] — i (y) после сильной', '[u̯] — u после сильной']);
+
+  // Задание 5: звук g
+  fillSelects('t5', ['<b>g</b>rande', 'el <b>g</b>rupo', 'un <b>g</b>rupo', 'ha<b>g</b>o', '<b>g</b>imnasio', 'in<b>g</b>eniero',
+    'man<b>g</b>o', 'la <b>g</b>ente', 'Die<b>g</b>o', 'al<b>g</b>uno'].map(hl),
+    ['[g] — «г»', '[γ] — щелевой «г»', '[x] — «х»']);
+
+  // Задание 6: b / v
+  fillSelects('t6', ['<b>v</b>aso', 'el <b>v</b>aso', 'un <b>v</b>aso', 'no<b>v</b>io', 'som<b>b</b>ra', 'cam<b>b</b>io',
+    'el <b>v</b>erbo', 'muy <b>b</b>ien', 'en<b>v</b>iar', 'E<b>v</b>a'].map(hl),
+    ['[b] — «б»', '[β] — щелевой, губы не смыкаются']);
+
+  // Задание 7: замените местоимением
+  fillInputs('t7', ['Pedro', 'Lucía', 'Pedro y Carlos', 'Lucía y Carmen', 'Lucía, Carmen y Pedro',
+    ['<span class="es">Pedro y yo</span> (я — мужчина)', 'Pedro y yo (я — мужчина)'],
+    ['<span class="es">Lucía y yo</span> (я — женщина)', 'Lucía y yo (я — женщина)'],
+    ['<span class="es">Pedro y yo</span> (я — женщина)', 'Pedro y yo (я — женщина)'],
+    ['<span class="es">Carlos y tú</span> (ты — мужчина)', 'Carlos y tú (ты — мужчина)'],
+    ['<span class="es">Carmen y tú</span> (ты — женщина)', 'Carmen y tú (ты — женщина)'],
+    'la señora García y usted']);
+
+  // Задание 8: как обратиться
+  fillSelects('t8', ['к подруге', 'к незнакомому пожилому мужчине на улице', 'к двум друзьям (оба мужчины)', 'к трём подругам',
+    'к другу и подруге вместе', 'к группе незнакомых людей', 'к преподавателю, с которым вы на «Вы»', 'к своему брату'].map(ru),
+    ['tú', 'usted', 'vosotros', 'vosotras', 'ustedes']);
+
+  // Задание 9: el / la
+  fillSelects('t9', [['museo', 'музей'], ['playa', 'пляж'], ['verdad', 'правда'], ['lección', 'урок'], ['viaje', 'поездка'],
+    ['color', 'цвет'], ['libertad', 'свобода'], ['televisión', 'телевидение'], ['programa', 'программа'], ['planeta', 'планета'],
+    ['aula', 'аудитория, класс'], ['cuaderno', 'тетрадь'], ['lenguaje', 'язык, речь'], ['ventana', 'окно']].map(gl),
+    ['el', 'la']);
+
+  // Задание 10: un / una
+  fillSelects('t10', [['trabajo', 'работа'], ['vida', 'жизнь'], ['familia', 'семья'], ['mujer', 'женщина'], ['hijo', 'сын'],
+    ['país', 'страна'], ['pariente', 'родственник'], ['pariente', 'родственница'], ['sistema', 'система'],
+    ['dirección', 'адрес'], ['universidad', 'университет'], ['periodista', 'журналистка'], ['estudiante', 'студент'],
+    ['idea', 'идея']].map(gl),
+    ['un', 'una']);
+
+  // Задание 11: женский род
+  fillInputs('t11', ['el amigo', 'el profesor', 'el estudiante', 'el pianista', 'el hermano', 'el ingeniero', 'el doctor',
+    'el turista', 'el abuelo', 'el escritor', 'el camarero']);
+
+  // Задание 12: del / al
+  fillInputs('t12', ['de + el profesor', 'a + el chico', 'de + la ciudad', 'a + la señora', 'a + El Salvador', 'a + el hotel']);
+
+  // Задание 13: перевод
+  fillInputs('t13', ['Меня зовут Елена.', 'Как его зовут?', 'Его зовут Карлос.', 'Как Вас зовут?', 'Тебя зовут Лусия?',
+    'Он из Севильи.', 'Ты из Москвы?', 'Вы из Франции, не так ли?', 'Она не из Испании.', 'Он испанец, а она русская.'].map(ru), true);
+
+  // ---------- хранение ----------
+  var state;
+  try { state = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { state = {}; }
+  state.answers = state.answers || {};
+  state.seconds = state.seconds || 0;
+  var storageOk = true;
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); storageOk = true; } catch (e) { storageOk = false; }
+  }
+  function fieldId(f) { return f.closest('[data-task]').getAttribute('data-task') + '.' + f.getAttribute('data-q'); }
+  var fields = Array.prototype.slice.call(document.querySelectorAll('[data-task] [data-q]'));
+  fields.forEach(function (f) {
+    var id = fieldId(f);
+    if (state.answers[id] != null) f.value = state.answers[id];
+    var h = function () {
+      state.answers[id] = f.value; save();
+      var m = document.getElementById('savedMark'); m.textContent = storageOk ? '✓ сохранено' : '⚠ не удалось сохранить (приватный режим?)';
+    };
+    f.addEventListener('input', h); f.addEventListener('change', h);
+  });
+
+  // ---------- таймер (только когда вкладка видима) ----------
+  var timeVal = document.getElementById('timeVal');
+  function fmt(s) {
+    s = Math.floor(s); var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), ss = s % 60;
+    return (h ? h + ':' + (m < 10 ? '0' : '') : '') + m + ':' + (ss < 10 ? '0' : '') + ss;
+  }
+  function fmtLong(s) {
+    s = Math.floor(s); var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), ss = s % 60;
+    return (h ? h + ' ч ' : '') + m + ' мин ' + ss + ' с';
+  }
+  var last = Date.now();
+  function tick() {
+    var now = Date.now();
+    if (document.visibilityState === 'visible') {
+      var d = (now - last) / 1000;
+      if (d > 0 && d < 5) { state.seconds += d; save(); } // большие разрывы (сон устройства) не считаем
+    }
+    last = now;
+    timeVal.textContent = fmt(state.seconds);
+  }
+  document.addEventListener('visibilitychange', function () { last = Date.now(); if (document.visibilityState !== 'visible') save(); });
+  window.addEventListener('pagehide', save);
+  timeVal.textContent = fmt(state.seconds);
+  setInterval(tick, 1000);
+
+  // ---------- копирование ответов ----------
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function buildText() {
+    var d = new Date();
+    var lines = [
+      'Урок ' + LESSON + '. ' + TITLE,
+      'Дата: ' + pad(d.getDate()) + '.' + pad(d.getMonth() + 1) + '.' + d.getFullYear() + ', ' + pad(d.getHours()) + ':' + pad(d.getMinutes()),
+      'Время на странице: ' + fmtLong(state.seconds)
+    ];
+    Array.prototype.forEach.call(document.querySelectorAll('[data-task]'), function (sec) {
+      lines.push('');
+      lines.push('Задание ' + sec.getAttribute('data-task') + '. ' + sec.getAttribute('data-title'));
+      Array.prototype.forEach.call(sec.querySelectorAll('[data-q]'), function (f) {
+        var v = (f.value || '').trim();
+        lines.push(sec.getAttribute('data-task') + '.' + f.getAttribute('data-q') + ') ' + f.getAttribute('data-label') + ' — ' + (v ? v.replace(/\s*\n\s*/g, ' / ') : '(нет ответа)'));
+      });
+    });
+    return lines.join('\n');
+  }
+  var out = document.getElementById('copyOut'), msg = document.getElementById('copyMsg');
+  function fallback(text) {
+    out.style.display = 'block'; out.value = text;
+    out.focus(); out.select(); try { out.setSelectionRange(0, text.length); } catch (e) {}
+    var ok = false; try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    if (ok) { msg.className = 'ok'; msg.textContent = 'Скопировано ✓ Вставьте текст в сообщение.'; }
+    else { msg.className = ''; msg.textContent = 'Автоматически скопировать не получилось. Текст ниже выделен — скопируйте его вручную (долгое нажатие → «Копировать»).'; }
+  }
+  document.getElementById('copyBtn').addEventListener('click', function () {
+    tick();
+    var text = buildText();
+    out.value = text;
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () {
+        out.style.display = 'block';
+        msg.className = 'ok'; msg.textContent = 'Скопировано ✓ Вставьте текст в сообщение. Ниже — что именно скопировано.';
+      }, function () { fallback(text); });
+    } else { fallback(text); }
+  });
+  document.getElementById('resetBtn').addEventListener('click', function () {
+    if (!confirm('Удалить все ответы этого урока? Время на странице сохранится.')) return;
+    state.answers = {}; save();
+    fields.forEach(function (f) { f.value = ''; });
+  });
+
+  // ---------- озвучка (Web Speech API, если есть) ----------
+  var synth = window.speechSynthesis;
+  if (!synth || typeof SpeechSynthesisUtterance === 'undefined') {
+    var n = document.getElementById('ttsNote'); if (n) n.style.display = 'none';
+    Array.prototype.forEach.call(document.querySelectorAll('.w'), function (w) { w.className = 'es'; });
+    return;
+  }
+  var voice = null;
+  function pickVoice() {
+    var vs = synth.getVoices() || [];
+    voice = vs.filter(function (v) { return /^es[-_]ES/i.test(v.lang); })[0] || vs.filter(function (v) { return /^es/i.test(v.lang); })[0] || null;
+  }
+  pickVoice();
+  if (synth.addEventListener) synth.addEventListener('voiceschanged', pickVoice); else synth.onvoiceschanged = pickVoice;
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target.closest('.w') : null;
+    if (!t) return;
+    e.preventDefault();
+    var u = new SpeechSynthesisUtterance(t.textContent.replace(/[—\/]/g, ', '));
+    u.lang = 'es-ES'; u.rate = 0.8; if (voice) u.voice = voice;
+    synth.cancel(); synth.speak(u);
+  });
+})();
+</script>
+</body>
+</html>
