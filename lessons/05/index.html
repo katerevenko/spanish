@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок 05. Глагол ser; порядок слов</title>
+<style>
+  :root { --fg:#1d1d1f; --muted:#6b6b70; --bg:#fff; --soft:#f4f4f6; --line:#dedee3; --accent:#b3261e; --ok:#1b7f3b; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin:0; font:17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; color:var(--fg); background:var(--bg); }
+  main { max-width: 760px; margin: 0 auto; padding: 12px 16px 80px; }
+  h1 { font-size: 1.45em; line-height:1.25; margin: 8px 0 4px; }
+  h2 { font-size: 1.2em; margin: 32px 0 8px; padding-top: 8px; border-top: 2px solid var(--line); }
+  h3 { font-size: 1.05em; margin: 20px 0 6px; }
+  p { margin: 8px 0; }
+  .muted { color: var(--muted); font-size: .92em; }
+  .es { font-style: italic; }
+  .w { font-style: italic; text-decoration: underline dotted #999; text-underline-offset: 3px; cursor: pointer; }
+  .w:active { background: #ffe9a8; }
+  .box { background: var(--soft); border-radius: 10px; padding: 10px 14px; margin: 10px 0; }
+  .nb { border-left: 4px solid var(--accent); }
+  .tablewrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 8px 0; }
+  table { border-collapse: collapse; font-size: .93em; min-width: 100%; }
+  th, td { border: 1px solid var(--line); padding: 5px 7px; vertical-align: top; text-align: left; }
+  th { background: var(--soft); }
+  td.l { font-weight: 700; white-space: nowrap; }
+  ul, ol { padding-left: 22px; }
+  li { margin: 3px 0; }
+  .plan li { margin: 1px 0; }
+  .bad { color: var(--accent); text-decoration: line-through; }
+  .good { color: var(--ok); font-weight: 700; }
+  .sample { background: #eef6ee; border-radius: 8px; padding: 6px 10px; margin: 6px 0; font-size: .95em; }
+  .task { background: #fafafa; border: 1px solid var(--line); border-radius: 12px; padding: 4px 14px 14px; margin: 18px 0; }
+  .task h3 { margin-top: 12px; }
+  .item { display: block; margin: 10px 0; }
+  .item .q { display: block; margin-bottom: 3px; }
+  input[type=text], textarea, select { width: 100%; font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid #c8c8ce; border-radius: 8px; background: #fff; color: var(--fg); }
+  textarea { min-height: 70px; resize: vertical; }
+  input:focus, textarea:focus, select:focus { outline: 2px solid #8ab4f8; border-color: #8ab4f8; }
+  .row { display: flex; gap: 10px; align-items: center; }
+  .row .q { flex: 0 0 auto; min-width: 7.5em; margin: 0; }
+  .row input, .row select { flex: 1 1 auto; }
+  #timer { position: sticky; top: 0; z-index: 5; background: rgba(255,255,255,.95); border-bottom: 1px solid var(--line); padding: 6px 16px; font-size: .9em; color: var(--muted); display: flex; justify-content: space-between; }
+  #timer b { color: var(--fg); font-variant-numeric: tabular-nums; }
+  button { font: inherit; font-size: 17px; padding: 12px 18px; border-radius: 10px; border: 0; background: var(--accent); color: #fff; cursor: pointer; }
+  button.secondary { background: var(--soft); color: var(--fg); border: 1px solid var(--line); font-size: 15px; padding: 8px 12px; }
+  #copyOut { margin-top: 12px; min-height: 220px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; display: none; }
+  #copyMsg { margin-top: 8px; font-weight: 600; }
+  #copyMsg.ok { color: var(--ok); }
+  .saved { color: var(--ok); font-size: .85em; }
+  a { color: #1a56c4; }
+  .pct td.n, .pct th.n { text-align: right; white-space: nowrap; }
+  .lo { color: var(--accent); font-weight: 700; }
+  .hi { color: var(--ok); font-weight: 700; }
+  @media (max-width: 420px) { .row { display: block; } .row .q { margin-bottom: 3px; } }
+</style>
+</head>
+<body>
+<div id="timer"><span><a href="../../">← все уроки</a></span><span>⏱ на странице: <b id="timeVal">0:00</b></span></div>
+<main>
+
+<h1>Урок 05. Глагол ser; порядок слов</h1>
+<p class="muted">Источники: Дышлевая, «Курс испанского языка для начинающих» (2012) — Unidad 1, с. 25–29 (глагол ser, порядок слов; упр. 3–7 адаптированы); Дышлевая, «Gramática en uso» (2010) — Unidad 4, с. 23–27 (местоимения и ser, порядок слов; упр. 1–6 адаптированы), Unidad 3, с. 17–19 (национальности). Разбор урока 04 и задания на повторение — сверх учебников.</p>
+
+<div class="box">
+  <b>Как работать с уроком (~45 минут)</b>
+  <ol class="plan">
+    <li>Разбор урока 04: проценты и ошибки — ~8 мин.</li>
+    <li>Теория: глагол ser, порядок слов, профессии — ~10 мин.</li>
+    <li>Задания 1–6 (новая тема) — ~17 мин, задания 7–10 (повторение) — ~10 мин. У каждого задания есть <b>образец</b> (зелёная плашка). Ответы сохраняются сами.</li>
+    <li>В конце нажмите «Скопировать ответы» и пришлите текст.</li>
+  </ol>
+  <p class="muted" id="ttsNote">На подчёркнутое пунктиром испанское слово можно нажать, и браузер его произнесёт (это синтез речи телефона, а не диктор). Это необязательно.</p>
+</div>
+
+<div class="box">
+  <b>Как набрать á, ñ, ü, ¿ на телефоне.</b> Включите в клавиатуре испанский язык или <b>подержите палец</b> на букве: на <i>a</i> появится <i>á</i>, на <i>n</i> — <i>ñ</i>, на <i>u</i> — <i>ú, ü</i>, на <i>?</i> — <i>¿</i>, на <i>!</i> — <i>¡</i>.
+</div>
+
+<!-- ================= РАЗБОР УРОКА 04 ================= -->
+<h2>1. Разбор урока 04</h2>
+<p>53 минуты — на 8 минут дольше плана, поэтому этот урок короче. <b>Общий результат: 72 из 104 — 69 %.</b> Новая тема (задания 1–5) — 69 %, повторение (задания 6–11) — тоже 69 %. Большой шаг вперёд: <b>знак ударения — 10 из 10</b> (было 75 %), <b>del / al — 6 из 7</b> (было 33 %), дифтонги — 7 из 8.</p>
+<div class="tablewrap">
+<table class="pct">
+  <tr><th>Задание</th><th>Верно</th><th>%</th></tr>
+  <tr><td>1. Множественное число существительных</td><td class="n">11 из 14</td><td class="n">79 %</td></tr>
+  <tr><td>2. Мужской + женский</td><td class="n">5 из 6</td><td class="n">83 %</td></tr>
+  <tr><td>3. Женский род прилагательных</td><td class="n">10 из 12</td><td class="n">83 %</td></tr>
+  <tr><td>4. Национальности</td><td class="n">5 из 10</td><td class="n lo">50 %</td></tr>
+  <tr><td>5. Словосочетания</td><td class="n">5 из 10</td><td class="n lo">50 %</td></tr>
+  <tr><td>6. Слоги</td><td class="n">5 из 10</td><td class="n lo">50 %</td></tr>
+  <tr><td>7. Нужен ли знак ударения</td><td class="n">10 из 10</td><td class="n hi">100 %</td></tr>
+  <tr><td>8. Звук g, b, v</td><td class="n">4 из 10</td><td class="n lo">40 %</td></tr>
+  <tr><td>9. Звук слабой гласной</td><td class="n">7 из 8</td><td class="n">88 %</td></tr>
+  <tr><td>10. del, al</td><td class="n">6 из 7</td><td class="n">86 %</td></tr>
+  <tr><td>11. Перевод фраз</td><td class="n">4 из 7</td><td class="n">57 %</td></tr>
+  <tr><th>Всего</th><th class="n">72 из 104</th><th class="n">69 %</th></tr>
+</table>
+</div>
+<p class="muted">Как считается: ответ засчитан, если верно то, что проверяет задание. Знак ударения во множественном числе — часть проверяемой формы (задания 1 и 5). Опечатка в самой форме (intelegrnte, <i>ea</i> вместо <i>es</i>) — ошибка. В задании 4 проверялась женская форма, поэтому пропущенный знак в мужской (<i>aleman, japones</i>) отмечаю, но не снимаю. Пробелы вместо дефисов в слогах не снижают процент. Перевод считается по словам и грамматике; с ¿ ? и заглавными буквами полностью верных фраз — 0 из 7.</p>
+
+<h3>1.1. Знак ударения во множественном числе (задания 1 и 5)</h3>
+<p>В задании 7, где ударный слог был подсказан, всё верно: <i>resúmenes, órdenes</i>. А когда множественное число надо образовать самой, знак теряется. Привычка, которая поможет: <b>образовали форму — проговорите её по слогам и найдите ударный</b>.</p>
+<div class="box nb">
+  Окончание -es добавляет слог, а ударение остаётся на месте. Если оно оказалось на <b>третьем слоге от конца</b>, знак нужен всегда:
+  <i>e-XA-men → e-XÁ-me-nes</i>, <i>JO-ven → JÓ-ve-nes</i>, <i>di-FÍ-cil → di-FÍ-ci-les</i>, <i>FÁ-cil → FÁ-ci-les</i>. Знак, который уже есть (<i>árbol, día</i>), остаётся.
+</div>
+<ul>
+  <li><span class="bad">los examenes</span> → <span class="good">los exámenes</span>; <span class="bad">los arboles</span> → <span class="good">los árboles</span>; <span class="bad">las lees</span> → <span class="good">las leyes</span> (y после гласной → +es, как <i>rey → reyes</i>).</li>
+  <li><span class="bad">unos temas dificeles</span> → <span class="good">unos temas difíciles</span> (и гласная та же, что в difícil); <span class="bad">unos problemas faciles</span> → <span class="good">unos problemas fáciles</span>; <span class="bad">unas peluqueras jovenes</span> → <span class="good">unas peluqueras jóvenes</span>.</li>
+  <li><span class="bad">un triste dia — unos tristes dias</span> → <span class="good">un día triste — unos días tristes</span>: прилагательное — после существительного (так просило задание, и это обычный порядок); в <i>día</i> знак нужен всегда (dí-a).</li>
+  <li><span class="bad">un flor hermoso</span> → <span class="good">una flor hermosa — unas flores hermosas</span>: <b>flor — женского рода</b>, хотя «цветок» по-русски мужского. Опечатки: <i>promlema → problema, frores → flores</i>.</li>
+</ul>
+
+<h3>1.2. Национальности и прилагательные на -a, -e (задания 3 и 4)</h3>
+<div class="box nb">
+  Прилагательные на <b>-a</b> и <b>-e</b> по роду <b>не меняются</b> — ни профессии, ни национальности, ни качества: <i>un hombre optimista — una mujer optimista</i>, <i>él es belga — ella es belga</i>.
+</div>
+<ul>
+  <li>Пустые пункты и <span class="bad">belgicano</span>: <span class="good">sueco, sueca</span>; <span class="good">belga, belga</span>; <span class="good">estadounidense, estadounidense</span>; <span class="good">canadiense, canadiense</span>. Мужские формы были в списке над заданием — главное было найти, какая к какой стране.</li>
+  <li><span class="bad">portuges, portugesa</span> → <span class="good">portugués, portuguesa</span>: без u буквы <i>ge</i> читаются [xe]. Знак — как во <i>francés</i>, в женском роде исчезает.</li>
+  <li>В мужской форме нужен знак: <span class="bad">aleman, japones</span> → <span class="good">alemán, japonés</span>. Женские <i>alemana, japonesa</i> — верно.</li>
+  <li><span class="bad">optimisto</span> → <span class="good">optimista</span> (слова optimisto нет); <span class="bad">intelegrnte</span> → <span class="good">inteligente</span> (опечатка). <span class="bad">los padres</span> → <span class="good">los abuelos</span>: <i>los padres</i> — это родители.</li>
+</ul>
+
+<h3>1.3. Слоги (задание 6)</h3>
+<p>Одиночная согласная теперь почти везде начинает слог — это была главная ошибка урока 03. Остались другие случаи:</p>
+<ul>
+  <li><b>ll и rr не разрываются</b> — это одна буква и один звук: <span class="bad">a bur rid o</span> → <span class="good">a-bu-rri-do</span>, <span class="bad">a ma ril lo</span> → <span class="good">a-ma-ri-llo</span>.</li>
+  <li><b>Две сильные гласные (a, e, o) — два слога</b>: <span class="bad">eu ro peo</span> → <span class="good">eu-ro-pe-o</span>.</li>
+  <li><b>í, ú со знаком — отдельный слог</b>, дифтонга нет: <span class="bad">pai ses</span> → <span class="good">pa-í-ses</span>.</li>
+  <li><b>Трифтонг</b> (слабая + сильная + слабая) — один слог: <span class="bad">pa ra gu ay</span> → <span class="good">Pa-ra-guay</span>.</li>
+  <li>Пишите слоги через дефис: <i>pe-que-ño</i>.</li>
+</ul>
+
+<h3>1.4. Звуки g, b, v (задание 8)</h3>
+<p>Для буквы v три раза выбран звук буквы g: <span class="bad">un vestido [x], la vida [γ], conversación [γ]</span>. Похоже, перепутались значки. Запомните: <b>β (бета) — только для b, v</b>; <b>γ (гамма) и x — только для g</b>. В этом уроке варианты для b/v и для g даны отдельно.</p>
+<div class="tablewrap">
+<table>
+  <tr><th>Где стоит буква</th><th>b, v</th><th>g (+ a, o, u, согласная)</th></tr>
+  <tr><td>в начале после паузы, после m / n</td><td>[b] «б»</td><td>[g] «г»</td></tr>
+  <tr><td>во всех остальных случаях (между гласными, после l, r, внутри фразы)</td><td>[β] губы не смыкаются</td><td>[γ] щелевой «г»</td></tr>
+  <tr><td>перед e, i</td><td>—</td><td>[x] «х»</td></tr>
+</table>
+</div>
+<ul>
+  <li><span class="good">un vestido [b], conversación [b]</span>: после n — [b], а n звучит как m: [um bes'tiðo].</li>
+  <li><span class="good">muy bajo [β], la vida [β]</span>: b, v между гласными звуками (muy кончается на звук i).</li>
+  <li><span class="good">el gordo [γ]</span>: после l. <span class="good">alegre [γ]</span>: после g стоит r, а не e/i, поэтому [x] здесь быть не может.</li>
+</ul>
+
+<h3>1.5. Остальное (задания 9–11)</h3>
+<ul>
+  <li><span class="bad">sueco — u после сильной</span> → <span class="good">[w] — u перед сильной</span>: u стоит перед e, как в <i>bueno</i>.</li>
+  <li><span class="bad">del Cairo</span> → <span class="good">de El Cairo</span>: El в названии с заглавной, не сливается.</li>
+  <li><span class="bad">¿se llamas Perdo?</span> → <span class="good">¿Se llama usted Pedro?</span> — с usted форма «он»: <i>se llama</i>, а не <i>se llamas</i>.</li>
+  <li><span class="bad">el es de mexico y ella ea de Japón</span> → <span class="good">Él es de México y ella es de Japón.</span> <i>él</i> «он» — со знаком.</li>
+  <li><span class="bad">maria es chica elegante</span> → <span class="good">María es una chica inteligente.</span> <i>elegante</i> — «элегантная». Если у существительного есть прилагательное — нужен <i>una</i>.</li>
+  <li><span class="bad">¿es usted de Italia, no?</span> — по словам верно. Аккуратнее: <span class="good">Usted es de Italia, ¿no?</span> — хвостик <i>¿no?</i> — отдельный маленький вопрос со своими знаками.</li>
+  <li>Пишите с заглавной первое слово предложения и имена: <i>Se llama Ana. ¿Eres de Barcelona? Son italianos.</i></li>
+</ul>
+
+<!-- ================= ТЕОРИЯ ================= -->
+<h2>2. Глагол ser «быть»</h2>
+<p>В русском «быть» в настоящем времени обычно пропускают: «Елена — учительница». В испанском глагол нужен всегда: <span class="w">Elena es maestra.</span> Глагол <b>ser</b> неправильный, его формы надо запомнить:</p>
+<div class="tablewrap">
+<table>
+  <tr><th>Лицо</th><th>Единственное число</th><th></th><th>Множественное число</th><th></th></tr>
+  <tr><td>1</td><td>yo — я</td><td class="l"><span class="w">soy</span></td><td>nosotros, nosotras — мы</td><td class="l"><span class="w">somos</span></td></tr>
+  <tr><td>2</td><td>tú — ты</td><td class="l"><span class="w">eres</span></td><td>vosotros, vosotras — вы</td><td class="l"><span class="w">sois</span></td></tr>
+  <tr><td>3</td><td>él — он, ella — она, <b>usted</b> — Вы</td><td class="l"><span class="w">es</span></td><td>ellos, ellas — они, <b>ustedes</b> — Вы (мн.)</td><td class="l"><span class="w">son</span></td></tr>
+</table>
+</div>
+<ul>
+  <li><b>usted</b> и <b>ustedes</b> спрягаются как «он» и «они»: <span class="w">Usted es profesora.</span> — Вы преподаватель. <span class="w">Ustedes son de Madrid.</span> — Вы из Мадрида. В письме usted часто сокращают: <i>Ud.</i> (или <i>Vd.</i>), ustedes — <i>Uds.</i></li>
+  <li><b>Местоимение обычно не говорят</b>: по форме глагола и так понятно, кто: <span class="w">Soy estudiante.</span> — Я студентка. <span class="w">Somos rusas.</span> — Мы русские. Местоимение нужно, когда противопоставляете людей (<span class="w">Yo soy médico y ella no.</span> — Я врач, а она нет), и часто — с usted, ustedes (из вежливости).</li>
+</ul>
+<h3>Для чего ser</h3>
+<div class="tablewrap">
+<table>
+  <tr><th>Что сообщаем</th><th>Как</th><th>Пример</th></tr>
+  <tr><td>профессия, национальность</td><td>ser + существительное <b>без артикля</b></td><td><span class="w">Soy profesora.</span> <span class="w">Ana es cubana.</span></td></tr>
+  <tr><td>то же, но с прилагательным</td><td>ser + <b>un / una</b> + сущ. + прил.</td><td><span class="w">Ana es una profesora joven.</span> — Ана — молодая преподавательница.</td></tr>
+  <tr><td>качество, характер</td><td>ser + прилагательное (согласуется!)</td><td><span class="w">La casa es vieja.</span> <span class="w">Las chicas son altas.</span></td></tr>
+  <tr><td>откуда человек</td><td>ser + <b>de</b> + страна, город</td><td><span class="w">Soy de Rusia.</span> <span class="w">¿De dónde es usted?</span> — Откуда Вы?</td></tr>
+  <tr><td>«это …»</td><td><b>es</b> (ед. ч.) / <b>son</b> (мн. ч.); слово «это» не переводится</td><td><span class="w">Es un trabajo difícil.</span> — Это трудная работа. <span class="w">Son chicos alegres.</span> — Это весёлые ребята.</td></tr>
+</table>
+</div>
+<p class="muted">Во множественном числе после son артикль обычно не ставят: <i>Son chicos alegres</i> (можно и <i>unos chicos</i>). Прилагательное пока ставим после существительного.</p>
+<p><b>мой, твой, Ваш</b> (подробно — в уроке 18): <span class="w">mi</span> — мой, моя; <span class="w">tu</span> (без знака!) — твой, твоя; <span class="w">su</span> — Ваш, его, её. Во множественном числе + s: <span class="w">mis amigos</span> — мои друзья. Артикль с ними не нужен: <span class="w">Es mi casa.</span> — Это мой дом. <span class="w">Es su médico.</span> — Это Ваш врач.</p>
+
+<h2>3. Порядок слов</h2>
+<div class="tablewrap">
+<table>
+  <tr><th>Предложение</th><th>Порядок</th><th>Пример</th></tr>
+  <tr><td>утвердительное</td><td>подлежащее → глагол</td><td><span class="w">Elena es maestra.</span></td></tr>
+  <tr><td>отрицательное</td><td><b>no</b> прямо <b>перед глаголом</b></td><td><span class="w">Elena no es maestra.</span></td></tr>
+  <tr><td>вопрос без вопросительного слова</td><td><b>глагол → подлежащее</b></td><td><span class="w">¿Es Elena maestra?</span> — Елена учительница? <span class="w">¿Es usted profesor?</span> — Вы преподаватель?</td></tr>
+  <tr><td>вопрос с вопросительным словом</td><td>вопр. слово → глагол → подлежащее</td><td><span class="w">¿Quién es ella?</span> — Кто она? <span class="w">¿Qué es eso?</span> — Что это? <span class="w">¿De dónde eres?</span> — Откуда ты?</td></tr>
+</table>
+</div>
+<ul>
+  <li>Если в вопросе есть прилагательное, оно может стоять до или после подлежащего: <span class="w">¿Es nuevo el coche?</span> = <span class="w">¿Es el coche nuevo?</span> — Машина новая?</li>
+  <li>В ответе «нет» два no: первое — «нет», второе — «не»: <span class="w">¿Eres médico? — No, no soy médico.</span> — Ты врач? — Нет, я не врач.</li>
+  <li>Вопрос-хвостик «не так ли?» — <span class="w">¿no?</span> или <span class="w">¿verdad?</span> в конце, со своими знаками: <span class="w">Eres de aquí, ¿verdad?</span> — Ты отсюда, правда?</li>
+  <li>«а» в противопоставлении — <span class="w">y</span>: <span class="w">Yo soy rusa y él es español.</span> — Я русская, а он испанец.</li>
+</ul>
+
+<h2>4. Слова урока</h2>
+<p><b>Профессии</b> (К, упр. 5). Женский род — по правилам урока 03: -o → -a, -or → -ora, на -e и -ista не меняются.</p>
+<div class="tablewrap">
+<table>
+  <tr><th>Мужчина</th><th>Женщина</th><th></th></tr>
+  <tr><td><span class="w">el médico</span></td><td><span class="w">la médica</span></td><td>врач</td></tr>
+  <tr><td><span class="w">el abogado</span></td><td><span class="w">la abogada</span></td><td>адвокат</td></tr>
+  <tr><td><span class="w">el camarero</span></td><td><span class="w">la camarera</span></td><td>официант</td></tr>
+  <tr><td><span class="w">el ingeniero</span></td><td><span class="w">la ingeniera</span></td><td>инженер</td></tr>
+  <tr><td><span class="w">el obrero</span></td><td><span class="w">la obrera</span></td><td>рабочий</td></tr>
+  <tr><td><span class="w">el enfermero</span></td><td><span class="w">la enfermera</span></td><td>медбрат, медсестра</td></tr>
+  <tr><td><span class="w">el empleado</span></td><td><span class="w">la empleada</span></td><td>служащий</td></tr>
+  <tr><td><span class="w">el secretario</span></td><td><span class="w">la secretaria</span></td><td>секретарь</td></tr>
+  <tr><td><span class="w">el maestro</span></td><td><span class="w">la maestra</span></td><td>учитель (в школе)</td></tr>
+  <tr><td><span class="w">el escritor</span></td><td><span class="w">la escritora</span></td><td>писатель</td></tr>
+  <tr><td><span class="w">el pintor</span></td><td><span class="w">la pintora</span></td><td>художник</td></tr>
+  <tr><td><span class="w">el cantante</span></td><td><span class="w">la cantante</span></td><td>певец, певица</td></tr>
+  <tr><td><span class="w">el intérprete</span></td><td><span class="w">la intérprete</span></td><td>переводчик</td></tr>
+  <tr><td><span class="w">el periodista</span></td><td><span class="w">la periodista</span></td><td>журналист</td></tr>
+</table>
+</div>
+<p><b>Пары прилагательных</b> (в дополнение к списку урока 04): <span class="w">nuevo — viejo</span> (новый — старый), <span class="w">divertido — aburrido</span> (весёлый, забавный — скучный), <span class="w">trabajador — perezoso</span> (трудолюбивый — ленивый), <span class="w">bonito — feo</span> (красивый — некрасивый), <span class="w">alegre — triste</span>, <span class="w">rico — pobre</span>, <span class="w">caro — barato</span>, <span class="w">fácil — difícil</span>, <span class="w">inteligente — tonto</span>, <span class="w">joven — viejo</span>.</p>
+<p><b>Род, который легко перепутать:</b> <span class="w">la flor</span> (цветок), <span class="w">la mano</span> (рука; ж. р., хотя на -o), <span class="w">la foto</span> (фотография, сокращение от la fotografía), <span class="w">el día</span> (день; м. р., хотя на -a), <span class="w">el problema</span>, <span class="w">el tema</span>. Ещё слова: <span class="w">la historia</span> — история, <span class="w">el hijo</span> — сын, <span class="w">el novio, la novia</span> — парень, девушка (жених, невеста).</p>
+
+<!-- ================= ЗАДАНИЯ ================= -->
+<h2>Задания</h2>
+<p class="muted">Правильных ответов на странице нет: я проверю их, когда вы пришлёте ответы. Если сомневаетесь, напишите свой вариант и поставьте «?». Задания 1–6 — новая тема, 7–10 — повторение того, что вызвало трудности в уроке 04. Начинайте предложения с заглавной буквы.</p>
+
+<section class="task" data-task="1" data-title="Форма ser">
+  <h3>Задание 1. Вставьте глагол ser в нужной форме</h3>
+  <p class="muted">Раздел 2. Напишите только форму глагола. G, упр. 1.</p>
+  <div class="sample">Образец: <i>Elena ___ maestra.</i> → <b>es</b>; <i>(Yo) ___ de Rusia.</i> → <b>soy</b></div>
+  <div id="t1"></div>
+</section>
+
+<section class="task" data-task="2" data-title="Это …">
+  <h3>Задание 2. Переведите: «Это …»</h3>
+  <p class="muted">Раздел 2, строка «это …». Существительное → прилагательное после него. К, упр. 3; G, упр. 2.</p>
+  <div class="sample">Образец: <i>Это дорогая вещь.</i> → <b>Es una cosa cara.</b>; <i>Это твоя проблема.</i> → <b>Es tu problema.</b></div>
+  <div id="t2"></div>
+</section>
+
+<section class="task" data-task="3" data-title="Отрицание">
+  <h3>Задание 3. Закончите предложение: «…, а другой — нет»</h3>
+  <p class="muted">Напишите продолжение после <i>no</i>: форма ser + то же слово, согласованное с новым подлежащим. G, упр. 3.</p>
+  <div class="sample">Образец: <i>Yo soy estudiante y tú no …</i> → <b>eres estudiante</b>; <i>Tú eres bonito y ella no …</i> → <b>es bonita</b></div>
+  <div id="t3"></div>
+</section>
+
+<section class="task" data-task="4" data-title="Нет, наоборот">
+  <h3>Задание 4. Ответьте «нет» и назовите противоположное качество</h3>
+  <p class="muted">Раздел 3 (два no) и пары прилагательных в разделе 4. Следите за лицом: на <i>¿Eres…?</i> отвечают <i>soy</i>. К, упр. 4; G, упр. 5.</p>
+  <div class="sample">Образец: <i>¿Es un libro interesante?</i> → <b>No, no es interesante, es aburrido.</b>; <i>¿Eres un chico tonto?</i> → <b>No, no soy tonto, soy inteligente.</b></div>
+  <div id="t4"></div>
+</section>
+
+<section class="task" data-task="5" data-title="Вопрос">
+  <h3>Задание 5. Превратите утверждение в вопрос</h3>
+  <p class="muted">Раздел 3: сначала глагол, потом подлежащее. Не забудьте ¿ ?.</p>
+  <div class="sample">Образец: <i>Rosa es estudiante.</i> → <b>¿Es Rosa estudiante?</b></div>
+  <div id="t5"></div>
+</section>
+
+<section class="task" data-task="6" data-title="Перевод">
+  <h3>Задание 6. Переведите на испанский</h3>
+  <p class="muted">Профессии — в разделе 4. «Вы» с большой буквы — usted (форма как у «он»). Местоимение пишите, только когда противопоставляете людей. К, упр. 6.</p>
+  <div class="sample">Образец: <i>Карлос — журналист. Он скучный журналист.</i> → <b>Carlos es periodista. Es un periodista aburrido.</b></div>
+  <div id="t6"></div>
+</section>
+
+<section class="task" data-task="7" data-title="Множественное число со знаком ударения">
+  <h3>Задание 7. Составьте словосочетание и сразу поставьте его во множественное число (с unos / unas)</h3>
+  <p class="muted">Раздел 1.1. Род существительного — по уроку 03 и разделу 4. Образовав форму, проговорите её по слогам и проверьте знак ударения.</p>
+  <div class="sample">Образец: <i>origen / interesante (происхождение / интересный)</i> → <b>unos orígenes interesantes</b></div>
+  <div id="t7"></div>
+</section>
+
+<section class="task" data-task="8" data-title="Национальности">
+  <h3>Задание 8. Кто они по национальности?</h3>
+  <p class="muted">Раздел 1.2. Мужская форма: <i>holandés, noruego, croata, costarricense, irlandés, griego, japonés, alemán</i>. Согласуйте с подлежащим в роде и числе. Национальность — со строчной.</p>
+  <div class="sample">Образец: <i>Ella es de Cuba.</i> → <b>Es cubana.</b>; <i>Ellos son de Francia.</i> → <b>Son franceses.</b></div>
+  <div id="t8"></div>
+</section>
+
+<section class="task" data-task="9" data-title="Слоги">
+  <h3>Задание 9. Разделите на слоги через дефис</h3>
+  <p class="muted">Раздел 1.3: ll, rr не разрываются; две сильные гласные — два слога; í со знаком — отдельный слог; трифтонг — один слог.</p>
+  <div class="sample">Образец: <i>caballo</i> → <b>ca-ba-llo</b>; <i>teatro</i> → <b>te-a-tro</b>; <i>Raúl</i> → <b>Ra-úl</b></div>
+  <div id="t9"></div>
+</section>
+
+<section class="task" data-task="10" data-title="Звук g, b, v">
+  <h3>Задание 10. Каким звуком читается выделенная буква?</h3>
+  <p class="muted">Таблица в разделе 1.4. Пункты 1–5 — b, v; пункты 6–10 — g.</p>
+  <div class="sample">Образец: <i>un <b>b</b>arco</i> → <b>[b]</b>; <i>la <b>g</b>ata</i> → <b>[γ]</b>; <i><b>g</b>ente</i> → <b>[x]</b></div>
+  <div id="t10a"></div>
+  <div id="t10b"></div>
+</section>
+
+<section class="task" data-task="11" data-title="Вопросы и заметки">
+  <h3>Вопросы и заметки (необязательно)</h3>
+  <label class="item"><span class="q">Что осталось непонятным? Какое задание было неясным или неудобным?</span><textarea data-q="1" data-label="Вопросы"></textarea></label>
+</section>
+
+<h2>Отправка ответов</h2>
+<p>Нажмите кнопку — в буфер обмена скопируется текст с номером урока, датой, временем на странице и всеми ответами. Вставьте его в сообщение и отправьте.</p>
+<button id="copyBtn" type="button">Скопировать ответы</button>
+<div id="copyMsg" role="status"></div>
+<textarea id="copyOut" readonly></textarea>
+<p class="muted" style="margin-top:24px">Ответы сохраняются в этом браузере автоматически <span class="saved" id="savedMark"></span>. <button class="secondary" id="resetBtn" type="button">Очистить ответы</button></p>
+
+</main>
+<script>
+(function () {
+  'use strict';
+  var LESSON = '05';
+  var TITLE = 'Глагол ser; порядок слов';
+  var KEY = 'spanish-course:lesson-' + LESSON;
+
+  // ---------- генерация однотипных заданий ----------
+  function el(html) { var d = document.createElement('div'); d.innerHTML = html.trim(); return d.firstChild; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function selectRow(n, labelHtml, label, opts) {
+    var o = '<option value="">— выберите —</option>' + opts.map(function (x) { return '<option>' + esc(x) + '</option>'; }).join('');
+    return '<label class="item"><span class="q">' + n + ') ' + labelHtml + '</span><select data-q="' + n + '" data-label="' + esc(label) + '">' + o + '</select></label>';
+  }
+  function inputRow(n, labelHtml, label, wide) {
+    return '<label class="item' + (wide ? '' : ' row') + '"><span class="q">' + n + ') ' + labelHtml + '</span><input type="text" data-q="' + n + '" data-label="' + esc(label) + '" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label>';
+  }
+  // items: [labelHtml, label] или строка (тогда labelHtml = <span class="es">строка</span>)
+  function norm(it) { return typeof it === 'string' ? ['<span class="es">' + esc(it) + '</span>', it] : it; }
+  function fillInputs(id, items, wide, start) {
+    var box = document.getElementById(id);
+    items.forEach(function (it, i) { it = norm(it); box.appendChild(el(inputRow((start || 0) + i + 1, it[0], it[1], wide))); });
+  }
+  function fillSelects(id, items, opts, start) {
+    var box = document.getElementById(id);
+    items.forEach(function (it, i) { it = norm(it); box.appendChild(el(selectRow((start || 0) + i + 1, it[0], it[1], opts))); });
+  }
+  // слово с выделенными буквами: 'la <b>g</b>uerra' → подпись 'la guerra (g)'
+  function hl(html) { return ['<span class="es">' + html + '</span>', html.replace(/<\/?b>/g, '') + ' (' + (html.match(/<b>(.*?)<\/b>/) || ['', ''])[1] + ')']; }
+  // испанское слово + русский перевод: ['museo', 'музей'] → «museo (музей)»
+  function gl(p) { return ['<span class="es">' + esc(p[0]) + '</span> <span class="muted">(' + esc(p[1]) + ')</span>', p[0] + ' (' + p[1] + ')']; }
+  // русская подпись без курсива
+  function ru(s) { return [esc(s), s]; }
+
+  // Задание 1: форма ser
+  fillInputs('t1', ['(Yo) ___ alegre.', 'Moscú ___ grande.', '(Tú) ___ ruso.', '(Nosotros) no ___ estudiantes.',
+    'Las ciudades ___ grandes.', 'Usted ___ español.', 'Cristina y Mercedes ___ chicas bonitas.', '¿___ (vosotros) rusos?',
+    '¿___ usted maestro?', 'Mis amigos no ___ ingenieros.', '(Tú) ___ secretaria.', '¿___ ustedes de Madrid?']);
+
+  // Задание 2: «Это …»
+  fillInputs('t2', ['Это скучная история.', 'Это трудная проблема.', 'Это хорошие фотографии.', 'Это интересная тема.',
+    'Это грустные студенты.', 'Это дешёвая машина.', 'Это мой сын.', 'Это красивый город.'].map(ru), true);
+
+  // Задание 3: отрицание
+  fillInputs('t3', ['Yo soy rusa y él no …', 'Ellos son amigos y ella no …', 'José es aburrido y Paula no …',
+    'Yo soy maestro y ellas no …', 'Anita es joven y ellas no …', 'Usted es triste y vosotros no …',
+    'Ellos son novios y nosotros no …', 'Mi hijo es pequeño y mis hijas no …'], true);
+
+  // Задание 4: «нет» + противоположное качество
+  fillInputs('t4', ['¿Es una chica triste?', '¿Es un coche viejo?', '¿Es un problema fácil?', '¿Eres un hombre rico?',
+    '¿Soy una chica tonta?', '¿Son profesores viejos?', '¿Es usted perezoso?', '¿Es una casa barata?'], true);
+
+  // Задание 5: вопрос
+  fillInputs('t5', ['Pablo es médico.', 'El hotel es caro.', 'Tú eres de Valencia.', 'Usted es argentina.',
+    'Ellos son camareros.', 'El libro es interesante.'], true);
+
+  // Задание 6: перевод
+  fillInputs('t6', ['Я переводчица. Я хорошая переводчица.', 'Ты писатель? — Нет, я адвокат.',
+    'Хавьер и Маркос — официанты. Они бедные официанты.', 'Вы испанец? (вежливо, одному) — Нет, я из Аргентины.',
+    'Вы инженеры? (vosotros) — Нет, мы рабочие.', 'Пилар — некрасивая певица.',
+    'Ты не преподаватель, а я не студентка.', 'Москва — большой город.'].map(ru), true);
+
+  // Задание 7: мн. ч. словосочетаний со знаком ударения
+  fillInputs('t7', [['examen / fácil', 'экзамен / лёгкий'], ['flor / blanco', 'цветок / белый'],
+    ['día / feliz', 'день / счастливый'], ['mano / pequeño', 'рука / маленький'],
+    ['joven / alemán', 'молодой человек / немецкий'], ['árbol / alto', 'дерево / высокий'],
+    ['canción / inglés', 'песня / английский'], ['lápiz / gris', 'карандаш / серый']].map(gl), true);
+
+  // Задание 8: национальности
+  fillInputs('t8', ['Ella es de Holanda.', 'Ellos son de Noruega.', 'Ella es de Croacia.', 'Ellas son de Costa Rica.',
+    'Él es de Irlanda.', 'Nosotras somos de Grecia.', 'Ellos son de Japón.', 'Ellas son de Alemania.'], true);
+
+  // Задание 9: слоги
+  fillInputs('t9', ['tortilla', 'guitarra', 'maestra', 'correo', 'María', 'Uruguay', 'desarrollo', 'poeta']);
+
+  // Задание 10: звуки b, v (1–5) и g (6–10) — варианты разведены
+  fillSelects('t10a', ['muy <b>b</b>ueno', 'un <b>b</b>anco', 'el <b>v</b>ino', 'in<b>v</b>ierno', 'Cu<b>b</b>a'].map(hl),
+    ['[b] — «б»', '[β] — щелевой, губы не смыкаются']);
+  fillSelects('t10b', ['al<b>g</b>o', 'tan<b>g</b>o', '<b>g</b>eneral', 'a<b>g</b>ua', 'in<b>g</b>lés'].map(hl),
+    ['[g] — «г»', '[γ] — щелевой «г»', '[x] — «х»'], 5);
+
+  // ---------- хранение ----------
+  var state;
+  try { state = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { state = {}; }
+  state.answers = state.answers || {};
+  state.seconds = state.seconds || 0;
+  var storageOk = true;
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); storageOk = true; } catch (e) { storageOk = false; }
+  }
+  function fieldId(f) { return f.closest('[data-task]').getAttribute('data-task') + '.' + f.getAttribute('data-q'); }
+  var fields = Array.prototype.slice.call(document.querySelectorAll('[data-task] [data-q]'));
+  fields.forEach(function (f) {
+    var id = fieldId(f);
+    if (state.answers[id] != null) f.value = state.answers[id];
+    var h = function () {
+      state.answers[id] = f.value; save();
+      var m = document.getElementById('savedMark'); m.textContent = storageOk ? '✓ сохранено' : '⚠ не удалось сохранить (приватный режим?)';
+    };
+    f.addEventListener('input', h); f.addEventListener('change', h);
+  });
+
+  // ---------- таймер (только когда вкладка видима) ----------
+  var timeVal = document.getElementById('timeVal');
+  function fmt(s) {
+    s = Math.floor(s); var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), ss = s % 60;
+    return (h ? h + ':' + (m < 10 ? '0' : '') : '') + m + ':' + (ss < 10 ? '0' : '') + ss;
+  }
+  function fmtLong(s) {
+    s = Math.floor(s); var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), ss = s % 60;
+    return (h ? h + ' ч ' : '') + m + ' мин ' + ss + ' с';
+  }
+  var last = Date.now();
+  function tick() {
+    var now = Date.now();
+    if (document.visibilityState === 'visible') {
+      var d = (now - last) / 1000;
+      if (d > 0 && d < 5) { state.seconds += d; save(); } // большие разрывы (сон устройства) не считаем
+    }
+    last = now;
+    timeVal.textContent = fmt(state.seconds);
+  }
+  document.addEventListener('visibilitychange', function () { last = Date.now(); if (document.visibilityState !== 'visible') save(); });
+  window.addEventListener('pagehide', save);
+  timeVal.textContent = fmt(state.seconds);
+  setInterval(tick, 1000);
+
+  // ---------- копирование ответов ----------
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function buildText() {
+    var d = new Date();
+    var lines = [
+      'Урок ' + LESSON + '. ' + TITLE,
+      'Дата: ' + pad(d.getDate()) + '.' + pad(d.getMonth() + 1) + '.' + d.getFullYear() + ', ' + pad(d.getHours()) + ':' + pad(d.getMinutes()),
+      'Время на странице: ' + fmtLong(state.seconds)
+    ];
+    Array.prototype.forEach.call(document.querySelectorAll('[data-task]'), function (sec) {
+      lines.push('');
+      lines.push('Задание ' + sec.getAttribute('data-task') + '. ' + sec.getAttribute('data-title'));
+      Array.prototype.forEach.call(sec.querySelectorAll('[data-q]'), function (f) {
+        var v = (f.value || '').trim();
+        lines.push(sec.getAttribute('data-task') + '.' + f.getAttribute('data-q') + ') ' + f.getAttribute('data-label') + ' — ' + (v ? v.replace(/\s*\n\s*/g, ' / ') : '(нет ответа)'));
+      });
+    });
+    return lines.join('\n');
+  }
+  var out = document.getElementById('copyOut'), msg = document.getElementById('copyMsg');
+  function fallback(text) {
+    out.style.display = 'block'; out.value = text;
+    out.focus(); out.select(); try { out.setSelectionRange(0, text.length); } catch (e) {}
+    var ok = false; try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    if (ok) { msg.className = 'ok'; msg.textContent = 'Скопировано ✓ Вставьте текст в сообщение.'; }
+    else { msg.className = ''; msg.textContent = 'Автоматически скопировать не получилось. Текст ниже выделен — скопируйте его вручную (долгое нажатие → «Копировать»).'; }
+  }
+  document.getElementById('copyBtn').addEventListener('click', function () {
+    tick();
+    var text = buildText();
+    out.value = text;
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () {
+        out.style.display = 'block';
+        msg.className = 'ok'; msg.textContent = 'Скопировано ✓ Вставьте текст в сообщение. Ниже — что именно скопировано.';
+      }, function () { fallback(text); });
+    } else { fallback(text); }
+  });
+  document.getElementById('resetBtn').addEventListener('click', function () {
+    if (!confirm('Удалить все ответы этого урока? Время на странице сохранится.')) return;
+    state.answers = {}; save();
+    fields.forEach(function (f) { f.value = ''; });
+  });
+
+  // ---------- озвучка (Web Speech API, если есть) ----------
+  var synth = window.speechSynthesis;
+  if (!synth || typeof SpeechSynthesisUtterance === 'undefined') {
+    var n = document.getElementById('ttsNote'); if (n) n.style.display = 'none';
+    Array.prototype.forEach.call(document.querySelectorAll('.w'), function (w) { w.className = 'es'; });
+    return;
+  }
+  var voice = null;
+  function pickVoice() {
+    var vs = synth.getVoices() || [];
+    voice = vs.filter(function (v) { return /^es[-_]ES/i.test(v.lang); })[0] || vs.filter(function (v) { return /^es/i.test(v.lang); })[0] || null;
+  }
+  pickVoice();
+  if (synth.addEventListener) synth.addEventListener('voiceschanged', pickVoice); else synth.onvoiceschanged = pickVoice;
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target.closest('.w') : null;
+    if (!t) return;
+    e.preventDefault();
+    var u = new SpeechSynthesisUtterance(t.textContent.replace(/[—\/]/g, ', '));
+    u.lang = 'es-ES'; u.rate = 0.8; if (voice) u.voice = voice;
+    synth.cancel(); synth.speak(u);
+  });
+})();
+</script>
+</body>
+</html>
