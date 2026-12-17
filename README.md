@@ -12,6 +12,7 @@
 - `plan.md` — план курса (120 уроков).
 - `lessons/NN/` — уроки.
 - `answers/`, `notes/` — присланные ответы и их разбор.
+- `topics/` — карта тем A1–C1 с прогрессом (https://katerevenko.github.io/spanish/topics/), данные в `topics/topics.json`.
 - `AGENTS.md` — правила подготовки уроков и процесс.
 
 ## Учебники

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Карта тем — испанский</title>
+<style>
+  :root {
+    --bg:#121214; --fg:#ececef; --muted:#8d8d96; --line:#2a2a2f; --track:#3a3a40;
+    --green:#2f9e44; --green-bg:#1c3a24; --yellow:#c9971c; --yellow-bg:#3a3016;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 14px 14px 48px; }
+  a { color: var(--muted); }
+  .top { font-size: .8em; }
+  h1 { font-size: 1.45em; margin: 6px 0 8px; }
+  .sum { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .big { font-size: 3em; font-weight: 800; line-height: 1; letter-spacing: -.02em; }
+  .big small { font-size: .45em; font-weight: 700; margin-left: 2px; }
+  .big-l { color: var(--muted); font-size: .85em; margin-top: 4px; }
+  .legend { border-collapse: collapse; font-size: .85em; font-variant-numeric: tabular-nums; }
+  .legend td { padding: 0 0 1px 8px; white-space: nowrap; }
+  .legend td.n { color: var(--muted); text-align: right; }
+  .legend td.p { font-weight: 700; text-align: right; }
+  .legend tr.total td { color: var(--muted); font-weight: 400; padding-top: 6px; }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; background: var(--track); }
+  .dot.g { background: var(--green); } .dot.y { background: var(--yellow); }
+  .bar { display: flex; gap: 3px; height: 6px; margin: 14px 0 10px; }
+  .bar span { border-radius: 3px; min-width: 0; }
+  .bar .g { background: var(--green); } .bar .y { background: var(--yellow); } .bar .n { background: var(--track); }
+  .levels { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  .lv { font-size: .72em; color: var(--muted); }
+  .lv b { color: var(--fg); }
+  .lv .bar { height: 3px; gap: 2px; margin: 3px 0 0; }
+  .list { margin-top: 18px; border-top: 1px solid var(--line); }
+  .group { display: grid; grid-template-columns: 30px 1fr; gap: 0 4px; padding: 10px 0 16px; border-bottom: 1px solid var(--line); }
+  .group h2 { font-size: .8em; color: var(--muted); margin: 9px 0 0; }
+  .group ul { list-style: none; margin: 0; padding: 0; }
+  .group li { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 10px; margin: 3px 0; border-left: 3px solid transparent; border-radius: 4px; font-size: .92em; }
+  .group li.learned { background: var(--green-bg); border-left-color: var(--green); }
+  .group li.learning { background: var(--yellow-bg); border-left-color: var(--yellow); }
+  .bk { flex: 0 0 auto; font-size: .78em; color: var(--muted); white-space: nowrap; }
+  .bk sup { font-size: .85em; vertical-align: baseline; margin-left: 1px; }
+  .foot { margin-top: 18px; font-size: .78em; color: var(--muted); }
+  .foot p { margin: 4px 0; }
+  #err { color: #e57373; }
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><a href="../">← уроки</a></div>
+  <h1>Карта тем</h1>
+  <div id="app"><p class="foot">Загрузка…</p></div>
+</main>
+<script>
+(function () {
+  var app = document.getElementById('app');
+  var ST = { learned: 'g', learning: 'y' };
+
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; });
+  }
+  function pct(a, b) { return b ? Math.round(a * 100 / b) : 0; }
+  function count(topics) {
+    var c = { g: 0, y: 0, n: 0, all: topics.length };
+    topics.forEach(function (t) { c[ST[t.status] || 'n']++; });
+    return c;
+  }
+  function bar(c) {
+    return '<div class="bar">' + ['g', 'y', 'n'].map(function (k) {
+      return c[k] ? '<span class="' + k + '" style="flex:' + c[k] + '"></span>' : '';
+    }).join('') + '</div>';
+  }
+
+  function render(data) {
+    var all = [];
+    data.levels.forEach(function (l) { all = all.concat(l.topics); });
+    var c = count(all);
+    var h = '';
+    h += '<div class="sum"><div><div class="big">' + pct(c.g, c.all) + '<small>%</small></div><div class="big-l">изучено</div></div>';
+    h += '<table class="legend">' +
+      '<tr><td><span class="dot g"></span>изучено</td><td class="n">' + c.g + '</td><td class="p">' + pct(c.g, c.all) + '%</td></tr>' +
+      '<tr><td><span class="dot y"></span>изучается</td><td class="n">' + c.y + '</td><td class="p">' + pct(c.y, c.all) + '%</td></tr>' +
+      '<tr><td><span class="dot"></span>не начато</td><td class="n">' + c.n + '</td><td class="p">' + pct(c.n, c.all) + '%</td></tr>' +
+      '<tr class="total"><td>всего</td><td class="n">' + c.all + '</td><td></td></tr></table></div>';
+    h += bar(c);
+    h += '<div class="levels">' + data.levels.map(function (l) {
+      var lc = count(l.topics);
+      return '<div class="lv">' + esc(l.level) + ' <b>' + pct(lc.g, lc.all) + '%</b>' + bar(lc) + '</div>';
+    }).join('') + '</div>';
+
+    h += '<div class="list">' + data.levels.map(function (l) {
+      return '<section class="group"><h2>' + esc(l.level) + '</h2><ul>' + l.topics.map(function (t) {
+        var b = (t.books || []).length ? '<span class="bk">📖<sup>' + t.books.map(esc).join(' ') + '</sup></span>' : '';
+        return '<li class="' + (ST[t.status] ? t.status : '') + '"><span>' + esc(t.title) + '</span>' + b + '</li>';
+      }).join('') + '</ul></section>';
+    }).join('') + '</div>';
+
+    h += '<div class="foot">' +
+      '<p><span class="dot y"></span>тема разобрана на уроке, идёт изучение · <span class="dot g"></span>изучена и несколько раз повторена без ошибок</p>' +
+      Object.keys(data.books).map(function (k) {
+        return '<p>📖<sup>' + esc(k) + '</sup> — тема есть в учебнике: ' + esc(data.books[k]) + '.</p>';
+      }).join('') +
+      '<p>Темы без 📖 в этих учебниках не объясняются.</p>' +
+      (data.updated ? '<p>Обновлено: ' + esc(data.updated.split('-').reverse().join('.')) + '</p>' : '') +
+      '</div>';
+    app.innerHTML = h;
+  }
+
+  fetch('topics.json', { cache: 'no-cache' })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(render)
+    .catch(function (e) { app.innerHTML = '<p id="err">Не удалось загрузить список тем (' + esc(e.message) + ').</p>'; });
+})();
+</script>
+</body>
+</html>
