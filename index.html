@@ -28,6 +28,7 @@
   li a:active { background: var(--card-act); }
   .num { font-weight: 700; color: var(--accent); margin-right: 6px; }
   .stat { display: block; font-size: .85em; color: var(--ok); margin-top: 2px; }
+  li.test a { border-style: dashed; }
   .head { display: flex; justify-content: space-between; align-items: center; }
   #themeBtn { font: inherit; font-size: 15px; line-height: 1; padding: 4px 9px; background: transparent; color: var(--fg); border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
   .foot { margin-top: 28px; font-size: .85em; }
@@ -37,7 +38,7 @@
 <body>
 <main>
   <div class="head"><h1>Курс испанского</h1><button id="themeBtn" type="button" onclick="spanishTheme.toggle()" aria-label="Светлая или тёмная тема">◐</button></div>
-  <p class="muted">Ежедневные уроки по ~45 минут по учебникам И. А. Дышлевой «Курс испанского языка для начинающих» и «Gramática en uso». Новый урок появляется после того, как пройден предыдущий.</p>
+  <p class="muted">Ежедневные уроки по ~45 минут по учебникам И. А. Дышлевой «Курс испанского языка для начинающих» и «Gramática en uso». Новый урок появляется после того, как пройден предыдущий. Раз в неделю вместо урока — контрольная по темам недели.</p>
   <ul id="lessons">
     <li><a href="lessons/01/" data-lesson="01"><span class="num">01</span>Алфавит, гласные и согласные, ударение</a></li>
     <li><a href="lessons/02/" data-lesson="02"><span class="num">02</span>Слоги, дифтонги, слитность речи, интонация, первые фразы</a></li>
@@ -46,14 +47,16 @@
     <li><a href="lessons/05/" data-lesson="05"><span class="num">05</span>Глагол ser; порядок слов</a></li>
     <li><a href="lessons/06/" data-lesson="06"><span class="num">06</span>Приветствие и знакомство</a></li>
     <li><a href="lessons/07/" data-lesson="07"><span class="num">07</span>Спряжение правильных глаголов</a></li>
+    <li><a href="lessons/08/" data-lesson="08"><span class="num">08</span>también / tampoco; вопросительные слова qué, quién</a></li>
   </ul>
   <p class="muted foot"><a href="topics/">Карта тем</a></p>
 </main>
 <script>
-  // Показываем время, проведённое на каждом уроке (из localStorage этого браузера).
-  Array.prototype.forEach.call(document.querySelectorAll('[data-lesson]'), function (a) {
+  // Показываем время, проведённое на каждом уроке и контрольной (из localStorage этого браузера).
+  Array.prototype.forEach.call(document.querySelectorAll('[data-lesson], [data-test]'), function (a) {
     try {
-      var s = JSON.parse(localStorage.getItem('spanish-course:lesson-' + a.getAttribute('data-lesson')));
+      var key = a.hasAttribute('data-test') ? 'test-' + a.getAttribute('data-test') : 'lesson-' + a.getAttribute('data-lesson');
+      var s = JSON.parse(localStorage.getItem('spanish-course:' + key));
       if (s && s.seconds >= 60) {
         var n = Object.keys(s.answers || {}).filter(function (k) { return String(s.answers[k]).trim(); }).length;
         var span = document.createElement('span'); span.className = 'stat';
