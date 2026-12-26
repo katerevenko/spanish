@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Повторение: уроки 04–05</title>
+<script>
+/* Тема: по системной настройке, кнопка ◐ запоминает выбор (общий ключ для всего сайта). */
+(function () {
+  var d = document.documentElement, K = 'spanish-course:theme', mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null, mem = null;
+  function saved() { if (mem) return mem; try { return localStorage.getItem(K); } catch (e) { return null; } }
+  function apply() { var t = saved(); d.classList.toggle('dark', t ? t === 'dark' : !!(mq && mq.matches)); }
+  apply();
+  if (mq) { if (mq.addEventListener) mq.addEventListener('change', apply); else if (mq.addListener) mq.addListener(apply); }
+  window.spanishTheme = { toggle: function () { mem = d.classList.contains('dark') ? 'light' : 'dark'; try { localStorage.setItem(K, mem); } catch (e) {} apply(); } };
+})();
+</script>
+<style>
+  :root { --fg:#1d1d1f; --muted:#6b6b70; --bg:#fff; --soft:#f4f4f6; --line:#dedee3; --accent:#b3261e; --ok:#1b7f3b; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; color-scheme: light; }
+  body { margin:0; font:17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; color:var(--fg); background:var(--bg); }
+  main { max-width: 760px; margin: 0 auto; padding: 12px 16px 80px; }
+  h1 { font-size: 1.45em; line-height:1.25; margin: 8px 0 4px; }
+  h2 { font-size: 1.2em; margin: 32px 0 8px; padding-top: 8px; border-top: 2px solid var(--line); }
+  h3 { font-size: 1.05em; margin: 20px 0 6px; }
+  p { margin: 8px 0; }
+  .muted { color: var(--muted); font-size: .92em; }
+  .es { font-style: italic; }
+  .w { font-style: italic; text-decoration: underline dotted #999; text-underline-offset: 3px; cursor: pointer; }
+  .w:active { background: #ffe9a8; }
+  .box { background: var(--soft); border-radius: 10px; padding: 10px 14px; margin: 10px 0; }
+  .nb { border-left: 4px solid var(--accent); }
+  .tablewrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 8px 0; }
+  table { border-collapse: collapse; font-size: .93em; min-width: 100%; }
+  th, td { border: 1px solid var(--line); padding: 5px 7px; vertical-align: top; text-align: left; }
+  th { background: var(--soft); }
+  td.l { font-weight: 700; white-space: nowrap; }
+  ul, ol { padding-left: 22px; }
+  li { margin: 3px 0; }
+  .plan li { margin: 2px 0; }
+  .bad { color: var(--accent); text-decoration: line-through; }
+  .good { color: var(--ok); font-weight: 700; }
+  .sample { background: #eef6ee; border-radius: 8px; padding: 6px 10px; margin: 6px 0; font-size: .95em; }
+  .block { scroll-margin-top: 44px; }
+  .block > h2 { border-top: 0; margin-top: 40px; padding: 8px 12px; border-radius: 10px; background: var(--soft); border-left: 5px solid var(--accent); }
+  .block > h2 small { display: block; font-size: .7em; font-weight: 400; color: var(--muted); }
+  .totop { display: block; text-align: right; font-size: .85em; margin-top: 4px; }
+  .task { background: #fafafa; border: 1px solid var(--line); border-radius: 12px; padding: 4px 14px 14px; margin: 18px 0; }
+  .task h3 { margin-top: 12px; }
+  .item { display: block; margin: 10px 0; }
+  .item .q { display: block; margin-bottom: 3px; }
+  input[type=text], textarea, select { width: 100%; font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid #c8c8ce; border-radius: 8px; background: #fff; color: var(--fg); }
+  textarea { min-height: 70px; resize: vertical; }
+  input:focus, textarea:focus, select:focus { outline: 2px solid #8ab4f8; border-color: #8ab4f8; }
+  .row { display: flex; gap: 10px; align-items: center; }
+  .row .q { flex: 0 0 auto; min-width: 7.5em; margin: 0; }
+  .row input, .row select { flex: 1 1 auto; }
+  #timer { position: sticky; top: 0; z-index: 5; background: rgba(255,255,255,.95); border-bottom: 1px solid var(--line); padding: 6px 16px; font-size: .9em; color: var(--muted); display: flex; justify-content: space-between; align-items: center; }
+  #timer b { color: var(--fg); font-variant-numeric: tabular-nums; }
+  button { font: inherit; font-size: 17px; padding: 12px 18px; border-radius: 10px; border: 0; background: var(--accent); color: #fff; cursor: pointer; }
+  button.secondary { background: var(--soft); color: var(--fg); border: 1px solid var(--line); font-size: 15px; padding: 8px 12px; }
+  #themeBtn { font-size: 15px; line-height: 1; padding: 4px 9px; margin-left: 10px; background: transparent; color: var(--fg); border: 1px solid var(--line); border-radius: 8px; }
+  #copyOut { margin-top: 12px; min-height: 220px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; display: none; }
+  #copyMsg { margin-top: 8px; font-weight: 600; }
+  #copyMsg.ok { color: var(--ok); }
+  .saved { color: var(--ok); font-size: .85em; }
+  a { color: #1a56c4; }
+  .pct td.n, .pct th.n { text-align: right; white-space: nowrap; }
+  .lo { color: var(--accent); font-weight: 700; }
+  .hi { color: var(--ok); font-weight: 700; }
+  @media (max-width: 420px) { .row { display: block; } .row .q { margin-bottom: 3px; } }
+  /* ---------- тёмная тема ---------- */
+  html.dark { color-scheme: dark; --fg:#e6e6ea; --muted:#a0a0a8; --bg:#121214; --soft:#1f1f24; --line:#34343b; --accent:#ee6b62; --ok:#5cc878; }
+  html.dark .w { text-decoration-color: #777; }
+  html.dark .w:active { background: #5c4a12; }
+  html.dark .sample { background: #17311f; }
+  html.dark .task { background: #18181c; }
+  html.dark input[type=text], html.dark textarea, html.dark select { background: #1c1c21; border-color: #3d3d45; color: var(--fg); }
+  html.dark #timer { background: rgba(18,18,20,.95); }
+  html.dark button { background: #c8443c; }
+  html.dark button.secondary { background: var(--soft); color: var(--fg); }
+  html.dark #themeBtn { background: transparent; }
+  html.dark a { color: #8ab4f8; }
+</style>
+</head>
+<body>
+<div id="timer"><span><a href="../../">← все уроки</a></span><span>⏱ <b id="timeVal">0:00</b><button id="themeBtn" type="button" onclick="spanishTheme.toggle()" aria-label="Светлая или тёмная тема">◐</button></span></div>
+<main>
+
+<h1 id="top">Повторение: уроки 04–05</h1>
+<p class="muted">Контрольная-повторение по урокам <a href="../../lessons/04/">04</a> и <a href="../../lessons/05/">05</a>: множественное число и знак ударения в нём, род и число прилагательных, национальности, глагол ser, порядок слов в вопросе и отрицании, а также слоги. Все предложения новые, в уроках их не было.</p>
+
+<div class="box nb">
+  <b>Это повторение уроков 04–05, новой теории здесь нет.</b> К расписанию оно не привязано: проходите, когда будет время, обычные уроки идут своим порядком. В каждом блоке есть ссылка на урок, где тема объяснена, и пара строк напоминания. Если правило забылось, откройте ссылку, перечитайте и возвращайтесь.
+</div>
+
+<div class="box">
+  <b>План (~45 минут)</b>
+  <ol class="plan">
+    <li><a href="#b0">Что было трудно в уроках 04–05</a>, ~4 мин.</li>
+    <li><a href="#b1">Блок 1. Множественное число существительных</a>: задания 1–2, ~7 мин.</li>
+    <li><a href="#b2">Блок 2. Прилагательные и национальности</a>: задания 3–5, ~12 мин.</li>
+    <li><a href="#b3">Блок 3. Глагол ser и порядок слов</a>: задания 6–11, ~18 мин.</li>
+    <li><a href="#b4">Блок 4. Слоги</a>: задание 12, ~4 мин.</li>
+    <li><a href="#send">Отправка ответов</a>.</li>
+  </ol>
+  <p class="muted">У каждого задания есть <b>образец</b> (зелёная плашка). Ответы сохраняются сами. Начинайте предложения с заглавной буквы, в вопросах ставьте ¿ ?, в восклицаниях ¡ !.</p>
+  <p class="muted" id="ttsNote">Если нажать на подчёркнутое пунктиром испанское слово, браузер его произнесёт (это синтез речи телефона, а не диктор). Это необязательно.</p>
+</div>
+
+<div class="box">
+  <b>Как набрать á, ñ, ü, ¿ на телефоне.</b> Включите в клавиатуре испанский язык или <b>подержите палец</b> на букве: на <i>a</i> появится <i>á</i>, на <i>n</i> — <i>ñ</i>, на <i>?</i> — <i>¿</i>, на <i>!</i> — <i>¡</i>.
+</div>
+
+<!-- ================= ИТОГИ УРОКОВ 04–05 ================= -->
+<section class="block" id="b0">
+<h2>Что было трудно в уроках 04–05</h2>
+<p>Уроки 04 и 05 прошли на 69 % и 65 %. Темы потом повторялись: в таблице — как тема шла тогда и как она прошла при последней проверке.</p>
+<div class="tablewrap">
+<table class="pct">
+  <tr><th>Тема</th><th>Тогда</th><th>Последняя проверка</th></tr>
+  <tr><td>Знак ударения во мн. ч.</td><td class="n">урок 05: <span class="lo">0 из 8</span></td><td class="n">урок 08: <span class="hi">5 из 5</span></td></tr>
+  <tr><td>Род исключений</td><td class="n">урок 05: <span class="lo">ошибки в 3 из 8</span></td><td class="n">урок 08: <span class="hi">4 из 4</span></td></tr>
+  <tr><td>Национальности</td><td class="n">урок 04: <span class="lo">5 из 10</span></td><td class="n">урок 07: 3 из 4</td></tr>
+  <tr><td>Согласование с подлежащим</td><td class="n">урок 05: 6 из 8</td><td class="n">урок 07: 5 из 6</td></tr>
+  <tr><td>Формы ser</td><td class="n">урок 05: <span class="hi">12 из 12</span></td><td class="n">урок 07: <span class="hi">7 из 7</span></td></tr>
+  <tr><td>Лицо ser в диалоге</td><td class="n">урок 05: ошибки в 2 фразах из 8</td><td class="n">урок 07: <i>eres usted</i></td></tr>
+  <tr><td>Деление на слоги</td><td class="n">урок 04: <span class="lo">5 из 10</span></td><td class="n">урок 08: 3 из 4</td></tr>
+</table>
+</div>
+
+<h3>Главные ошибки тех уроков</h3>
+<ul>
+  <li><b>Знак во мн. ч.</b> <span class="bad">examenes, jovenes, faciles</span> → <span class="good">exámenes, jóvenes, fáciles</span>: прибавился слог, ударение оказалось на третьем слоге от конца. Знак может появиться, исчезнуть (<i>corazón → corazones</i>) или остаться (<i>árbol → árboles</i>). Образовали форму — проговорите её по слогам.</li>
+  <li><b>Род исключений.</b> Ошибки в словах «цветок», «рука», «день» повторялись три урока подряд. Если не помните их род, загляните в <a href="../../lessons/03/">урок 03</a>, раздел «Род существительных».</li>
+  <li><b>z → c.</b> <span class="bad">felizes</span> → <span class="good">felices</span>: перед e пишется c.</li>
+  <li><b>Мужчина + женщина.</b> <span class="bad">el abuelo + la abuela = los padres</span> → <span class="good">los abuelos</span>: группа называется мужской формой мн. ч.</li>
+  <li><b>Прилагательные на -a, -e и национальности.</b> <span class="bad">optimisto, belgicano</span> → <span class="good">optimista, belga</span>: слова на -a и -e по роду не меняются. <span class="bad">portugesa</span> → <span class="good">portuguesa</span>, <span class="bad">irlando</span> → <span class="good">irlandés</span>.</li>
+  <li><b>Согласование.</b> <span class="bad">mis hijas no es pequeña</span> → <span class="good">mis hijas no son pequeñas</span>; <span class="bad">Pilar es cantante feo</span> → <span class="good">Pilar es una cantante fea</span>: глагол и прилагательное следуют за подлежащим, а при прилагательном нужен un / una.</li>
+  <li><b>Лицо ser.</b> <span class="bad">¿Son ingenieros? — No sois…</span> → <span class="good">¿Sois ingenieros? — No, somos…</span>: спрашивают «вы» (sois), отвечают «мы» (somos).</li>
+  <li><b>Порядок слов.</b> <span class="bad">eres no maestro</span> → <span class="good">no eres profesor</span>: no стоит перед глаголом. <span class="bad">este un tema interesante</span> → <span class="good">Es un tema interesante.</span>: «это» перед существительным не переводится.</li>
+  <li><b>Слова.</b> barato — «дешёвый», pobre — «бедный»; interesante — «интересный», inteligente — «умный» (пишется через i: intel<b>i</b>gente).</li>
+</ul>
+<a class="totop" href="#top">↑ к плану</a>
+</section>
+
+<!-- ================= БЛОК 1 ================= -->
+<section class="block" id="b1">
+<h2>Блок 1. Множественное число существительных <small>урок 04 · задания 1–2</small></h2>
+<p class="muted">Правила и таблица: <a href="../../lessons/04/">урок 04</a>, раздел «Множественное число существительных»; знак ударения во мн. ч. — <a href="../../lessons/05/">урок 05</a>, раздел «Разбор урока 04».</p>
+<div class="box nb">
+  На гласную — +s, на согласную — +es, z меняется на c, слова на -s с безударным последним слогом не меняются. Сделав форму, разделите её на слоги и проверьте знак: ударение остаётся на том же слоге, что в единственном числе.
+</div>
+
+<section class="task" data-task="1" data-title="Мн. ч. существительных">
+  <h3>Задание 1. Поставьте во множественное число, с артиклем</h3>
+  <div class="sample">Образец: <i>la mesa</i> → <b>las mesas</b></div>
+  <div id="t1"></div>
+</section>
+
+<section class="task" data-task="2" data-title="Мужской + женский">
+  <h3>Задание 2. Назовите пару одним словом во мн. ч., с артиклем</h3>
+  <div class="sample">Образец: <i>el amigo + la amiga</i> → <b>los amigos</b></div>
+  <div id="t2"></div>
+</section>
+<a class="totop" href="#top">↑ к плану</a>
+</section>
+
+<!-- ================= БЛОК 2 ================= -->
+<section class="block" id="b2">
+<h2>Блок 2. Прилагательные и национальности <small>урок 04 · задания 3–5</small></h2>
+<p class="muted">Род и число прилагательных, национальности: <a href="../../lessons/04/">урок 04</a>.</p>
+<div class="box nb">
+  -o меняется на -a, к -or и к национальностям на согласную прибавляется -a (у -és знак при этом исчезает). Слова на -a, -e, -í и на другие согласные по роду не меняются. Прилагательное стоит после существительного и согласуется с ним в роде и числе.
+</div>
+
+<section class="task" data-task="3" data-title="Женский род прилагательных">
+  <h3>Задание 3. Напишите прилагательное в женском роде</h3>
+  <div class="sample">Образец: <i>bajo (низкий)</i> → <b>baja</b></div>
+  <div id="t3"></div>
+</section>
+
+<section class="task" data-task="4" data-title="Национальности">
+  <h3>Задание 4. Кто живёт в этой стране? Напишите мужчину и женщину через запятую</h3>
+  <p class="muted">Формы мужского рода: <i>escocés, polaco, marroquí, vietnamita, brasileño, nicaragüense</i>.</p>
+  <div class="sample">Образец: <i>Rusia</i> → <b>ruso, rusa</b></div>
+  <div id="t4"></div>
+</section>
+
+<section class="task" data-task="5" data-title="Словосочетания ед. и мн. ч.">
+  <h3>Задание 5. Составьте словосочетание с un / una и сразу поставьте его во мн. ч. с unos / unas</h3>
+  <p class="muted">Напишите обе формы через тире. Сначала существительное, потом прилагательное.</p>
+  <div class="sample">Образец: <i>casa / blanco (дом / белый)</i> → <b>una casa blanca — unas casas blancas</b></div>
+  <div id="t5"></div>
+</section>
+<a class="totop" href="#top">↑ к плану</a>
+</section>
+
+<!-- ================= БЛОК 3 ================= -->
+<section class="block" id="b3">
+<h2>Блок 3. Глагол ser и порядок слов <small>урок 05 · задания 6–11</small></h2>
+<p class="muted">Формы ser, «Это …», порядок слов: <a href="../../lessons/05/">урок 05</a>.</p>
+<div class="box nb">
+  Форма ser зависит от того, <b>кто</b>: usted — как «он», ustedes — как «они». В вопросе глагол стоит перед подлежащим, no — всегда перед глаголом. «Это …» перед существительным: только глагол es / son. Если у существительного есть прилагательное, нужен un / una.
+</div>
+
+<section class="task" data-task="6" data-title="Форма ser">
+  <h3>Задание 6. Вставьте глагол ser в нужной форме</h3>
+  <div class="sample">Образец: <i>Ellos ___ amigos.</i> → <b>son</b></div>
+  <div id="t6"></div>
+</section>
+
+<section class="task" data-task="7" data-title="Это …">
+  <h3>Задание 7. Переведите: «Это …»</h3>
+  <p class="muted"><i>la pregunta</i> — вопрос.</p>
+  <div class="sample">Образец: <i>Это новая машина.</i> → <b>Es un coche nuevo.</b></div>
+  <div id="t7"></div>
+</section>
+
+<section class="task" data-task="8" data-title="Согласование">
+  <h3>Задание 8. Закончите предложение: «…, а другие — нет»</h3>
+  <p class="muted">Напишите вторую часть после <i>no</i>: глагол и прилагательное в нужной форме. <i>rubio</i> — светловолосый.</p>
+  <div class="sample">Образец: <i>Yo soy rubia y él no …</i> → <b>es rubio</b></div>
+  <div id="t8"></div>
+</section>
+
+<section class="task" data-task="9" data-title="Вопрос">
+  <h3>Задание 9. Превратите утверждение в вопрос</h3>
+  <p class="muted"><i>la enfermera</i> — медсестра; <i>la película</i> — фильм.</p>
+  <div class="sample">Образец: <i>Pablo es médico.</i> → <b>¿Es Pablo médico?</b></div>
+  <div id="t9"></div>
+</section>
+
+<section class="task" data-task="10" data-title="Ответ «нет»">
+  <h3>Задание 10. Ответьте «нет» полным предложением</h3>
+  <p class="muted">Подумайте, кто отвечает: если спрашивают «вы», отвечаете «мы».</p>
+  <div class="sample">Образец: <i>¿Es grande la casa?</i> → <b>No, no es grande.</b></div>
+  <div id="t10"></div>
+</section>
+
+<section class="task" data-task="11" data-title="Перевод на испанский">
+  <h3>Задание 11. Переведите на испанский</h3>
+  <p class="muted"><i>Uruguay</i> — Уругвай.</p>
+  <div class="sample">Образец: <i>Он не учитель, он врач.</i> → <b>Él no es profesor, es médico.</b></div>
+  <div id="t11"></div>
+</section>
+<a class="totop" href="#top">↑ к плану</a>
+</section>
+
+<!-- ================= БЛОК 4 ================= -->
+<section class="block" id="b4">
+<h2>Блок 4. Слоги <small>уроки 02–05 · задание 12</small></h2>
+<p class="muted">Алгоритм деления на слоги: <a href="../../lessons/03/">урок 03</a>, раздел «Разбор урока 02».</p>
+<div class="box nb">
+  Одна согласная между гласными начинает следующий слог, ll, rr, ch и пары вроде br, tr не разрываются. Две сильные гласные — два слога, í со знаком — отдельный слог, трифтонг — один.
+</div>
+
+<section class="task" data-task="12" data-title="Слоги">
+  <h3>Задание 12. Разделите на слоги через дефис</h3>
+  <div class="sample">Образец: <i>Bolivia</i> → <b>Bo-li-via</b></div>
+  <div id="t12"></div>
+</section>
+<a class="totop" href="#top">↑ к плану</a>
+</section>
+
+<section class="block" id="b5">
+<section class="task" data-task="13" data-title="Вопросы и заметки">
+  <h3>Вопросы и заметки (необязательно)</h3>
+  <label class="item"><span class="q">Что было трудно? Какие темы повторить ещё раз?</span><textarea data-q="1" data-label="Вопросы"></textarea></label>
+</section>
+</section>
+
+<h2 id="send">Отправка ответов</h2>
+<p>Нажмите кнопку, и в буфер обмена скопируется текст с названием контрольной, датой, временем на странице и всеми ответами. Вставьте его в сообщение и отправьте.</p>
+<button id="copyBtn" type="button">Скопировать ответы</button>
+<div id="copyMsg" role="status"></div>
+<textarea id="copyOut" readonly></textarea>
+<p class="muted" style="margin-top:24px">Ответы сохраняются в этом браузере автоматически <span class="saved" id="savedMark"></span>. <button class="secondary" id="resetBtn" type="button">Очистить ответы</button></p>
+
+</main>
+<script>
+(function () {
+  'use strict';
+  var TITLE = 'Мн. ч. и знак ударения, прилагательные и национальности, ser, порядок слов, слоги';
+  var HEAD = 'Повторение 04–05';
+  var KEY = 'spanish-course:review-04-05';
+
+  // ---------- генерация однотипных заданий ----------
+  function el(html) { var d = document.createElement('div'); d.innerHTML = html.trim(); return d.firstChild; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function selectRow(n, labelHtml, label, opts) {
+    var o = '<option value="">— выберите —</option>' + opts.map(function (x) { return '<option>' + esc(x) + '</option>'; }).join('');
+    return '<label class="item"><span class="q">' + n + ') ' + labelHtml + '</span><select data-q="' + n + '" data-label="' + esc(label) + '">' + o + '</select></label>';
+  }
+  function inputRow(n, labelHtml, label, wide) {
+    return '<label class="item' + (wide ? '' : ' row') + '"><span class="q">' + n + ') ' + labelHtml + '</span><input type="text" data-q="' + n + '" data-label="' + esc(label) + '" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label>';
+  }
+  // items: [labelHtml, label] или строка (тогда labelHtml = <span class="es">строка</span>)
+  function norm(it) { return typeof it === 'string' ? ['<span class="es">' + esc(it) + '</span>', it] : it; }
+  function fillInputs(id, items, wide, start) {
+    var box = document.getElementById(id);
+    items.forEach(function (it, i) { it = norm(it); box.appendChild(el(inputRow((start || 0) + i + 1, it[0], it[1], wide))); });
+  }
+  function fillSelects(id, items, opts, start) {
+    var box = document.getElementById(id);
+    items.forEach(function (it, i) { it = norm(it); box.appendChild(el(selectRow((start || 0) + i + 1, it[0], it[1], opts))); });
+  }
+  // испанское слово + русский перевод: ['museo', 'музей'] → «museo (музей)»
+  function gl(p) { return ['<span class="es">' + esc(p[0]) + '</span> <span class="muted">(' + esc(p[1]) + ')</span>', p[0] + ' (' + p[1] + ')']; }
+  // испанская фраза + русская подсказка в скобках
+  function hint(p) { return ['<span class="es">' + esc(p[0]) + '</span> <span class="muted">(' + esc(p[1]) + ')</span>', p[0] + ' (' + p[1] + ')']; }
+  // русская подпись без курсива
+  function ru(s) { return [esc(s), s]; }
+
+
+  // Блок 1
+  fillInputs('t1', [['el autobús', 'автобус'], ['la imagen', 'изображение'], ['la luz', 'свет'], ['el móvil', 'мобильный телефон'],
+    ['el jueves', 'четверг'], ['la estación', 'станция'], ['el rey', 'король'], ['el volumen', 'том'], ['el café', 'кафе']].map(gl), true);
+  fillInputs('t2', [['el hermano + la hermana', 'брат и сестра'], ['el rey + la reina', 'король и королева'],
+    ['el padre + la madre', 'отец и мать']].map(gl), true);
+
+  // Блок 2
+  fillInputs('t3', [['trabajador', 'трудолюбивый'], ['alegre', 'весёлый'], ['egoísta', 'эгоист'], ['azul', 'синий'],
+    ['español', 'испанский'], ['joven', 'молодой']].map(gl), true);
+  fillInputs('t4', [['Escocia', 'Шотландия'], ['Polonia', 'Польша'], ['Marruecos', 'Марокко'], ['Vietnam', 'Вьетнам'],
+    ['Brasil', 'Бразилия'], ['Nicaragua', 'Никарагуа']].map(gl), true);
+  fillInputs('t5', [['lección / útil', 'урок / полезный'], ['crimen / terrible', 'преступление / ужасный'],
+    ['mapa / azul', 'карта / синий'], ['día / gris', 'день / серый'], ['mano / débil', 'рука / слабый'],
+    ['flor / amarillo', 'цветок / жёлтый'], ['voz / dulce', 'голос / нежный'], ['canción / alemán', 'песня / немецкий']].map(gl), true);
+
+  // Блок 3
+  fillInputs('t6', ['Ana y yo ___ hermanas.', '¿___ (tú) de Bilbao?', 'Vosotras ___ muy simpáticas.',
+    ['<span class="es">Usted ___ muy amable.</span> <span class="muted">(amable — любезный)</span>', 'Usted ___ muy amable.'],
+    'Las camisas ___ caras.', 'Yo no ___ médica.'], true);
+  fillInputs('t7', ['Это старый дом.', 'Это трудные вопросы.', 'Это моя подруга.', 'Это красивые цветы.'].map(ru), true);
+  fillInputs('t8', ['Mi tío es simpático y mis tías no …', 'Yo soy optimista y mis amigos no …',
+    ['<span class="es">El libro es nuevo y las revistas no …</span> <span class="muted">(la revista — журнал)</span>', 'El libro es nuevo y las revistas no …'],
+    'Tú eres francés y ellas no …', 'Nosotras somos jóvenes y él no …', 'Usted es feliz y ellos no …'], true);
+  fillInputs('t9', ['Marta es enfermera.', 'Usted es de Lima.', 'La película es aburrida.', 'Ellos son portugueses.'], true);
+  fillInputs('t10', ['¿Sois estudiantes?', '¿Es usted médico?', '¿Son ustedes de Chile?', '¿Eres alemana?',
+    '¿Son caros los libros?'], true);
+  fillInputs('t11', ['Мы (женщины) не врачи, мы медсёстры.', 'Вы (vosotros) португальцы? — Нет, мы бразильцы.',
+    'Её зовут Инес, она очень умная девушка.', 'Вы аргентинец? (вежливо, одному) — Нет, я из Уругвая.',
+    'Барселона — красивый город, а Мадрид — большой.', 'Ты не ленивый, ты трудолюбивый.'].map(ru), true);
+
+  // Блок 4
+  fillInputs('t12', ['europea', 'maravilloso', 'biología', 'Guadalajara', 'perezoso', 'cooperar', 'Valladolid', 'construir']);
+
+
+  // ---------- хранение ----------
+  var state;
+  try { state = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { state = {}; }
+  state.answers = state.answers || {};
+  state.seconds = state.seconds || 0;
+  var storageOk = true;
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); storageOk = true; } catch (e) { storageOk = false; }
+  }
+  function fieldId(f) { return f.closest('[data-task]').getAttribute('data-task') + '.' + f.getAttribute('data-q'); }
+  var fields = Array.prototype.slice.call(document.querySelectorAll('[data-task] [data-q]'));
+  fields.forEach(function (f) {
+    var id = fieldId(f);
+    if (state.answers[id] != null) f.value = state.answers[id];
+    var h = function () {
+      state.answers[id] = f.value; save();
+      var m = document.getElementById('savedMark'); m.textContent = storageOk ? '✓ сохранено' : '⚠ не удалось сохранить (приватный режим?)';
+    };
+    f.addEventListener('input', h); f.addEventListener('change', h);
+  });
+
+  // ---------- таймер (только когда вкладка видима) ----------
+  var timeVal = document.getElementById('timeVal');
+  function fmt(s) {
+    s = Math.floor(s); var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), ss = s % 60;
+    return (h ? h + ':' + (m < 10 ? '0' : '') : '') + m + ':' + (ss < 10 ? '0' : '') + ss;
+  }
+  function fmtLong(s) {
+    s = Math.floor(s); var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), ss = s % 60;
+    return (h ? h + ' ч ' : '') + m + ' мин ' + ss + ' с';
+  }
+  var last = Date.now();
+  function tick() {
+    var now = Date.now();
+    if (document.visibilityState === 'visible') {
+      var d = (now - last) / 1000;
+      if (d > 0 && d < 5) { state.seconds += d; save(); } // большие разрывы (сон устройства) не считаем
+    }
+    last = now;
+    timeVal.textContent = fmt(state.seconds);
+  }
+  document.addEventListener('visibilitychange', function () { last = Date.now(); if (document.visibilityState !== 'visible') save(); });
+  window.addEventListener('pagehide', save);
+  timeVal.textContent = fmt(state.seconds);
+  setInterval(tick, 1000);
+
+  // ---------- копирование ответов ----------
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function buildText() {
+    var d = new Date();
+    var lines = [
+      HEAD + '. ' + TITLE,
+      'Дата: ' + pad(d.getDate()) + '.' + pad(d.getMonth() + 1) + '.' + d.getFullYear() + ', ' + pad(d.getHours()) + ':' + pad(d.getMinutes()),
+      'Время на странице: ' + fmtLong(state.seconds)
+    ];
+    Array.prototype.forEach.call(document.querySelectorAll('[data-task]'), function (sec) {
+      lines.push('');
+      lines.push('Задание ' + sec.getAttribute('data-task') + '. ' + sec.getAttribute('data-title'));
+      Array.prototype.forEach.call(sec.querySelectorAll('[data-q]'), function (f) {
+        var v = (f.value || '').trim();
+        lines.push(sec.getAttribute('data-task') + '.' + f.getAttribute('data-q') + ') ' + f.getAttribute('data-label') + ' — ' + (v ? v.replace(/\s*\n\s*/g, ' / ') : '(нет ответа)'));
+      });
+    });
+    return lines.join('\n');
+  }
+  var out = document.getElementById('copyOut'), msg = document.getElementById('copyMsg');
+  function fallback(text) {
+    out.style.display = 'block'; out.value = text;
+    out.focus(); out.select(); try { out.setSelectionRange(0, text.length); } catch (e) {}
+    var ok = false; try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    if (ok) { msg.className = 'ok'; msg.textContent = 'Скопировано ✓ Вставьте текст в сообщение.'; }
+    else { msg.className = ''; msg.textContent = 'Автоматически скопировать не получилось. Текст ниже выделен — скопируйте его вручную (долгое нажатие → «Копировать»).'; }
+  }
+  document.getElementById('copyBtn').addEventListener('click', function () {
+    tick();
+    var text = buildText();
+    out.value = text;
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () {
+        out.style.display = 'block';
+        msg.className = 'ok'; msg.textContent = 'Скопировано ✓ Вставьте текст в сообщение. Ниже — что именно скопировано.';
+      }, function () { fallback(text); });
+    } else { fallback(text); }
+  });
+  document.getElementById('resetBtn').addEventListener('click', function () {
+    if (!confirm('Удалить все ответы этой контрольной? Время на странице сохранится.')) return;
+    state.answers = {}; save();
+    fields.forEach(function (f) { f.value = ''; });
+  });
+
+  // ---------- озвучка (Web Speech API, если есть) ----------
+  var synth = window.speechSynthesis;
+  if (!synth || typeof SpeechSynthesisUtterance === 'undefined') {
+    var n = document.getElementById('ttsNote'); if (n) n.style.display = 'none';
+    Array.prototype.forEach.call(document.querySelectorAll('.w'), function (w) { w.className = 'es'; });
+    return;
+  }
+  var voice = null;
+  function pickVoice() {
+    var vs = synth.getVoices() || [];
+    voice = vs.filter(function (v) { return /^es[-_]ES/i.test(v.lang); })[0] || vs.filter(function (v) { return /^es/i.test(v.lang); })[0] || null;
+  }
+  pickVoice();
+  if (synth.addEventListener) synth.addEventListener('voiceschanged', pickVoice); else synth.onvoiceschanged = pickVoice;
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target.closest('.w') : null;
+    if (!t) return;
+    e.preventDefault();
+    var u = new SpeechSynthesisUtterance(t.textContent.replace(/[—\/]/g, ', '));
+    u.lang = 'es-ES'; u.rate = 0.8; if (voice) u.voice = voice;
+    synth.cancel(); synth.speak(u);
+  });
+})();
+</script>
+</body>
+</html>

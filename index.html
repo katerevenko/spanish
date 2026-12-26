@@ -32,6 +32,7 @@
   .head { display: flex; justify-content: space-between; align-items: center; }
   #themeBtn { font: inherit; font-size: 15px; line-height: 1; padding: 4px 9px; background: transparent; color: var(--fg); border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
   .foot { margin-top: 28px; font-size: .85em; }
+  h2.sub { font-size: 1.15em; margin: 28px 0 4px; }
   .foot a { color: inherit; }
 </style>
 </head>
@@ -51,13 +52,19 @@
     <li class="test"><a href="tests/01/" data-test="01"><span class="num">К 01</span>Контрольная 01: уроки 06–08</a></li>
     <li><a href="lessons/09/" data-lesson="09"><span class="num">09</span>Глагол estar; ser или estar</a></li>
   </ul>
+  <h2 class="sub">Повторение уроков 01–05</h2>
+  <p class="muted">Контрольные по первым урокам. К расписанию не привязаны: проходите, когда будет время.</p>
+  <ul id="reviews">
+    <li class="test"><a href="tests/review-01-03/" data-key="review-01-03"><span class="num">П 01–03</span>Повторение: уроки 01–03 — буквы, ударение, слоги, знакомство, род, al / del</a></li>
+    <li class="test"><a href="tests/review-04-05/" data-key="review-04-05"><span class="num">П 04–05</span>Повторение: уроки 04–05 — мн. ч., прилагательные, национальности, ser</a></li>
+  </ul>
   <p class="muted foot"><a href="topics/">Карта тем</a></p>
 </main>
 <script>
   // Показываем время, проведённое на каждом уроке и контрольной (из localStorage этого браузера).
-  Array.prototype.forEach.call(document.querySelectorAll('[data-lesson], [data-test]'), function (a) {
+  Array.prototype.forEach.call(document.querySelectorAll('[data-lesson], [data-test], [data-key]'), function (a) {
     try {
-      var key = a.hasAttribute('data-test') ? 'test-' + a.getAttribute('data-test') : 'lesson-' + a.getAttribute('data-lesson');
+      var key = a.getAttribute('data-key') || (a.hasAttribute('data-test') ? 'test-' + a.getAttribute('data-test') : 'lesson-' + a.getAttribute('data-lesson'));
       var s = JSON.parse(localStorage.getItem('spanish-course:' + key));
       if (s && s.seconds >= 60) {
         var n = Object.keys(s.answers || {}).filter(function (k) { return String(s.answers[k]).trim(); }).length;
