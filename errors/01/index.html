@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* Тема: по системной настройке, кнопка ◐ запоминает выбор (общий ключ для всего сайта). */
+(function () {
+  var d = document.documentElement, K = 'spanish-course:theme', mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null, mem = null;
+  function saved() { if (mem) return mem; try { return localStorage.getItem(K); } catch (e) { return null; } }
+  function apply() { var t = saved(); d.classList.toggle('dark', t ? t === 'dark' : !!(mq && mq.matches)); }
+  apply();
+  if (mq) { if (mq.addEventListener) mq.addEventListener('change', apply); else if (mq.addListener) mq.addListener(apply); }
+  window.spanishTheme = { toggle: function () { mem = d.classList.contains('dark') ? 'light' : 'dark'; try { localStorage.setItem(K, mem); } catch (e) {} apply(); } };
+})();
+</script>
+<title>Разбор ошибок: урок 01</title>
+<style>
+  :root { --fg:#1d1d1f; --bg:#fff; --muted:#6b6b70; --line:#dedee3; --card:#fafafa; --accent:#b3261e;
+          --g-bg:#e4f5e8; --g-bd:#2e9e50; --y-bg:#fff6d6; --y-bd:#d9a400; --r-bg:#fde7e5; --r-bd:#d33a2f; --i-bg:#f0f0f3; --i-bd:#9a9aa3; }
+  html { color-scheme: light; }
+  html.dark { color-scheme: dark; --fg:#e6e6ea; --bg:#121214; --muted:#a0a0a8; --line:#34343b; --card:#1b1b1f; --accent:#ee6b62;
+          --g-bg:#16301e; --g-bd:#3fae63; --y-bg:#363012; --y-bd:#d9b11e; --r-bg:#3a1c1a; --r-bd:#e5584d; --i-bg:#222226; --i-bd:#6c6c75; }
+  body { margin:0; font:17px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; color:var(--fg); background:var(--bg); }
+  #bar { position:sticky; top:0; z-index:5; display:flex; justify-content:space-between; align-items:center; padding:8px 14px; background:var(--bg); border-bottom:1px solid var(--line); font-size:15px; }
+  #bar a { color:inherit; }
+  #themeBtn { font:inherit; font-size:15px; line-height:1; padding:4px 9px; margin-left:10px; background:transparent; color:var(--fg); border:1px solid var(--line); border-radius:8px; cursor:pointer; }
+  main { max-width:760px; margin:0 auto; padding:12px 14px 60px; }
+  h1 { font-size:1.4em; margin:10px 0 4px; }
+  h2 { font-size:1.12em; margin:26px 0 8px; display:flex; justify-content:space-between; gap:10px; align-items:baseline; }
+  .score { font-size:.85em; font-weight:400; color:var(--muted); white-space:nowrap; }
+  .muted { color:var(--muted); font-size:.92em; }
+  .sum { border:1px solid var(--line); background:var(--card); border-radius:12px; padding:12px 14px; margin:12px 0; }
+  .big { font-size:1.7em; font-weight:700; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+  .chip { padding:2px 10px; border-radius:999px; border:1px solid; font-size:.9em; }
+  .chip.g { background:var(--g-bg); border-color:var(--g-bd); } .chip.y { background:var(--y-bg); border-color:var(--y-bd); } .chip.r { background:var(--r-bg); border-color:var(--r-bd); }
+  .filters { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 0; }
+  .filters button { font:inherit; font-size:15px; padding:5px 12px; border:1px solid var(--line); border-radius:8px; background:transparent; color:var(--fg); cursor:pointer; }
+  .filters button.on { background:var(--fg); color:var(--bg); }
+  .row { display:flex; gap:10px; border-left:6px solid; border-radius:8px; padding:8px 10px; margin:7px 0; }
+  .row.g { background:var(--g-bg); border-color:var(--g-bd); } .row.y { background:var(--y-bg); border-color:var(--y-bd); }
+  .row.r { background:var(--r-bg); border-color:var(--r-bd); } .row.i { background:var(--i-bg); border-color:var(--i-bd); }
+  .n { flex:none; width:2.6em; font-weight:700; color:var(--muted); font-size:.9em; padding-top:2px; }
+  .body { flex:1; min-width:0; overflow-wrap:anywhere; }
+  .q { color:var(--muted); font-size:.92em; }
+  .a, .fix { margin-top:2px; }
+  .lbl { font-size:.8em; text-transform:uppercase; letter-spacing:.03em; color:var(--muted); margin-right:4px; }
+  .mark { font-weight:700; margin-right:4px; }
+  .g .mark { color:var(--g-bd); } .y .mark { color:var(--y-bd); } .r .mark { color:var(--r-bd); }
+  .fix b { font-weight:600; }
+  .note { margin-top:3px; font-size:.9em; color:var(--muted); }
+  .none { font-style:italic; color:var(--muted); }
+  body.f-err .row.g, body.f-err .row.i { display:none; }
+  body.f-red .row.g, body.f-red .row.y, body.f-red .row.i { display:none; }
+  .foot { margin-top:30px; font-size:.85em; color:var(--muted); }
+</style>
+</head>
+<body>
+<div id="bar"><span><a href="../../">← все уроки</a></span><span><a href="../../lessons/01/">страница урока</a><button id="themeBtn" type="button" onclick="spanishTheme.toggle()" aria-label="Светлая или тёмная тема">◐</button></span></div>
+<main>
+  <h1>Разбор ошибок: урок 01</h1>
+  <div class="muted">Алфавит, гласные и согласные, ударение. Пройден 10.12.2026, 14:58, время на странице: 14 мин 51 с.</div>
+  <div class="sum">
+    <div class="big">Верно 47 из 66 — 71 %</div>
+    <div class="chips"><span class="chip g">✓ верно: 42</span><span class="chip y">≈ почти верно: 5</span><span class="chip r">✗ неверно: 19</span></div>
+    <div class="muted" style="margin-top:8px">Итог — по разбору урока: мелочи вне предмета задания (опечатка в слове, которое не проверялось, ¿ ?, заглавная) процент не снижают, поэтому такие пункты жёлтые и засчитаны. Красные — ошибки.</div>
+    <div class="filters" role="group" aria-label="Фильтр"><button type="button" class="on" data-f="">Все пункты</button><button type="button" data-f="f-err">Только ошибки и неточности</button><button type="button" data-f="f-red">Только неверные</button></div>
+  </div>
+<section class="task"><h2><span>Задание 1. Названия букв</span><span class="score">верно 0 из 10</span></h2><div class="row r" data-s="r"><div class="n">1.1</div><div class="body"><div class="q">b</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>б</div><div class="fix"><span class="lbl">Верно</span><b>be</b></div><div class="note">записан русский звук вместо испанского названия буквы (задание понято неверно)</div></div></div>
+<div class="row r" data-s="r"><div class="n">1.2</div><div class="body"><div class="q">g</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>г</div><div class="fix"><span class="lbl">Верно</span><b>ge</b></div><div class="note">записан русский звук вместо испанского названия буквы (задание понято неверно)</div></div></div>
+<div class="row r" data-s="r"><div class="n">1.3</div><div class="body"><div class="q">h</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>х</div><div class="fix"><span class="lbl">Верно</span><b>hache</b></div><div class="note">записан русский звук вместо испанского названия буквы (задание понято неверно)</div></div></div>
+<div class="row r" data-s="r"><div class="n">1.4</div><div class="body"><div class="q">j</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>г</div><div class="fix"><span class="lbl">Верно</span><b>jota</b></div><div class="note">записан русский звук вместо испанского названия буквы (задание понято неверно)</div></div></div>
+<div class="row r" data-s="r"><div class="n">1.5</div><div class="body"><div class="q">ñ</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>мягкая н</div><div class="fix"><span class="lbl">Верно</span><b>eñe</b></div><div class="note">записан русский звук вместо испанского названия буквы (задание понято неверно)</div></div></div>
+<div class="row r" data-s="r"><div class="n">1.6</div><div class="body"><div class="q">q</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>к</div><div class="fix"><span class="lbl">Верно</span><b>cu</b></div><div class="note">записан русский звук вместо испанского названия буквы (задание понято неверно)</div></div></div>
+<div class="row r" data-s="r"><div class="n">1.7</div><div class="body"><div class="q">v</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>в</div><div class="fix"><span class="lbl">Верно</span><b>uve</b></div><div class="note">записан русский звук вместо испанского названия буквы (задание понято неверно)</div></div></div>
+<div class="row r" data-s="r"><div class="n">1.8</div><div class="body"><div class="q">x</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>кс</div><div class="fix"><span class="lbl">Верно</span><b>equis</b></div><div class="note">записан русский звук вместо испанского названия буквы (задание понято неверно)</div></div></div>
+<div class="row r" data-s="r"><div class="n">1.9</div><div class="body"><div class="q">y</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>и</div><div class="fix"><span class="lbl">Верно</span><b>i griega (или ye)</b></div><div class="note">записан русский звук вместо испанского названия буквы (задание понято неверно)</div></div></div>
+<div class="row r" data-s="r"><div class="n">1.10</div><div class="body"><div class="q">z</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>з</div><div class="fix"><span class="lbl">Верно</span><b>zeta</b></div><div class="note">записан русский звук вместо испанского названия буквы (задание понято неверно)</div></div></div></section>
+<section class="task"><h2><span>Задание 2. Чтение вслух</span><span class="score">верно 0 из 0</span></h2><div class="row i" data-s="i"><div class="n">2.1</div><div class="body"><div class="q">Трудные звуки/слова</div><div class="a"><span class="mark">•</span><span class="lbl">Ответ</span>V</div></div></div></section>
+<section class="task"><h2><span>Задание 3. Какой звук?</span><span class="score">верно 10 из 14</span></h2><div class="row g" data-s="g"><div class="n">3.1</div><div class="body"><div class="q">casa (c)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>[k] — «к»</div></div></div>
+<div class="row g" data-s="g"><div class="n">3.2</div><div class="body"><div class="q">cine (c)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>[θ] — межзубный</div></div></div>
+<div class="row g" data-s="g"><div class="n">3.3</div><div class="body"><div class="q">cerveza (c)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>[θ] — межзубный</div></div></div>
+<div class="row g" data-s="g"><div class="n">3.4</div><div class="body"><div class="q">acto (c)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>[k] — «к»</div></div></div>
+<div class="row g" data-s="g"><div class="n">3.5</div><div class="body"><div class="q">cuna (c)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>[k] — «к»</div></div></div>
+<div class="row g" data-s="g"><div class="n">3.6</div><div class="body"><div class="q">hace (c)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>[θ] — межзубный</div></div></div>
+<div class="row g" data-s="g"><div class="n">3.7</div><div class="body"><div class="q">gato (g)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>[g] — «г»</div></div></div>
+<div class="row g" data-s="g"><div class="n">3.8</div><div class="body"><div class="q">gente (g)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>[x] — «х»</div></div></div>
+<div class="row r" data-s="r"><div class="n">3.9</div><div class="body"><div class="q">amigo (g)</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>[g] — «г»</div><div class="fix"><span class="lbl">Верно</span><b>[γ]</b></div><div class="note">g между гласными в середине слова — щелевая [γ]</div></div></div>
+<div class="row g" data-s="g"><div class="n">3.10</div><div class="body"><div class="q">tengo (g)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>[g] — «г»</div></div></div>
+<div class="row r" data-s="r"><div class="n">3.11</div><div class="body"><div class="q">general (g)</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>[γ] — щелевой «г»</div><div class="fix"><span class="lbl">Верно</span><b>[x]</b></div><div class="note">g перед e, i читается как «х»</div></div></div>
+<div class="row r" data-s="r"><div class="n">3.12</div><div class="body"><div class="q">lago (g)</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>[g] — «г»</div><div class="fix"><span class="lbl">Верно</span><b>[γ]</b></div><div class="note">g между гласными — щелевая [γ]</div></div></div>
+<div class="row g" data-s="g"><div class="n">3.13</div><div class="body"><div class="q">guerra (g)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>[g] — «г»</div></div></div>
+<div class="row r" data-s="r"><div class="n">3.14</div><div class="body"><div class="q">gitano (g)</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>[g] — «г»</div><div class="fix"><span class="lbl">Верно</span><b>[x]</b></div><div class="note">g перед i читается как «х»</div></div></div></section>
+<section class="task"><h2><span>Задание 4. Непроизносимые буквы</span><span class="score">верно 5 из 6</span></h2><div class="row g" data-s="g"><div class="n">4.1</div><div class="body"><div class="q">hablar</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>h</div></div></div>
+<div class="row g" data-s="g"><div class="n">4.2</div><div class="body"><div class="q">queso</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>u</div></div></div>
+<div class="row g" data-s="g"><div class="n">4.3</div><div class="body"><div class="q">guitarra</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>u</div></div></div>
+<div class="row g" data-s="g"><div class="n">4.4</div><div class="body"><div class="q">ahora</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>h</div></div></div>
+<div class="row g" data-s="g"><div class="n">4.5</div><div class="body"><div class="q">agua</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>-</div></div></div>
+<div class="row r" data-s="r"><div class="n">4.6</div><div class="body"><div class="q">vergüenza</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>? u?</div><div class="fix"><span class="lbl">Верно</span><b>нет (u читается: ü)</b></div><div class="note">две точки над ü показывают, что u читается [berγwénθa]</div></div></div></section>
+<section class="task"><h2><span>Задание 5. Ударный слог</span><span class="score">верно 15 из 16</span></h2><div class="row g" data-s="g"><div class="n">5.1</div><div class="body"><div class="q">casa</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>ca</div></div></div>
+<div class="row y" data-s="y"><div class="n">5.2</div><div class="body"><div class="q">hablar</div><div class="a"><span class="mark">≈</span><span class="lbl">Ответ</span>lar</div><div class="fix"><span class="lbl">Верно</span><b>blar</b></div><div class="note">слог выделен неверно: ha-blar (bl не разрывается); ударение найдено верно</div></div></div>
+<div class="row y" data-s="y"><div class="n">5.3</div><div class="body"><div class="q">examen</div><div class="a"><span class="mark">≈</span><span class="lbl">Ответ</span>exa</div><div class="fix"><span class="lbl">Верно</span><b>xa</b></div><div class="note">деление на слоги: e-xa-men; ударение найдено верно</div></div></div>
+<div class="row g" data-s="g"><div class="n">5.4</div><div class="body"><div class="q">joven</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>jo</div></div></div>
+<div class="row y" data-s="y"><div class="n">5.5</div><div class="body"><div class="q">Madrid</div><div class="a"><span class="mark">≈</span><span class="lbl">Ответ</span>rid</div><div class="fix"><span class="lbl">Верно</span><b>drid</b></div><div class="note">деление на слоги: Ma-drid (dr не разрывается); ударение найдено верно</div></div></div>
+<div class="row g" data-s="g"><div class="n">5.6</div><div class="body"><div class="q">español</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>ñol</div></div></div>
+<div class="row g" data-s="g"><div class="n">5.7</div><div class="body"><div class="q">mujer</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>jer</div></div></div>
+<div class="row g" data-s="g"><div class="n">5.8</div><div class="body"><div class="q">trabajo</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>ba</div></div></div>
+<div class="row g" data-s="g"><div class="n">5.9</div><div class="body"><div class="q">teléfono</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>le</div></div></div>
+<div class="row g" data-s="g"><div class="n">5.10</div><div class="body"><div class="q">comen</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>co</div></div></div>
+<div class="row g" data-s="g"><div class="n">5.11</div><div class="body"><div class="q">reloj</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>loj</div></div></div>
+<div class="row g" data-s="g"><div class="n">5.12</div><div class="body"><div class="q">chocolate</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>la</div></div></div>
+<div class="row g" data-s="g"><div class="n">5.13</div><div class="body"><div class="q">papel</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>pel</div></div></div>
+<div class="row r" data-s="r"><div class="n">5.14</div><div class="body"><div class="q">lápiz</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>piz</div><div class="fix"><span class="lbl">Верно</span><b>la</b></div><div class="note">знак ударения сам показывает ударный слог: LÁ-piz (по правилу 2 для слова на z ударение было бы на последнем слоге)</div></div></div>
+<div class="row y" data-s="y"><div class="n">5.15</div><div class="body"><div class="q">naranja</div><div class="a"><span class="mark">≈</span><span class="lbl">Ответ</span>ra</div><div class="fix"><span class="lbl">Верно</span><b>ran</b></div><div class="note">деление на слоги: na-ran-ja (из двух согласных первая отходит к предыдущему слогу); ударение найдено верно</div></div></div>
+<div class="row g" data-s="g"><div class="n">5.16</div><div class="body"><div class="q">usted</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>ted</div></div></div></section>
+<section class="task"><h2><span>Задание 6. Зачем знак ударения</span><span class="score">верно 5 из 8</span></h2><div class="row r" data-s="r"><div class="n">6.1</div><div class="body"><div class="q">café</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>различает значение одинаковых слов</div><div class="fix"><span class="lbl">Верно</span><b>ударение на последнем слоге, хотя слово на гласную</b></div><div class="note">по правилу 1 было бы CA-fe</div></div></div>
+<div class="row g" data-s="g"><div class="n">6.2</div><div class="body"><div class="q">lápiz</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>ударение на предпоследнем слоге, хотя слово на согласную (не n, s)</div></div></div>
+<div class="row r" data-s="r"><div class="n">6.3</div><div class="body"><div class="q">autobús</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>различает значение одинаковых слов</div><div class="fix"><span class="lbl">Верно</span><b>ударение на последнем слоге, хотя слово на гласную / n / s</b></div><div class="note">слово на -s, по правилу 1 было бы au-TO-bus</div></div></div>
+<div class="row g" data-s="g"><div class="n">6.4</div><div class="body"><div class="q">árbol</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>ударение на предпоследнем слоге, хотя слово на согласную (не n, s)</div></div></div>
+<div class="row r" data-s="r"><div class="n">6.5</div><div class="body"><div class="q">teléfono</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>ударение на предпоследнем слоге, хотя слово на согласную (не n, s)</div><div class="fix"><span class="lbl">Верно</span><b>ударение на третьем слоге от конца</b></div><div class="note">te-LÉ-fo-no; таким словам знак нужен всегда</div></div></div>
+<div class="row g" data-s="g"><div class="n">6.6</div><div class="body"><div class="q">sí (да)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>различает значение одинаковых слов</div></div></div>
+<div class="row g" data-s="g"><div class="n">6.7</div><div class="body"><div class="q">balcón</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>ударение на последнем слоге, хотя слово на гласную / n / s</div></div></div>
+<div class="row g" data-s="g"><div class="n">6.8</div><div class="body"><div class="q">difícil</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>ударение на предпоследнем слоге, хотя слово на согласную (не n, s)</div></div></div></section>
+<section class="task"><h2><span>Задание 7. Догадайтесь о значении</span><span class="score">верно 12 из 12</span></h2><div class="row g" data-s="g"><div class="n">7.1</div><div class="body"><div class="q">metro</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>метро</div></div></div>
+<div class="row y" data-s="y"><div class="n">7.2</div><div class="body"><div class="q">teléfono</div><div class="a"><span class="mark">≈</span><span class="lbl">Ответ</span>телкфон</div><div class="fix"><span class="lbl">Верно</span><b>телефон</b></div><div class="note">телкфон — опечатка</div></div></div>
+<div class="row g" data-s="g"><div class="n">7.3</div><div class="body"><div class="q">sistema</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>система</div></div></div>
+<div class="row g" data-s="g"><div class="n">7.4</div><div class="body"><div class="q">problema</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>проблема</div></div></div>
+<div class="row g" data-s="g"><div class="n">7.5</div><div class="body"><div class="q">chaqueta</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>куртка</div></div></div>
+<div class="row g" data-s="g"><div class="n">7.6</div><div class="body"><div class="q">blusa</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>блузка</div></div></div>
+<div class="row g" data-s="g"><div class="n">7.7</div><div class="body"><div class="q">enciclopedia</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>энциклопедия</div></div></div>
+<div class="row g" data-s="g"><div class="n">7.8</div><div class="body"><div class="q">autobús</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>автобус</div></div></div>
+<div class="row g" data-s="g"><div class="n">7.9</div><div class="body"><div class="q">mamá</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>мама</div></div></div>
+<div class="row g" data-s="g"><div class="n">7.10</div><div class="body"><div class="q">móvil</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>телефон</div></div></div>
+<div class="row g" data-s="g"><div class="n">7.11</div><div class="body"><div class="q">museo</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>музей</div></div></div>
+<div class="row g" data-s="g"><div class="n">7.12</div><div class="body"><div class="q">pasaporte</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>паспорт</div></div></div></section>
+<section class="task"><h2><span>Задание 8. По буквам</span><span class="score">верно 0 из 0</span></h2><div class="row i" data-s="i"><div class="n">8.1</div><div class="body"><div class="q">Pablo Picasso</div><div class="a"><span class="mark">•</span><span class="lbl">Ответ</span>?</div></div></div>
+<div class="row i" data-s="i"><div class="n">8.2</div><div class="body"><div class="q">Che Guevara</div><div class="a"><span class="mark">•</span><span class="lbl">Ответ</span>?</div></div></div>
+<div class="row i" data-s="i"><div class="n">8.3</div><div class="body"><div class="q">Enrique Iglesias</div><div class="a"><span class="mark">•</span><span class="lbl">Ответ</span>?</div></div></div>
+<div class="row i" data-s="i"><div class="n">8.4</div><div class="body"><div class="q">Своё имя</div><div class="a"><span class="mark">•</span><span class="lbl">Ответ</span>?</div></div></div></section>
+<section class="task"><h2><span>Задание 9. Вопросы и заметки</span></h2><div class="row i" data-s="i"><div class="n">9.1</div><div class="body"><div class="q">Вопросы</div><div class="a"><span class="mark">•</span><span class="lbl">Ответ</span>Задание 8 не понятное и странное / Отзыв ученика (передан вместе с ответами): задание 8 («По буквам») непонятное и странное — в нём ничего не ответили. Задания нужно формулировать однозначно, с примером выполнения, и не давать заданий, которые нельзя выполнить и проверить письменно. Задание 2 (чтение вслух) по сути непроверяемое. В начале урока 2 — коротко разобрать ошибки урока 1 с правильными ответами.</div></div></div></section>
+  <p class="foot">Ответы — ровно как присланы; «Верно» — правильный вариант для жёлтых и красных пунктов.</p>
+</main>
+<script>
+  Array.prototype.forEach.call(document.querySelectorAll('.filters button'), function (b) {
+    b.addEventListener('click', function () {
+      document.body.className = b.getAttribute('data-f');
+      Array.prototype.forEach.call(document.querySelectorAll('.filters button'), function (x) { x.classList.toggle('on', x === b); });
+    });
+  });
+</script>
+</body>
+</html>

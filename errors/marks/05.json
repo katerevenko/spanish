@@ -1,0 +1,269 @@
+{
+ "_meta": {
+  "correct": 55,
+  "total": 84
+ },
+ "2.2": {
+  "s": "y",
+  "fix": "es un problema difícil",
+  "note": "dificil → difícil (знак в ед. ч. вне предмета задания)"
+ },
+ "2.3": {
+  "s": "y",
+  "fix": "son buenas fotografías",
+  "note": "fotogrofias → fotografías (опечатка в корне; по грамматике верно, можно и «Estas son…»)"
+ },
+ "2.4": {
+  "s": "r",
+  "fix": "es un tema interesante",
+  "note": "este — «этот»; «это» перед существительным не переводится, нужен глагол es"
+ },
+ "2.6": {
+  "s": "y",
+  "fix": "es un coche barato",
+  "note": "borato → barato (опечатка, слово узнаётся)"
+ },
+ "3.5": {
+  "s": "r",
+  "fix": "son jóvenes",
+  "note": "jovenes → jóvenes: знак во мн. ч. — часть проверяемой формы (разбор засчитал ошибкой; по сути только знак ударения)",
+  "doubt": true
+ },
+ "3.8": {
+  "s": "r",
+  "fix": "son pequeñas",
+  "note": "подлежащее mis hijas — мн. ч. ж. р.: и глагол son, и прилагательное pequeñas"
+ },
+ "4.3": {
+  "s": "y",
+  "fix": "no, no es fácil, es difícil",
+  "note": "dificil → difícil (знак вне предмета задания)"
+ },
+ "4.4": {
+  "s": "r",
+  "fix": "no, no soy rico, soy pobre",
+  "note": "barato — «дешёвый» (о вещах), «бедный» — pobre"
+ },
+ "4.5": {
+  "s": "y",
+  "fix": "no, no eres tonta, eres inteligente",
+  "note": "intelegente → inteligente (опечатка, слово узнаётся)"
+ },
+ "4.6": {
+  "s": "r",
+  "fix": "no, no son viejos, son jóvenes",
+  "note": "на вопрос с Son отвечают son, а не sois; противоположность viejo для людей — joven, moderno — «современный»"
+ },
+ "4.7": {
+  "s": "r",
+  "fix": "no, no soy perezoso, soy trabajador",
+  "note": "прилагательные на -or в м. р. без -o: trabajador (лицо soy верно)"
+ },
+ "5.1": {
+  "s": "y",
+  "fix": "¿Es Pablo médico?",
+  "note": "нет ¿ и знака в médico. Верно: ¿Es Pablo médico?"
+ },
+ "5.2": {
+  "s": "y",
+  "fix": "¿Es caro el hotel?",
+  "note": "порядок верный; в исходной фразе el hotel, а не este hotel. Верно: ¿Es caro el hotel?"
+ },
+ "5.4": {
+  "s": "y",
+  "fix": "¿Es usted argentina?",
+  "note": "засчитано, но usted лучше не опускать. Верно: ¿Es usted argentina?"
+ },
+ "5.6": {
+  "s": "r",
+  "fix": "¿Es interesante el libro?",
+  "note": "inteligente — «умный», interesante — «интересный»; артикль el не пропадает. Верно: ¿Es interesante el libro?"
+ },
+ "6.1": {
+  "s": "y",
+  "fix": "Yo soy traductora. Soy una buena traductora.",
+  "note": "по правилу урока нужен una: Soy una buena traductora (без una тоже говорят)"
+ },
+ "6.2": {
+  "s": "y",
+  "q": "Ты писатель? — Нет, я адвокат.",
+  "a": "eres escritor? no, soy abogado.",
+  "fix": "¿Eres escritor? No, soy abogado.",
+  "note": "нет ¿ и заглавных букв"
+ },
+ "6.3": {
+  "s": "y",
+  "q": "Хавьер и Маркос — официанты. Они бедные официанты.",
+  "a": "javier y marcos son meseros. son meseros pobres.",
+  "fix": "Javier y Marcos son camareros. Son camareros pobres.",
+  "note": "заглавные в именах и начале предложения; mesero — латиноамериканское слово, в Испании camarero"
+ },
+ "6.4": {
+  "s": "y",
+  "q": "Вы испанец? (вежливо, одному) — Нет, я из Аргентины.",
+  "a": "es español? no, soy de Argentina.",
+  "fix": "¿Es usted español? No, soy de Argentina.",
+  "note": "нет ¿ и заглавных; usted лучше не опускать"
+ },
+ "6.5": {
+  "s": "r",
+  "q": "Вы инженеры? (vosotros) — Нет, мы рабочие.",
+  "a": "son ingenieros? no sois trabajadores",
+  "fix": "¿Sois ingenieros? No, somos obreros.",
+  "note": "лица ser перепутаны: к vosotros — sois, «мы» — somos; в уроке obrero «рабочий» (trabajadores допустимо)"
+ },
+ "6.6": {
+  "s": "r",
+  "q": "Пилар — некрасивая певица.",
+  "a": "pilar es cantante feo.",
+  "fix": "Pilar es una cantante fea.",
+  "note": "cantante общего рода, Пилар — женщина: una и fea; с прилагательным нужен артикль"
+ },
+ "6.7": {
+  "s": "r",
+  "q": "Ты не преподаватель, а я не студентка.",
+  "a": "eres no maestro y no soy estudiante",
+  "fix": "Tú no eres profesor y yo no soy estudiante.",
+  "note": "no — перед глаголом; при противопоставлении нужны tú, yo; «преподаватель» — profesor"
+ },
+ "6.8": {
+  "s": "y",
+  "q": "Москва — большой город.",
+  "a": "moscu es una ciudad grande.",
+  "fix": "Moscú es una ciudad grande.",
+  "note": "заглавная M и знак в Moscú"
+ },
+ "7.1": {
+  "s": "r",
+  "fix": "unos exámenes fáciles",
+  "note": "ударение на третьем слоге от конца — знак появляется; fácil → fáciles"
+ },
+ "7.2": {
+  "s": "r",
+  "fix": "unas flores blancas",
+  "note": "flor — женского рода"
+ },
+ "7.3": {
+  "s": "r",
+  "fix": "unos días felices",
+  "note": "día — мужского рода; z → c перед e: feliz → felices"
+ },
+ "7.4": {
+  "s": "r",
+  "fix": "unas manos pequeñas",
+  "note": "mano — женского рода"
+ },
+ "7.5": {
+  "s": "r",
+  "fix": "unos jóvenes alemanes",
+  "note": "alemán → alemanes (знак исчезает); jóvenes — знак появляется; сначала существительное, потом прилагательное"
+ },
+ "7.6": {
+  "s": "r",
+  "fix": "unos árboles altos",
+  "note": "знак в árbol сохраняется"
+ },
+ "7.7": {
+  "s": "r",
+  "fix": "unas canciones inglesas",
+  "note": "canción — ж. р., прилагательное тоже ж. р.: inglesas"
+ },
+ "7.8": {
+  "s": "r",
+  "fix": "unos lápices grises",
+  "note": "знак в lápiz сохраняется; z → c"
+ },
+ "8.2": {
+  "s": "r",
+  "fix": "son noruegos",
+  "note": "мн. ч.: noruegos"
+ },
+ "8.5": {
+  "s": "r",
+  "fix": "es irlandés",
+  "note": "форма из списка над заданием: irlandés"
+ },
+ "8.6": {
+  "s": "r",
+  "fix": "somos griegas",
+  "note": "nosotras — женщины: griegas"
+ },
+ "9.3": {
+  "s": "y",
+  "fix": "ma es tra",
+  "note": "tro → tra (опечатка)"
+ },
+ "9.5": {
+  "s": "y",
+  "fix": "ma rí a",
+  "note": "в слове María нет знака ударения (вне предмета задания)"
+ },
+ "9.6": {
+  "s": "r",
+  "fix": "u ru guay",
+  "note": "одиночная согласная между гласными начинает следующий слог: U-ru-guay (трифтонг uay выделен верно)"
+ },
+ "9.8": {
+  "s": "r",
+  "fix": "po e ta",
+  "note": "o и e — две сильные гласные, два слога: po-e-ta"
+ },
+ "10.1": {
+  "q": "muy bueno (b)",
+  "a": "[b] — «б»",
+  "s": "r",
+  "fix": "[β] — щелевой, губы не смыкаются",
+  "note": "muy bueno: b между гласными — щелевой [β]"
+ },
+ "10.2": {
+  "q": "un banco (b)",
+  "a": "[b] — «б»"
+ },
+ "10.3": {
+  "q": "el vino (v)",
+  "a": "[β] — щелевой, губы не смыкаются"
+ },
+ "10.4": {
+  "q": "invierno (v)",
+  "a": "[β] — щелевой, губы не смыкаются",
+  "s": "r",
+  "fix": "[b] — «б»",
+  "note": "после n (invierno) — смычный [b]"
+ },
+ "10.5": {
+  "q": "Cuba (b)",
+  "a": "[b] — «б»",
+  "s": "r",
+  "fix": "[β] — щелевой, губы не смыкаются",
+  "note": "между гласными (Cuba) — щелевой [β]"
+ },
+ "10.6": {
+  "q": "algo (g)",
+  "a": "[g] — «г»",
+  "s": "r",
+  "fix": "[γ] — щелевой «г»",
+  "note": "algo: g между гласными — щелевой [γ]"
+ },
+ "10.7": {
+  "q": "tango (g)",
+  "a": "[g] — «г»"
+ },
+ "10.8": {
+  "q": "general (g)",
+  "a": "[γ] — щелевой «г»",
+  "s": "r",
+  "fix": "[x] — «х»",
+  "note": "перед e (general) g читается как [x]"
+ },
+ "10.9": {
+  "q": "agua (g)",
+  "a": "[γ] — щелевой «г»"
+ },
+ "10.10": {
+  "q": "inglés (g)",
+  "a": "[γ] — щелевой «г»",
+  "s": "r",
+  "fix": "[g] — «г»",
+  "note": "inglés: после n — смычный [g]"
+ }
+}

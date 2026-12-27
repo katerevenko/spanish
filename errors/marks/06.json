@@ -1,0 +1,261 @@
+{
+ "_meta": {
+  "correct": 56,
+  "total": 84
+ },
+ "2.1": {
+  "q": "9:00 — заходите в офис",
+  "a": "Buenos días"
+ },
+ "2.2": {
+  "q": "13:00 — звоните в банк",
+  "a": "Buenas tardes",
+  "s": "r",
+  "fix": "Buenos días",
+  "note": "13:00 — ещё buenos días (до обеда, до 2–3 часов дня)"
+ },
+ "2.3": {
+  "q": "17:00 — встречаете соседку",
+  "a": "Buenas tardes"
+ },
+ "2.4": {
+  "q": "21:00 — приходите в гости",
+  "a": "Buenas noches"
+ },
+ "2.5": {
+  "q": "23:00 — прощаетесь с подругой перед сном",
+  "a": "Buenas noches"
+ },
+ "3.1": {
+  "s": "y",
+  "fix": "¿Es usted de Madrid, verdad?",
+  "note": "нет ¿ в начале, madrid → Madrid, перед verdad нужна запятая и ¿ (лучше: Es usted de Madrid, ¿verdad?)"
+ },
+ "3.2": {
+  "s": "r",
+  "fix": "¿Es usted ingeniera?",
+  "note": "нет usted (без него «Он/она инженер?»); verdad добавлено лишнее"
+ },
+ "3.3": {
+  "s": "r",
+  "fix": "Perdone, ¿es usted Carlos?",
+  "note": "perdone верно, но нет usted; Carlos с заглавной"
+ },
+ "3.4": {
+  "s": "r",
+  "fix": "¿Y usted? ¿Es usted estudiante?",
+  "note": "tú осталось — нужно usted; нет usted при es"
+ },
+ "3.5": {
+  "s": "r",
+  "fix": "Usted no es de aquí, ¿no?",
+  "note": "нет usted; перед ¿no? запятая, а не точка"
+ },
+ "3.6": {
+  "s": "r",
+  "fix": "¿Se llama usted Ana?",
+  "note": "llamas — форма «ты»; с usted — llama; нет usted"
+ },
+ "3.7": {
+  "s": "r",
+  "fix": "Usted es periodista y yo soy pintora.",
+  "note": "нет usted (при противопоставлении обязателен); это утверждение, а не вопрос; periadista → periodista"
+ },
+ "4.1": {
+  "s": "r",
+  "fix": "alemán",
+  "note": "coche — м. р.: alemán (знак на последнем слоге; в ж. р. alemana знака нет)"
+ },
+ "5.1": {
+  "q": "— Привет, как дела? — Хорошо, спасибо, а ты? — Нормально.",
+  "a": "hola, que tal? bien, gracias, y tú? bien.",
+  "s": "y",
+  "fix": "¡Hola! ¿Qué tal? — Bien, gracias, ¿y tú? — Bien.",
+  "note": "знак в qué, нет ¿ ?, заглавные"
+ },
+ "5.2": {
+  "q": "— Пока! — До скорого. Увидимся.",
+  "a": "adios! hasta pronto. nos vemos.",
+  "s": "y",
+  "fix": "¡Adiós! — Hasta pronto. Nos vemos.",
+  "note": "adios → adiós, нет ¡, заглавные"
+ },
+ "5.3": {
+  "q": "— Добрый вечер, сеньорита, как Вас зовут? — Елена, а Вас?",
+  "a": "buenos tardes, señorita, como te llamas? elena, como te llamas?",
+  "s": "r",
+  "fix": "Buenas noches, señorita. ¿Cómo se llama usted? — Elena. ¿Y usted?",
+  "note": "«Вы» — se llama usted, ¿y usted?; «добрый вечер» — buenas noches (buenas tardes — ж. р.)"
+ },
+ "5.4": {
+  "q": "— Я Санчо. — Очень приятно. — Мне тоже.",
+  "a": "yo soy sancho. mucho gusto. yo también.",
+  "s": "r",
+  "fix": "Soy Sancho. — Mucho gusto. — Igualmente.",
+  "note": "«Мне тоже» после «Очень приятно» — Igualmente / El gusto es mío, а не yo también"
+ },
+ "5.5": {
+  "q": "— Вы откуда? — Я мексиканец, а Вы немка, правда?",
+  "a": "¿de donde eres? soy mexicano,y tu alemana, verdad?",
+  "s": "r",
+  "fix": "¿De dónde es usted? — Soy mexicano, y usted es alemana, ¿verdad?",
+  "note": "оба «Вы» переведены через tú: нужно es usted, usted es"
+ },
+ "5.6": {
+  "q": "— Да, я из Германии. Я секретарь, а Вы? — А я студент.",
+  "a": "si, soy de alemania. soy secretaria y tu? soy estudiante.",
+  "s": "r",
+  "fix": "Sí, soy de Alemania. Soy secretaria, ¿y usted? — Yo soy estudiante.",
+  "note": "«а Вы?» — ¿y usted?, а не tú"
+ },
+ "5.7": {
+  "q": "— Добрый день, Лиза, как учёба? — Потихоньку, а как твоя семья? — Более-менее, спасибо.",
+  "a": "buenos dias, lisa, que tal el estudias? poco a poco, y quetal la familia? mas o menos, gracias.",
+  "s": "r",
+  "fix": "Buenos días, Lisa. ¿Qué tal los estudios? — Tirando. ¿Y qué tal tu familia? — Más o menos, gracias.",
+  "note": "estudias — глагол «ты учишься», «учёба» — los estudios; «Потихоньку» — tirando; «твоя семья» — tu familia"
+ },
+ "6.1": {
+  "q": "Моя подруга — шведка. Её зовут Астрид. Она писательница.",
+  "a": "mi amiga es sueca. se llama astrid. ella es escritora.",
+  "s": "y",
+  "fix": "Mi amiga es sueca. Se llama Astrid. Ella es escritora.",
+  "note": "заглавные: Mi, Se, Astrid, Ella"
+ },
+ "6.2": {
+  "s": "r",
+  "fix": "Los estudiantes son divertidos, son de Rusia.",
+  "note": "ellos es → son (мн. ч.); estudiastes → estudiantes"
+ },
+ "6.3": {
+  "s": "y",
+  "fix": "Es empleada. Se llama Catalina, es guapa.",
+  "note": "профессия без прилагательного — без una; Catalina через C; заглавные"
+ },
+ "6.4": {
+  "s": "y",
+  "fix": "Es un médico suizo. Es rico.",
+  "note": "знаки: médico, él; заглавные"
+ },
+ "6.5": {
+  "q": "Мы из России, но мы не рабочие. (мы — женщины)",
+  "a": "nosotras somos de rusia, pero nosotros no trabajadoras.",
+  "s": "r",
+  "fix": "Somos de Rusia, pero no somos obreras.",
+  "note": "нет глагола во второй части (no somos); nosotros — о мужчинах, о женщинах — nosotras"
+ },
+ "6.6": {
+  "q": "Откуда они? — Из Италии. Они переводчики.",
+  "a": "de donde son? son de italia. ellos es interpreteres.",
+  "s": "r",
+  "fix": "¿De dónde son? — Son de Italia. Son intérpretes.",
+  "note": "ellos es → son; interpreteres → intérpretes (на гласную + s)"
+ },
+ "7.4": {
+  "s": "y",
+  "fix": "móviles",
+  "note": "móbiles → móviles (v в корне; знак и окончание верны)"
+ },
+ "7.8": {
+  "s": "r",
+  "fix": "jardines",
+  "note": "ударение на предпоследнем, слово на -s — знак исчезает: jar-DI-nes"
+ },
+ "7.9": {
+  "s": "r",
+  "fix": "franceses",
+  "note": "мн. ч. не образовано; francés → franceses, знак исчезает"
+ },
+ "8.1": {
+  "s": "y",
+  "fix": "el idioma difícil",
+  "note": "imioma → idioma (опечатка)"
+ },
+ "8.4": {
+  "s": "r",
+  "fix": "el planeta pequeño",
+  "note": "planeta — м. р., как problema, tema, idioma"
+ },
+ "8.5": {
+  "s": "r",
+  "fix": "la moto cara",
+  "note": "сокращение сохраняет род полного слова (la motocicleta)"
+ },
+ "8.8": {
+  "s": "y",
+  "fix": "la televisión vieja",
+  "note": "televisíon → televisión (знак на последнем слоге)"
+ },
+ "9.2": {
+  "s": "r",
+  "fix": "nosotras somos suecas",
+  "note": "после nosotras — женский род"
+ },
+ "9.5": {
+  "s": "r",
+  "fix": "ellas son cubanas",
+  "note": "после ellas — женский род"
+ },
+ "10.2": {
+  "s": "y",
+  "fix": "no, no somos médicos",
+  "note": "medicos → médicos (знак)"
+ },
+ "10.5": {
+  "s": "r",
+  "fix": "no, no soy pintor",
+  "note": "на ¿Eres…? отвечают soy (о себе); профессия без артикля"
+ },
+ "10.6": {
+  "s": "y",
+  "fix": "no, no es enfermero",
+  "note": "профессия без прилагательного — без un"
+ },
+ "11.1": {
+  "q": "Мой друг бедный, а я — нет.",
+  "a": "mi amigo es pobre, pero yo no.",
+  "s": "y",
+  "fix": "Mi amigo es pobre, pero yo no.",
+  "note": "заглавная буква"
+ },
+ "11.2": {
+  "s": "y",
+  "fix": "Son fotos baratas.",
+  "note": "заглавная буква, точка"
+ },
+ "11.3": {
+  "s": "r",
+  "fix": "El libro es interesante y la estudiante es inteligente.",
+  "note": "intelegenta → inteligente (на -e не меняется, пишется через i); нет артиклей el/la"
+ },
+ "11.4": {
+  "s": "y",
+  "fix": "Es mi coche.",
+  "note": "заглавная буква, точка (Este es… допустимо)"
+ },
+ "11.5": {
+  "s": "y",
+  "fix": "Mis amigas son trabajadoras.",
+  "note": "aon → son (опечатка); заглавная буква"
+ },
+ "11.6": {
+  "s": "r",
+  "fix": "No eres pobre, ¡eres rico!",
+  "note": "no — перед глаголом; erea → eres"
+ },
+ "12.2": {
+  "s": "r",
+  "fix": "E-cua-dor",
+  "note": "начальная E — отдельный слог; ua — дифтонг; d начинает слог"
+ },
+ "12.3": {
+  "s": "r",
+  "fix": "a-e-ro-puer-to",
+  "note": "a и e — две сильные гласные, два слога"
+ },
+ "12.4": {
+  "s": "r",
+  "fix": "Ve-ne-zue-la",
+  "note": "ue — дифтонг, один слог"
+ }
+}

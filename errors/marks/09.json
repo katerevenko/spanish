@@ -1,0 +1,140 @@
+{
+ "_meta": {
+  "correct": 52,
+  "total": 70
+ },
+ "1.5": {
+  "s": "y",
+  "fix": "Yo estoy ocupada también.",
+  "note": "fambién → también (опечатка в слове, которое не проверялось)"
+ },
+ "1.6": {
+  "s": "y",
+  "fix": "Lo siento, mi padre no está en casa.",
+  "note": "suento → siento (опечатка)"
+ },
+ "1.7": {
+  "s": "y",
+  "fix": "¿Por qué estás tan segura?",
+  "note": "tan tan — слово повторено"
+ },
+ "1.9": {
+  "s": "y",
+  "fix": "¿Estáis de acuerdo conmigo?",
+  "note": "нет ¿ в начале; ocuerdo → acuerdo (опечатка)"
+ },
+ "2.1": {
+  "s": "r",
+  "fix": "Как (поживает) твоя подруга?",
+  "note": "cómo — «как», dónde — «где»; tu — «твоя», mi — «моя»"
+ },
+ "2.3": {
+  "s": "y",
+  "fix": "Завтра мы свободны, мы не учимся.",
+  "note": "свободры → свободны (опечатка)"
+ },
+ "2.4": {
+  "s": "r",
+  "fix": "Вы заняты?",
+  "note": "usted — «Вы», а не «он»"
+ },
+ "2.5": {
+  "s": "r",
+  "fix": "Я не уверена, но думаю, что Мануэля нет дома.",
+  "note": "segura — «уверена», de acuerdo — «согласна»; está — настоящее время, а не «не будет»"
+ },
+ "3.2": {
+  "s": "r",
+  "fix": "Nosotras estamos ocupadas.",
+  "note": "подлежащее — nosotras (только женщины), ocupado → ocupadas"
+ },
+ "3.4": {
+  "s": "r",
+  "fix": "Vosotras estáis seguras.",
+  "note": "после vosotras — женский род: seguras"
+ },
+ "4.2": {
+  "s": "r",
+  "fix": "¿Está usted de acuerdo conmigo?",
+  "note": "estar de acuerdo — выражение с de; в вопросе порядок «глагол — usted»"
+ },
+ "4.3": {
+  "s": "r",
+  "fix": "Estoy cansada de escuchar música.",
+  "note": "«Я устала» — говорит женщина: cansada"
+ },
+ "4.5": {
+  "s": "r",
+  "fix": "¿Está tu padre en casa?",
+  "note": "«дома» — en casa, без артикля; un casa — ещё и не тот род"
+ },
+ "5.2": {
+  "s": "r",
+  "fix": "es",
+  "note": "происхождение («откуда») — ser: es de Málaga"
+ },
+ "5.10": {
+  "s": "r",
+  "fix": "están",
+  "note": "tus padres = ellos → están; estáis — это vosotros",
+  "q": "¿Cómo … tus padres? — Bien, gracias.",
+  "a": "estáis"
+ },
+ "6.4": {
+  "s": "r",
+  "fix": "no estamos de acuerdo con Jorge tampoco (или: nosotros tampoco estamos de acuerdo)",
+  "note": "после отрицания — tampoco, а не también"
+ },
+ "7.3": {
+  "s": "r",
+  "fix": "leen",
+  "note": "ustedes — глагол как у ellos (-en)"
+ },
+ "7.4": {
+  "s": "r",
+  "doubt": true,
+  "fix": "¿Vivís aquí?",
+  "note": "нет знака ударения у vosotras (vivís). В разборе засчитано как ошибка"
+ },
+ "7.6": {
+  "s": "r",
+  "fix": "beben",
+  "note": "ellos — -en"
+ },
+ "8.3": {
+  "s": "r",
+  "fix": "Ellos tampoco fuman.",
+  "note": "глагол остаётся в форме ellos; fumar — инфинитив"
+ },
+ "9.2": {
+  "s": "y",
+  "fix": "Они читают газеты.",
+  "note": "перевод утверждения записан со знаком вопроса"
+ },
+ "10.3": {
+  "s": "y",
+  "fix": "о чём вы говорите?",
+  "note": "говорие → говорите (опечатка)"
+ },
+ "11.1": {
+  "q": "Где ты сейчас? — Я дома.",
+  "a": "¿Dónde estás ahora? Estoy en casa."
+ },
+ "11.2": {
+  "s": "r",
+  "q": "Они не устали. — Мы тоже (не устали).",
+  "a": "No estàn cansados. Estamos también.",
+  "fix": "No están cansados. Nosotros tampoco.",
+  "note": "в ответе на отрицание «мы тоже не» — tampoco; знак в están — ´, а не `"
+ },
+ "11.3": {
+  "s": "r",
+  "fix": "¿En qué idioma habla tu amiga?",
+  "note": "спрашиваем про подругу: habla (3-е лицо) + tu amiga; hablas — «ты говоришь»"
+ },
+ "12.2": {
+  "s": "r",
+  "fix": "Ig na cio",
+  "note": "буква g не теряется; g + n между гласными делятся: ig-na-cio"
+ }
+}

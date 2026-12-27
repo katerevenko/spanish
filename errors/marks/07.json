@@ -1,0 +1,316 @@
+{
+ "_meta": {
+  "correct": 56,
+  "total": 85
+ },
+ "1.1": {
+  "q": "escuchar — yo",
+  "a": "escucho"
+ },
+ "1.2": {
+  "q": "escuchar — tú",
+  "a": "escuchas"
+ },
+ "1.3": {
+  "q": "escuchar — él / ella / usted",
+  "a": "escucha"
+ },
+ "1.4": {
+  "q": "escuchar — nosotros",
+  "a": "escuchamos"
+ },
+ "1.5": {
+  "s": "r",
+  "fix": "escucháis",
+  "note": "vosotros: окончание верное, но нет знака (часть проверяемой формы)",
+  "q": "escuchar — vosotros",
+  "a": "escuchais"
+ },
+ "1.6": {
+  "q": "escuchar — ellos / ellas / ustedes",
+  "a": "escuchan"
+ },
+ "1.7": {
+  "q": "aprender — yo",
+  "a": "aprendo"
+ },
+ "1.8": {
+  "q": "aprender — tú",
+  "a": "aprendes"
+ },
+ "1.9": {
+  "q": "aprender — él / ella / usted",
+  "a": "aprende"
+ },
+ "1.10": {
+  "q": "aprender — nosotros",
+  "a": "aprendemos"
+ },
+ "1.11": {
+  "s": "r",
+  "fix": "aprendéis",
+  "note": "vosotros: нет знака (часть проверяемой формы)",
+  "q": "aprender — vosotros",
+  "a": "aprendeis"
+ },
+ "1.12": {
+  "q": "aprender — ellos / ellas / ustedes",
+  "a": "aprenden"
+ },
+ "1.13": {
+  "q": "escribir — yo",
+  "a": "escribo"
+ },
+ "1.14": {
+  "s": "r",
+  "fix": "escribes",
+  "note": "у -ir в форме tú окончание -es; -ís только у vosotros",
+  "q": "escribir — tú",
+  "a": "escribis"
+ },
+ "1.15": {
+  "q": "escribir — él / ella / usted",
+  "a": "escribe"
+ },
+ "1.16": {
+  "q": "escribir — nosotros",
+  "a": "escribimos"
+ },
+ "1.17": {
+  "s": "r",
+  "fix": "escribís",
+  "note": "vosotros: нет знака (часть проверяемой формы)",
+  "q": "escribir — vosotros",
+  "a": "escribis"
+ },
+ "1.18": {
+  "q": "escribir — ellos / ellas / ustedes",
+  "a": "escriben"
+ },
+ "2.2": {
+  "s": "r",
+  "fix": "abrimos",
+  "note": "основа abr- + -imos, лишняя -a-"
+ },
+ "2.7": {
+  "s": "r",
+  "fix": "lee",
+  "note": "у -er в форме él/ella окончание -e, а не -a"
+ },
+ "2.8": {
+  "s": "r",
+  "fix": "vendéis",
+  "note": "vosotros: нет знака"
+ },
+ "3.2": {
+  "s": "y",
+  "fix": "вы говорите по-немецки?",
+  "note": "по немецки → по-немецки (пропущен дефис)"
+ },
+ "3.4": {
+  "s": "r",
+  "fix": "Вы живёте в Лондоне, да?",
+  "note": "usted — «Вы», а не «он»"
+ },
+ "3.5": {
+  "s": "r",
+  "fix": "Ты учишься или работаешь?",
+  "note": "-as — всегда «ты»"
+ },
+ "3.6": {
+  "s": "r",
+  "fix": "Думаю, что ты мало читаешь.",
+  "note": "lees — «ты читаешь», «я читаю» — leo"
+ },
+ "4.1": {
+  "q": "trabajar en un banco — вопрос на «Вы»",
+  "a": "¿trabaja usted en un banco?"
+ },
+ "4.2": {
+  "q": "trabajar en un banco — ответ «нет»",
+  "a": "no, no trabajo en un banco."
+ },
+ "4.3": {
+  "fix": "¿estudia usted idiomas?",
+  "note": "ibiomas → idiomas (опечатка в слове; в разборе засчитано верно)",
+  "q": "estudiar idiomas — вопрос на «Вы»",
+  "a": "¿estudia usted ibiomas?",
+  "s": "y"
+ },
+ "4.4": {
+  "q": "estudiar idiomas — ответ «нет»",
+  "a": "no, no estudio idiomas."
+ },
+ "4.5": {
+  "q": "leer periódicos — вопрос на «Вы»",
+  "a": "¿lee usted periódicos?"
+ },
+ "4.6": {
+  "q": "leer periódicos — ответ «нет»",
+  "a": "no, no leo periódicos."
+ },
+ "4.7": {
+  "q": "escuchar música — вопрос на «Вы»",
+  "a": "¿escucha usted música?"
+ },
+ "4.8": {
+  "q": "escuchar música — ответ «нет»",
+  "a": "no, no escucho música."
+ },
+ "4.9": {
+  "q": "comprar ropa — вопрос на «Вы»",
+  "a": "¿compra usted ropa?"
+ },
+ "4.10": {
+  "q": "comprar ropa — ответ «нет»",
+  "a": "no, no compro ropa."
+ },
+ "5.1": {
+  "s": "y",
+  "fix": "usted canta bien",
+  "note": "верно; обычнее порядок «Usted canta bien»"
+ },
+ "5.3": {
+  "s": "r",
+  "fix": "ella abre la ventana",
+  "note": "-ir → -e (как lee), а не -a"
+ },
+ "5.5": {
+  "s": "r",
+  "fix": "trabajáis aquí",
+  "note": "в основе j (trabaj-ar) и знак ударения"
+ },
+ "6.1": {
+  "s": "r",
+  "fix": "trabajo en un banco y mi amiga estudia en la universidad",
+  "note": "universidad — ж. р.: la universidad; в ответе un universidad"
+ },
+ "6.2": {
+  "s": "y",
+  "fix": "¿Lee usted mucho? — Sí, leo periódicos.",
+  "note": "periodicos → periódicos (знак вне предмета); строчные буквы",
+  "q": "Вы (usted) много читаете? — Да, я читаю газеты.",
+  "a": "¿lee usted mucho? sí, leo periodicos."
+ },
+ "6.3": {
+  "s": "r",
+  "fix": "No fumamos ni bebemos café.",
+  "note": "beber → bebemos (основа beb-), «кофе» — café; «и не» после отрицания — ni (можно y no)"
+ },
+ "6.4": {
+  "s": "r",
+  "fix": "¿Qué escribís? — Escribimos una carta.",
+  "note": "«вы» (vosotros) — escribís, usted не нужен; вопросительное слово сразу перед глаголом; carta — ж. р.: una carta",
+  "q": "Что вы (vosotros) пишете? — Мы пишем письмо.",
+  "a": "¿que usted escribis? escribimos un carta."
+ },
+ "6.5": {
+  "s": "y",
+  "fix": "¿Dónde viven? — Viven en Moscú.",
+  "note": "donde → dónde, moscu → Moscú (знаки вне предмета); строчные буквы",
+  "q": "Где они живут? — Они живут в Москве.",
+  "a": "¿donde viven? viven en moscu"
+ },
+ "6.6": {
+  "s": "y",
+  "fix": "Trabajas mucho y descansas poco.",
+  "note": "tu → tú (знак вне предмета); строчная буква"
+ },
+ "7.1": {
+  "s": "r",
+  "fix": "Perdone, ¿es usted española?",
+  "note": "usted + форма él: es, а не eres"
+ },
+ "7.2": {
+  "s": "r",
+  "fix": "Usted se llama Miguel, ¿verdad?",
+  "note": "нет слова usted (se llama верно)"
+ },
+ "7.3": {
+  "s": "r",
+  "fix": "¿A qué se dedica usted? — Soy médico. ¿Y usted?",
+  "note": "форма «ты» te dedicas вместо se dedica usted; y tu → ¿Y usted?",
+  "q": "Чем Вы занимаетесь? — Я врач. А Вы?",
+  "a": "¿a que te dedicas? soy médico. y tu?"
+ },
+ "7.4": {
+  "s": "r",
+  "fix": "Usted no es de Madrid, ¿verdad?",
+  "note": "eres → es (usted + форма él)"
+ },
+ "7.5": {
+  "s": "r",
+  "fix": "¡Buenas tardes, señora! ¿Cómo está usted?",
+  "note": "estás → está usted; ¡ в начале восклицания"
+ },
+ "7.6": {
+  "s": "r",
+  "fix": "¿Vive usted aquí?",
+  "note": "vives → vive (usted + форма él)"
+ },
+ "8.3": {
+  "s": "r",
+  "fix": "Ellos son ingleses",
+  "note": "inglés + es → ingleses, знак исчезает"
+ },
+ "8.5": {
+  "s": "y",
+  "fix": "Ellas son simpáticas",
+  "note": "simpaticas → simpáticas (знак вне предмета)"
+ },
+ "9.1": {
+  "s": "r",
+  "fix": "el mapa nuevo",
+  "note": "mapa — м. р."
+ },
+ "9.2": {
+  "s": "y",
+  "fix": "el día bonito",
+  "note": "dia → día (знак вне предмета)"
+ },
+ "9.4": {
+  "s": "r",
+  "fix": "la mano pequeña",
+  "note": "mano — ж. р."
+ },
+ "10.3": {
+  "s": "r",
+  "fix": "orígenes",
+  "note": "знак появляется: o-RÍ-ge-nes, ударный слог — третий с конца"
+ },
+ "10.4": {
+  "s": "r",
+  "fix": "jóvenes",
+  "note": "знак появляется: JÓ-ve-nes"
+ },
+ "10.5": {
+  "s": "r",
+  "fix": "árboles",
+  "note": "знак в árbol остаётся: ÁR-bo-les"
+ },
+ "11.1": {
+  "s": "r",
+  "fix": "te-a-tro",
+  "note": "e и a — две сильные гласные, два слога; tr не делится и начинает слог"
+ },
+ "11.2": {
+  "s": "r",
+  "fix": "E-duar-do",
+  "note": "одиночная согласная d начинает слог, начальная E — отдельный слог; uar — ua + r"
+ },
+ "11.3": {
+  "s": "y",
+  "fix": "eu-ro-pa",
+  "note": "слоги через пробелы вместо дефисов"
+ },
+ "11.4": {
+  "s": "y",
+  "fix": "bil-ba-o",
+  "note": "слоги через пробелы вместо дефисов"
+ },
+ "11.5": {
+  "s": "y",
+  "fix": "cua-der-no",
+  "note": "слоги через пробелы вместо дефисов"
+ }
+}

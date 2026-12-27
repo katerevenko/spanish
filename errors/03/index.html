@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* Тема: по системной настройке, кнопка ◐ запоминает выбор (общий ключ для всего сайта). */
+(function () {
+  var d = document.documentElement, K = 'spanish-course:theme', mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null, mem = null;
+  function saved() { if (mem) return mem; try { return localStorage.getItem(K); } catch (e) { return null; } }
+  function apply() { var t = saved(); d.classList.toggle('dark', t ? t === 'dark' : !!(mq && mq.matches)); }
+  apply();
+  if (mq) { if (mq.addEventListener) mq.addEventListener('change', apply); else if (mq.addListener) mq.addListener(apply); }
+  window.spanishTheme = { toggle: function () { mem = d.classList.contains('dark') ? 'light' : 'dark'; try { localStorage.setItem(K, mem); } catch (e) {} apply(); } };
+})();
+</script>
+<title>Разбор ошибок: урок 03</title>
+<style>
+  :root { --fg:#1d1d1f; --bg:#fff; --muted:#6b6b70; --line:#dedee3; --card:#fafafa; --accent:#b3261e;
+          --g-bg:#e4f5e8; --g-bd:#2e9e50; --y-bg:#fff6d6; --y-bd:#d9a400; --r-bg:#fde7e5; --r-bd:#d33a2f; --i-bg:#f0f0f3; --i-bd:#9a9aa3; }
+  html { color-scheme: light; }
+  html.dark { color-scheme: dark; --fg:#e6e6ea; --bg:#121214; --muted:#a0a0a8; --line:#34343b; --card:#1b1b1f; --accent:#ee6b62;
+          --g-bg:#16301e; --g-bd:#3fae63; --y-bg:#363012; --y-bd:#d9b11e; --r-bg:#3a1c1a; --r-bd:#e5584d; --i-bg:#222226; --i-bd:#6c6c75; }
+  body { margin:0; font:17px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; color:var(--fg); background:var(--bg); }
+  #bar { position:sticky; top:0; z-index:5; display:flex; justify-content:space-between; align-items:center; padding:8px 14px; background:var(--bg); border-bottom:1px solid var(--line); font-size:15px; }
+  #bar a { color:inherit; }
+  #themeBtn { font:inherit; font-size:15px; line-height:1; padding:4px 9px; margin-left:10px; background:transparent; color:var(--fg); border:1px solid var(--line); border-radius:8px; cursor:pointer; }
+  main { max-width:760px; margin:0 auto; padding:12px 14px 60px; }
+  h1 { font-size:1.4em; margin:10px 0 4px; }
+  h2 { font-size:1.12em; margin:26px 0 8px; display:flex; justify-content:space-between; gap:10px; align-items:baseline; }
+  .score { font-size:.85em; font-weight:400; color:var(--muted); white-space:nowrap; }
+  .muted { color:var(--muted); font-size:.92em; }
+  .sum { border:1px solid var(--line); background:var(--card); border-radius:12px; padding:12px 14px; margin:12px 0; }
+  .big { font-size:1.7em; font-weight:700; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+  .chip { padding:2px 10px; border-radius:999px; border:1px solid; font-size:.9em; }
+  .chip.g { background:var(--g-bg); border-color:var(--g-bd); } .chip.y { background:var(--y-bg); border-color:var(--y-bd); } .chip.r { background:var(--r-bg); border-color:var(--r-bd); }
+  .filters { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 0; }
+  .filters button { font:inherit; font-size:15px; padding:5px 12px; border:1px solid var(--line); border-radius:8px; background:transparent; color:var(--fg); cursor:pointer; }
+  .filters button.on { background:var(--fg); color:var(--bg); }
+  .row { display:flex; gap:10px; border-left:6px solid; border-radius:8px; padding:8px 10px; margin:7px 0; }
+  .row.g { background:var(--g-bg); border-color:var(--g-bd); } .row.y { background:var(--y-bg); border-color:var(--y-bd); }
+  .row.r { background:var(--r-bg); border-color:var(--r-bd); } .row.i { background:var(--i-bg); border-color:var(--i-bd); }
+  .n { flex:none; width:2.6em; font-weight:700; color:var(--muted); font-size:.9em; padding-top:2px; }
+  .body { flex:1; min-width:0; overflow-wrap:anywhere; }
+  .q { color:var(--muted); font-size:.92em; }
+  .a, .fix { margin-top:2px; }
+  .lbl { font-size:.8em; text-transform:uppercase; letter-spacing:.03em; color:var(--muted); margin-right:4px; }
+  .mark { font-weight:700; margin-right:4px; }
+  .g .mark { color:var(--g-bd); } .y .mark { color:var(--y-bd); } .r .mark { color:var(--r-bd); }
+  .fix b { font-weight:600; }
+  .note { margin-top:3px; font-size:.9em; color:var(--muted); }
+  .none { font-style:italic; color:var(--muted); }
+  body.f-err .row.g, body.f-err .row.i { display:none; }
+  body.f-red .row.g, body.f-red .row.y, body.f-red .row.i { display:none; }
+  .foot { margin-top:30px; font-size:.85em; color:var(--muted); }
+</style>
+</head>
+<body>
+<div id="bar"><span><a href="../../">← все уроки</a></span><span><a href="../../lessons/03/">страница урока</a><button id="themeBtn" type="button" onclick="spanishTheme.toggle()" aria-label="Светлая или тёмная тема">◐</button></span></div>
+<main>
+  <h1>Разбор ошибок: урок 03</h1>
+  <div class="muted">Личные местоимения, артикль, род существительных. Пройден 14.12.2026, 15:55, время на странице: 43 мин 21 с.</div>
+  <div class="sum">
+    <div class="big">Верно 100 из 142 — 70 %</div>
+    <div class="chips"><span class="chip g">✓ верно: 93</span><span class="chip y">≈ почти верно: 7</span><span class="chip r">✗ неверно: 42</span></div>
+    <div class="muted" style="margin-top:8px">Итог — по разбору урока: мелочи вне предмета задания (опечатка в слове, которое не проверялось, ¿ ?, заглавная) процент не снижают, поэтому такие пункты жёлтые и засчитаны. Красные — ошибки.</div>
+    <div class="filters" role="group" aria-label="Фильтр"><button type="button" class="on" data-f="">Все пункты</button><button type="button" data-f="f-err">Только ошибки и неточности</button><button type="button" data-f="f-red">Только неверные</button></div>
+  </div>
+<section class="task"><h2><span>Задание 1. Слоги</span><span class="score">верно 5 из 12</span></h2><div class="row g" data-s="g"><div class="n">1.1</div><div class="body"><div class="q">amistad</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>a mis tad</div></div></div>
+<div class="row y" data-s="y"><div class="n">1.2</div><div class="body"><div class="q">canción</div><div class="a"><span class="mark">≈</span><span class="lbl">Ответ</span>can cioń</div><div class="fix"><span class="lbl">Верно</span><b>can-ción</b></div><div class="note">знак ударения не над той буквой: cioń → ción (мелочь вне предмета задания)</div></div></div>
+<div class="row r" data-s="r"><div class="n">1.3</div><div class="body"><div class="q">paisaje</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>pais aj e</div><div class="fix"><span class="lbl">Верно</span><b>pai-sa-je</b></div><div class="note">одиночная согласная начинает следующий слог</div></div></div>
+<div class="row g" data-s="g"><div class="n">1.4</div><div class="body"><div class="q">idioma</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>i dio ma</div></div></div>
+<div class="row r" data-s="r"><div class="n">1.5</div><div class="body"><div class="q">apellido</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>a pell id o</div><div class="fix"><span class="lbl">Верно</span><b>a-pe-lli-do</b></div><div class="note">одиночная согласная и ll начинают следующий слог; ll не разрывается</div></div></div>
+<div class="row r" data-s="r"><div class="n">1.6</div><div class="body"><div class="q">ingeniera</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>in gen ie ra</div><div class="fix"><span class="lbl">Верно</span><b>in-ge-nie-ra</b></div><div class="note">одиночная согласная начинает следующий слог</div></div></div>
+<div class="row r" data-s="r"><div class="n">1.7</div><div class="body"><div class="q">Sofía</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>sof ía</div><div class="fix"><span class="lbl">Верно</span><b>So-fí-a</b></div><div class="note">í со знаком — отдельный слог: So-fí-a</div></div></div>
+<div class="row r" data-s="r"><div class="n">1.8</div><div class="body"><div class="q">sombrero</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>som brer o</div><div class="fix"><span class="lbl">Верно</span><b>som-bre-ro</b></div><div class="note">одиночная согласная начинает следующий слог; br не разрывается</div></div></div>
+<div class="row g" data-s="g"><div class="n">1.9</div><div class="body"><div class="q">pregunta</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>pre gun ta</div></div></div>
+<div class="row r" data-s="r"><div class="n">1.10</div><div class="body"><div class="q">leer</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>leer</div><div class="fix"><span class="lbl">Верно</span><b>le-er</b></div><div class="note">две сильные гласные (e + e) — два слога</div></div></div>
+<div class="row r" data-s="r"><div class="n">1.11</div><div class="body"><div class="q">Inglaterra</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>in gla ter ra</div><div class="fix"><span class="lbl">Верно</span><b>In-gla-te-rra</b></div><div class="note">rr не разрывается: te-rra</div></div></div>
+<div class="row g" data-s="g"><div class="n">1.12</div><div class="body"><div class="q">actriz</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>ac triz</div></div></div></section>
+<section class="task"><h2><span>Задание 2. Ударный слог</span><span class="score">верно 3 из 12</span></h2><div class="row r" data-s="r"><div class="n">2.1</div><div class="body"><div class="q">Venezuela</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>ven e ZUE la</div><div class="fix"><span class="lbl">Верно</span><b>Ve-ne-ZUE-la</b></div><div class="note">граница слогов: ve-ne, а не ven-e (ударная гласная верная)</div></div></div>
+<div class="row g" data-s="g"><div class="n">2.2</div><div class="body"><div class="q">Ecuador</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>e cua DOR</div></div></div>
+<div class="row r" data-s="r"><div class="n">2.3</div><div class="body"><div class="q">Asturias</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>as TUR ias</div><div class="fix"><span class="lbl">Верно</span><b>As-TU-rias</b></div><div class="note">граница слогов: as-TU-rias</div></div></div>
+<div class="row g" data-s="g"><div class="n">2.4</div><div class="body"><div class="q">Antonio</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>an TO nio</div></div></div>
+<div class="row r" data-s="r"><div class="n">2.5</div><div class="body"><div class="q">Daniel</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>dan IEL</div><div class="fix"><span class="lbl">Верно</span><b>Da-NIEL</b></div><div class="note">граница слогов: Da-NIEL</div></div></div>
+<div class="row r" data-s="r"><div class="n">2.6</div><div class="body"><div class="q">señora</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>se ÑOR a</div><div class="fix"><span class="lbl">Верно</span><b>se-ÑO-ra</b></div><div class="note">одиночная согласная начинает следующий слог: se-ÑO-ra</div></div></div>
+<div class="row r" data-s="r"><div class="n">2.7</div><div class="body"><div class="q">ustedes</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>us TED es</div><div class="fix"><span class="lbl">Верно</span><b>us-TE-des</b></div><div class="note">одиночная согласная начинает следующий слог: us-TE-des</div></div></div>
+<div class="row r" data-s="r"><div class="n">2.8</div><div class="body"><div class="q">nosotros</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>nos OT ros</div><div class="fix"><span class="lbl">Верно</span><b>no-SO-tros</b></div><div class="note">одиночная согласная начинает следующий слог: no-SO-tros</div></div></div>
+<div class="row r" data-s="r"><div class="n">2.9</div><div class="body"><div class="q">mujer</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>muj ER</div><div class="fix"><span class="lbl">Верно</span><b>mu-JER</b></div><div class="note">граница слогов: mu-JER</div></div></div>
+<div class="row g" data-s="g"><div class="n">2.10</div><div class="body"><div class="q">trabajo</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>tra BA jo</div></div></div>
+<div class="row r" data-s="r"><div class="n">2.11</div><div class="body"><div class="q">hermano</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>her MAN o</div><div class="fix"><span class="lbl">Верно</span><b>her-MA-no</b></div><div class="note">одиночная согласная начинает следующий слог: her-MA-no</div></div></div>
+<div class="row r" data-s="r"><div class="n">2.12</div><div class="body"><div class="q">Gabriela</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>gab RIE la</div><div class="fix"><span class="lbl">Верно</span><b>Ga-BRIE-la</b></div><div class="note">br — неразрывная пара: Ga-BRIE-la</div></div></div></section>
+<section class="task"><h2><span>Задание 3. Нужен ли знак ударения</span><span class="score">верно 9 из 12</span></h2><div class="row g" data-s="g"><div class="n">3.1</div><div class="body"><div class="q">SA-ba-do</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>sábado</div></div></div>
+<div class="row g" data-s="g"><div class="n">3.2</div><div class="body"><div class="q">ma-MA</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>mamá</div></div></div>
+<div class="row g" data-s="g"><div class="n">3.3</div><div class="body"><div class="q">AR-bol</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>árbol</div></div></div>
+<div class="row r" data-s="r"><div class="n">3.4</div><div class="body"><div class="q">E-xa-men</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>éxamen</div><div class="fix"><span class="lbl">Верно</span><b>examen</b></div><div class="note">слово на n, ударение на предпоследнем слоге — знак не нужен</div></div></div>
+<div class="row g" data-s="g"><div class="n">3.5</div><div class="body"><div class="q">VIER-nes</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>viernes</div></div></div>
+<div class="row g" data-s="g"><div class="n">3.6</div><div class="body"><div class="q">co-MER</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>comer</div></div></div>
+<div class="row g" data-s="g"><div class="n">3.7</div><div class="body"><div class="q">por-tu-GUES</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>portugués</div></div></div>
+<div class="row r" data-s="r"><div class="n">3.8</div><div class="body"><div class="q">re-SU-men</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>resúmen</div><div class="fix"><span class="lbl">Верно</span><b>resumen</b></div><div class="note">слово на n, ударение на предпоследнем слоге — знак не нужен</div></div></div>
+<div class="row r" data-s="r"><div class="n">3.9</div><div class="body"><div class="q">Ja-PON</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>japon</div><div class="fix"><span class="lbl">Верно</span><b>Japón</b></div><div class="note">ударение на последнем слоге, слово на n — нужен знак (страна — с заглавной)</div></div></div>
+<div class="row y" data-s="y"><div class="n">3.10</div><div class="body"><div class="q">MA-la-ga</div><div class="a"><span class="mark">≈</span><span class="lbl">Ответ</span>málaga</div><div class="fix"><span class="lbl">Верно</span><b>Málaga</b></div><div class="note">написано со строчной (название — с заглавной); знак поставлен верно</div></div></div>
+<div class="row g" data-s="g"><div class="n">3.11</div><div class="body"><div class="q">TU-nel</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>túnel</div></div></div>
+<div class="row g" data-s="g"><div class="n">3.12</div><div class="body"><div class="q">pa-RED</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>pared</div></div></div></section>
+<section class="task"><h2><span>Задание 4. Звук слабой гласной в дифтонге</span><span class="score">верно 9 из 12</span></h2><div class="row g" data-s="g"><div class="n">4.1</div><div class="body"><div class="q">Italia (ia)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>[j] — i перед сильной</div></div></div>
+<div class="row r" data-s="r"><div class="n">4.2</div><div class="body"><div class="q">Laura (au)</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>[i̯] — i (y) после сильной</div><div class="fix"><span class="lbl">Верно</span><b>[u̯] — u после сильной</b></div><div class="note">в au слабая гласная u → [u̯]</div></div></div>
+<div class="row g" data-s="g"><div class="n">4.3</div><div class="body"><div class="q">veinte (ei)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>[i̯] — i (y) после сильной</div></div></div>
+<div class="row g" data-s="g"><div class="n">4.4</div><div class="body"><div class="q">Juan (ua)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>[w] — u перед сильной</div></div></div>
+<div class="row g" data-s="g"><div class="n">4.5</div><div class="body"><div class="q">fuego (ue)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>[w] — u перед сильной</div></div></div>
+<div class="row g" data-s="g"><div class="n">4.6</div><div class="body"><div class="q">boina (oi)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>[i̯] — i (y) после сильной</div></div></div>
+<div class="row g" data-s="g"><div class="n">4.7</div><div class="body"><div class="q">bien (ie)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>[j] — i перед сильной</div></div></div>
+<div class="row g" data-s="g"><div class="n">4.8</div><div class="body"><div class="q">neutro (eu)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>[u̯] — u после сильной</div></div></div>
+<div class="row r" data-s="r"><div class="n">4.9</div><div class="body"><div class="q">rey (ey)</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>[w] — u перед сильной</div><div class="fix"><span class="lbl">Верно</span><b>[i̯] — i (y) после сильной</b></div><div class="note">y на конце слова — гласная i после e → [i̯]</div></div></div>
+<div class="row g" data-s="g"><div class="n">4.10</div><div class="body"><div class="q">radio (io)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>[j] — i перед сильной</div></div></div>
+<div class="row r" data-s="r"><div class="n">4.11</div><div class="body"><div class="q">Eduardo (ua)</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>[u̯] — u после сильной</div><div class="fix"><span class="lbl">Верно</span><b>[w] — u перед сильной</b></div><div class="note">в Eduardo u стоит перед a → [w]</div></div></div>
+<div class="row g" data-s="g"><div class="n">4.12</div><div class="body"><div class="q">pausa (au)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>[u̯] — u после сильной</div></div></div></section>
+<section class="task"><h2><span>Задание 5. Звук буквы g</span><span class="score">верно 7 из 10</span></h2><div class="row g" data-s="g"><div class="n">5.1</div><div class="body"><div class="q">grande (g)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>[g] — «г»</div></div></div>
+<div class="row r" data-s="r"><div class="n">5.2</div><div class="body"><div class="q">el grupo (g)</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>[x] — «х»</div><div class="fix"><span class="lbl">Верно</span><b>[γ] — щелевой «г»</b></div><div class="note">[x] только перед e, i; после l (el grupo) → [γ]</div></div></div>
+<div class="row r" data-s="r"><div class="n">5.3</div><div class="body"><div class="q">un grupo (g)</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>[x] — «х»</div><div class="fix"><span class="lbl">Верно</span><b>[g] — «г»</b></div><div class="note">[x] только перед e, i; после n (un grupo) → [g]</div></div></div>
+<div class="row g" data-s="g"><div class="n">5.4</div><div class="body"><div class="q">hago (g)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>[γ] — щелевой «г»</div></div></div>
+<div class="row r" data-s="r"><div class="n">5.5</div><div class="body"><div class="q">gimnasio (g)</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>[g] — «г»</div><div class="fix"><span class="lbl">Верно</span><b>[x] — «х»</b></div><div class="note">gi = [x]</div></div></div>
+<div class="row g" data-s="g"><div class="n">5.6</div><div class="body"><div class="q">ingeniero (g)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>[x] — «х»</div></div></div>
+<div class="row g" data-s="g"><div class="n">5.7</div><div class="body"><div class="q">mango (g)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>[g] — «г»</div></div></div>
+<div class="row g" data-s="g"><div class="n">5.8</div><div class="body"><div class="q">la gente (g)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>[x] — «х»</div></div></div>
+<div class="row g" data-s="g"><div class="n">5.9</div><div class="body"><div class="q">Diego (g)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>[γ] — щелевой «г»</div></div></div>
+<div class="row g" data-s="g"><div class="n">5.10</div><div class="body"><div class="q">alguno (g)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>[γ] — щелевой «г»</div></div></div></section>
+<section class="task"><h2><span>Задание 6. Звук букв b, v</span><span class="score">верно 7 из 10</span></h2><div class="row g" data-s="g"><div class="n">6.1</div><div class="body"><div class="q">vaso (v)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>[b] — «б»</div></div></div>
+<div class="row g" data-s="g"><div class="n">6.2</div><div class="body"><div class="q">el vaso (v)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>[β] — щелевой, губы не смыкаются</div></div></div>
+<div class="row r" data-s="r"><div class="n">6.3</div><div class="body"><div class="q">un vaso (v)</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>[β] — щелевой, губы не смыкаются</div><div class="fix"><span class="lbl">Верно</span><b>[b] — «б»</b></div><div class="note">после n всегда [b] (n звучит как [m])</div></div></div>
+<div class="row g" data-s="g"><div class="n">6.4</div><div class="body"><div class="q">novio (v)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>[β] — щелевой, губы не смыкаются</div></div></div>
+<div class="row g" data-s="g"><div class="n">6.5</div><div class="body"><div class="q">sombra (b)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>[b] — «б»</div></div></div>
+<div class="row g" data-s="g"><div class="n">6.6</div><div class="body"><div class="q">cambio (b)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>[b] — «б»</div></div></div>
+<div class="row g" data-s="g"><div class="n">6.7</div><div class="body"><div class="q">el verbo (v)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>[β] — щелевой, губы не смыкаются</div></div></div>
+<div class="row r" data-s="r"><div class="n">6.8</div><div class="body"><div class="q">muy bien (b)</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>[b] — «б»</div><div class="fix"><span class="lbl">Верно</span><b>[β] — щелевой, губы не смыкаются</b></div><div class="note">muy кончается гласным звуком, b между гласными → [β]</div></div></div>
+<div class="row r" data-s="r"><div class="n">6.9</div><div class="body"><div class="q">enviar (v)</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>[β] — щелевой, губы не смыкаются</div><div class="fix"><span class="lbl">Верно</span><b>[b] — «б»</b></div><div class="note">после n всегда [b]: enviar [em'bjar]</div></div></div>
+<div class="row g" data-s="g"><div class="n">6.10</div><div class="body"><div class="q">Eva (v)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>[β] — щелевой, губы не смыкаются</div></div></div></section>
+<section class="task"><h2><span>Задание 7. Замените местоимением</span><span class="score">верно 8 из 11</span></h2><div class="row r" data-s="r"><div class="n">7.1</div><div class="body"><div class="q">Pedro</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>el</div><div class="fix"><span class="lbl">Верно</span><b>él</b></div><div class="note">без знака el — артикль, а не «он»; в задании просили знак</div></div></div>
+<div class="row g" data-s="g"><div class="n">7.2</div><div class="body"><div class="q">Lucía</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>ella</div></div></div>
+<div class="row g" data-s="g"><div class="n">7.3</div><div class="body"><div class="q">Pedro y Carlos</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>ellos</div></div></div>
+<div class="row g" data-s="g"><div class="n">7.4</div><div class="body"><div class="q">Lucía y Carmen</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>ellas</div></div></div>
+<div class="row g" data-s="g"><div class="n">7.5</div><div class="body"><div class="q">Lucía, Carmen y Pedro</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>ellos</div></div></div>
+<div class="row g" data-s="g"><div class="n">7.6</div><div class="body"><div class="q">Pedro y yo (я — мужчина)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>nosotros</div></div></div>
+<div class="row g" data-s="g"><div class="n">7.7</div><div class="body"><div class="q">Lucía y yo (я — женщина)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>nosotras</div></div></div>
+<div class="row g" data-s="g"><div class="n">7.8</div><div class="body"><div class="q">Pedro y yo (я — женщина)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>nosotros</div></div></div>
+<div class="row r" data-s="r"><div class="n">7.9</div><div class="body"><div class="q">Carlos y tú (ты — мужчина)</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>vosotroa</div><div class="fix"><span class="lbl">Верно</span><b>vosotros</b></div><div class="note">опечатка в самой проверяемой форме (vosotroa), по разбору — ошибка</div></div></div>
+<div class="row g" data-s="g"><div class="n">7.10</div><div class="body"><div class="q">Carmen y tú (ты — женщина)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>vosotras</div></div></div>
+<div class="row r" data-s="r"><div class="n">7.11</div><div class="body"><div class="q">la señora García y usted</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>unstedes</div><div class="fix"><span class="lbl">Верно</span><b>ustedes</b></div><div class="note">опечатка в самой проверяемой форме (unstedes), по разбору — ошибка</div></div></div></section>
+<section class="task"><h2><span>Задание 8. Как обратиться</span><span class="score">верно 8 из 8</span></h2><div class="row g" data-s="g"><div class="n">8.1</div><div class="body"><div class="q">к подруге</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>tú</div></div></div>
+<div class="row g" data-s="g"><div class="n">8.2</div><div class="body"><div class="q">к незнакомому пожилому мужчине на улице</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>usted</div></div></div>
+<div class="row g" data-s="g"><div class="n">8.3</div><div class="body"><div class="q">к двум друзьям (оба мужчины)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>vosotros</div></div></div>
+<div class="row g" data-s="g"><div class="n">8.4</div><div class="body"><div class="q">к трём подругам</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>vosotras</div></div></div>
+<div class="row g" data-s="g"><div class="n">8.5</div><div class="body"><div class="q">к другу и подруге вместе</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>vosotros</div></div></div>
+<div class="row g" data-s="g"><div class="n">8.6</div><div class="body"><div class="q">к группе незнакомых людей</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>ustedes</div></div></div>
+<div class="row g" data-s="g"><div class="n">8.7</div><div class="body"><div class="q">к преподавателю, с которым вы на «Вы»</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>usted</div></div></div>
+<div class="row g" data-s="g"><div class="n">8.8</div><div class="body"><div class="q">к своему брату</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>tú</div></div></div></section>
+<section class="task"><h2><span>Задание 9. Род: el или la</span><span class="score">верно 11 из 14</span></h2><div class="row g" data-s="g"><div class="n">9.1</div><div class="body"><div class="q">museo (музей)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>el</div></div></div>
+<div class="row g" data-s="g"><div class="n">9.2</div><div class="body"><div class="q">playa (пляж)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>la</div></div></div>
+<div class="row g" data-s="g"><div class="n">9.3</div><div class="body"><div class="q">verdad (правда)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>la</div></div></div>
+<div class="row g" data-s="g"><div class="n">9.4</div><div class="body"><div class="q">lección (урок)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>la</div></div></div>
+<div class="row g" data-s="g"><div class="n">9.5</div><div class="body"><div class="q">viaje (поездка)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>el</div></div></div>
+<div class="row g" data-s="g"><div class="n">9.6</div><div class="body"><div class="q">color (цвет)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>el</div></div></div>
+<div class="row r" data-s="r"><div class="n">9.7</div><div class="body"><div class="q">libertad (свобода)</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>el</div><div class="fix"><span class="lbl">Верно</span><b>la</b></div><div class="note">слова на -dad, -tad — женского рода</div></div></div>
+<div class="row g" data-s="g"><div class="n">9.8</div><div class="body"><div class="q">televisión (телевидение)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>la</div></div></div>
+<div class="row g" data-s="g"><div class="n">9.9</div><div class="body"><div class="q">programa (программа)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>el</div></div></div>
+<div class="row r" data-s="r"><div class="n">9.10</div><div class="body"><div class="q">planeta (планета)</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>la</div><div class="fix"><span class="lbl">Верно</span><b>el</b></div><div class="note">греческие слова на -ma, -ta — мужского рода (el planeta)</div></div></div>
+<div class="row r" data-s="r"><div class="n">9.11</div><div class="body"><div class="q">aula (аудитория, класс)</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>la</div><div class="fix"><span class="lbl">Верно</span><b>el</b></div><div class="note">aula начинается с ударного a-: el aula (род женский)</div></div></div>
+<div class="row g" data-s="g"><div class="n">9.12</div><div class="body"><div class="q">cuaderno (тетрадь)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>el</div></div></div>
+<div class="row g" data-s="g"><div class="n">9.13</div><div class="body"><div class="q">lenguaje (язык, речь)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>el</div></div></div>
+<div class="row g" data-s="g"><div class="n">9.14</div><div class="body"><div class="q">ventana (окно)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>la</div></div></div></section>
+<section class="task"><h2><span>Задание 10. Артикль un или una</span><span class="score">верно 14 из 14</span></h2><div class="row g" data-s="g"><div class="n">10.1</div><div class="body"><div class="q">trabajo (работа)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>un</div></div></div>
+<div class="row g" data-s="g"><div class="n">10.2</div><div class="body"><div class="q">vida (жизнь)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>una</div></div></div>
+<div class="row g" data-s="g"><div class="n">10.3</div><div class="body"><div class="q">familia (семья)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>una</div></div></div>
+<div class="row g" data-s="g"><div class="n">10.4</div><div class="body"><div class="q">mujer (женщина)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>una</div></div></div>
+<div class="row g" data-s="g"><div class="n">10.5</div><div class="body"><div class="q">hijo (сын)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>un</div></div></div>
+<div class="row g" data-s="g"><div class="n">10.6</div><div class="body"><div class="q">país (страна)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>un</div></div></div>
+<div class="row g" data-s="g"><div class="n">10.7</div><div class="body"><div class="q">pariente (родственник)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>un</div></div></div>
+<div class="row g" data-s="g"><div class="n">10.8</div><div class="body"><div class="q">pariente (родственница)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>una</div></div></div>
+<div class="row g" data-s="g"><div class="n">10.9</div><div class="body"><div class="q">sistema (система)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>un</div></div></div>
+<div class="row g" data-s="g"><div class="n">10.10</div><div class="body"><div class="q">dirección (адрес)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>una</div></div></div>
+<div class="row g" data-s="g"><div class="n">10.11</div><div class="body"><div class="q">universidad (университет)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>una</div></div></div>
+<div class="row g" data-s="g"><div class="n">10.12</div><div class="body"><div class="q">periodista (журналистка)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>una</div></div></div>
+<div class="row g" data-s="g"><div class="n">10.13</div><div class="body"><div class="q">estudiante (студент)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>un</div></div></div>
+<div class="row g" data-s="g"><div class="n">10.14</div><div class="body"><div class="q">idea (идея)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>una</div></div></div></section>
+<section class="task"><h2><span>Задание 11. Женский род</span><span class="score">верно 11 из 11</span></h2><div class="row g" data-s="g"><div class="n">11.1</div><div class="body"><div class="q">el amigo</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>la amiga</div></div></div>
+<div class="row g" data-s="g"><div class="n">11.2</div><div class="body"><div class="q">el profesor</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>la profesora</div></div></div>
+<div class="row g" data-s="g"><div class="n">11.3</div><div class="body"><div class="q">el estudiante</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>la estudiante</div></div></div>
+<div class="row g" data-s="g"><div class="n">11.4</div><div class="body"><div class="q">el pianista</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>la pianista</div></div></div>
+<div class="row g" data-s="g"><div class="n">11.5</div><div class="body"><div class="q">el hermano</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>la hermana</div></div></div>
+<div class="row g" data-s="g"><div class="n">11.6</div><div class="body"><div class="q">el ingeniero</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>la ingeniera</div></div></div>
+<div class="row g" data-s="g"><div class="n">11.7</div><div class="body"><div class="q">el doctor</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>la doctora</div></div></div>
+<div class="row g" data-s="g"><div class="n">11.8</div><div class="body"><div class="q">el turista</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>la turista</div></div></div>
+<div class="row g" data-s="g"><div class="n">11.9</div><div class="body"><div class="q">el abuelo</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>la abuela</div></div></div>
+<div class="row g" data-s="g"><div class="n">11.10</div><div class="body"><div class="q">el escritor</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>la escritora</div></div></div>
+<div class="row g" data-s="g"><div class="n">11.11</div><div class="body"><div class="q">el camarero</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>la camarera</div></div></div></section>
+<section class="task"><h2><span>Задание 12. del, al</span><span class="score">верно 2 из 6</span></h2><div class="row g" data-s="g"><div class="n">12.1</div><div class="body"><div class="q">de + el profesor</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>del profesor</div></div></div>
+<div class="row r" data-s="r"><div class="n">12.2</div><div class="body"><div class="q">a + el chico</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>a el chico</div><div class="fix"><span class="lbl">Верно</span><b>al chico</b></div><div class="note">a + el всегда сливаются: al</div></div></div>
+<div class="row r" data-s="r"><div class="n">12.3</div><div class="body"><div class="q">de + la ciudad</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>del ciudad</div><div class="fix"><span class="lbl">Верно</span><b>de la ciudad</b></div><div class="note">сливается только el; с la слияния нет</div></div></div>
+<div class="row g" data-s="g"><div class="n">12.4</div><div class="body"><div class="q">a + la señora</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>a la señora</div></div></div>
+<div class="row r" data-s="r"><div class="n">12.5</div><div class="body"><div class="q">a + El Salvador</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>a el Salvador</div><div class="fix"><span class="lbl">Верно</span><b>a El Salvador</b></div><div class="note">El — часть названия, пишется с заглавной и не сливается</div></div></div>
+<div class="row r" data-s="r"><div class="n">12.6</div><div class="body"><div class="q">a + el hotel</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>a el hotel</div><div class="fix"><span class="lbl">Верно</span><b>al hotel</b></div><div class="note">a + el всегда сливаются: al</div></div></div></section>
+<section class="task"><h2><span>Задание 13. Перевод фраз</span><span class="score">верно 6 из 10</span></h2><div class="row y" data-s="y"><div class="n">13.1</div><div class="body"><div class="q">Меня зовут Елена.</div><div class="a"><span class="mark">≈</span><span class="lbl">Ответ</span>me llamo elena</div><div class="fix"><span class="lbl">Верно</span><b>Me llamo Elena.</b></div><div class="note">имя с заглавной; перевод верен по словам</div></div></div>
+<div class="row y" data-s="y"><div class="n">13.2</div><div class="body"><div class="q">Как его зовут?</div><div class="a"><span class="mark">≈</span><span class="lbl">Ответ</span>como se llama</div><div class="fix"><span class="lbl">Верно</span><b>¿Cómo se llama?</b></div><div class="note">нет ¿ ? и знака в cómo; перевод верен по словам</div></div></div>
+<div class="row r" data-s="r"><div class="n">13.3</div><div class="body"><div class="q">Его зовут Карлос.</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>el llama carlos</div><div class="fix"><span class="lbl">Верно</span><b>Se llama Carlos.</b></div><div class="note">пропущено se: «его зовут» = se llama (или Él se llama Carlos)</div></div></div>
+<div class="row r" data-s="r"><div class="n">13.4</div><div class="body"><div class="q">Как Вас зовут?</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>como te llamas</div><div class="fix"><span class="lbl">Верно</span><b>¿Cómo se llama usted?</b></div><div class="note">«Вы» — usted + форма 3-го лица (se llama), а не te llamas; нет ¿ и знака</div></div></div>
+<div class="row y" data-s="y"><div class="n">13.5</div><div class="body"><div class="q">Тебя зовут Лусия?</div><div class="a"><span class="mark">≈</span><span class="lbl">Ответ</span>te llamas lucia?</div><div class="fix"><span class="lbl">Верно</span><b>¿Te llamas Lucía?</b></div><div class="note">нет ¿, заглавной и знака в Lucía; перевод верен по словам</div></div></div>
+<div class="row y" data-s="y"><div class="n">13.6</div><div class="body"><div class="q">Он из Севильи.</div><div class="a"><span class="mark">≈</span><span class="lbl">Ответ</span>es de sevilla</div><div class="fix"><span class="lbl">Верно</span><b>Es de Sevilla.</b></div><div class="note">Sevilla — с заглавной; перевод верен по словам</div></div></div>
+<div class="row r" data-s="r"><div class="n">13.7</div><div class="body"><div class="q">Ты из Москвы?</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>tu eres moscu?</div><div class="fix"><span class="lbl">Верно</span><b>¿Eres de Moscú?</b></div><div class="note">пропущено de («быть из» — ser de); нет ¿ и знака в Moscú; tu → tú</div></div></div>
+<div class="row r" data-s="r"><div class="n">13.8</div><div class="body"><div class="q">Вы из Франции, не так ли?</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>eres de francia, no?</div><div class="fix"><span class="lbl">Верно</span><b>Usted es de Francia, ¿no?</b></div><div class="note">«Вы» = usted + es, eres — форма для tú; нет ¿ и заглавной</div></div></div>
+<div class="row y" data-s="y"><div class="n">13.9</div><div class="body"><div class="q">Она не из Испании.</div><div class="a"><span class="mark">≈</span><span class="lbl">Ответ</span>ella no es de españa</div><div class="fix"><span class="lbl">Верно</span><b>Ella no es de España.</b></div><div class="note">España — с заглавной; перевод верен по словам</div></div></div>
+<div class="row g" data-s="g"><div class="n">13.10</div><div class="body"><div class="q">Он испанец, а она русская.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>él es español y ella es rusa</div></div></div></section>
+<section class="task"><h2><span>Задание 14. Вопросы и заметки</span></h2><div class="row i" data-s="i"><div class="n">14.1</div><div class="body"><div class="q">Вопросы</div><div class="a"><span class="mark">•</span><span class="lbl">Ответ</span>Присылай с новым уроком, на следующий день проценты правильных ответов</div></div></div></section>
+  <p class="foot">Ответы — ровно как присланы; «Верно» — правильный вариант для жёлтых и красных пунктов.</p>
+</main>
+<script>
+  Array.prototype.forEach.call(document.querySelectorAll('.filters button'), function (b) {
+    b.addEventListener('click', function () {
+      document.body.className = b.getAttribute('data-f');
+      Array.prototype.forEach.call(document.querySelectorAll('.filters button'), function (x) { x.classList.toggle('on', x === b); });
+    });
+  });
+</script>
+</body>
+</html>

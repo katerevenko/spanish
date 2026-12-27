@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* Тема: по системной настройке, кнопка ◐ запоминает выбор (общий ключ для всего сайта). */
+(function () {
+  var d = document.documentElement, K = 'spanish-course:theme', mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null, mem = null;
+  function saved() { if (mem) return mem; try { return localStorage.getItem(K); } catch (e) { return null; } }
+  function apply() { var t = saved(); d.classList.toggle('dark', t ? t === 'dark' : !!(mq && mq.matches)); }
+  apply();
+  if (mq) { if (mq.addEventListener) mq.addEventListener('change', apply); else if (mq.addListener) mq.addListener(apply); }
+  window.spanishTheme = { toggle: function () { mem = d.classList.contains('dark') ? 'light' : 'dark'; try { localStorage.setItem(K, mem); } catch (e) {} apply(); } };
+})();
+</script>
+<title>Разбор ошибок: урок 07</title>
+<style>
+  :root { --fg:#1d1d1f; --bg:#fff; --muted:#6b6b70; --line:#dedee3; --card:#fafafa; --accent:#b3261e;
+          --g-bg:#e4f5e8; --g-bd:#2e9e50; --y-bg:#fff6d6; --y-bd:#d9a400; --r-bg:#fde7e5; --r-bd:#d33a2f; --i-bg:#f0f0f3; --i-bd:#9a9aa3; }
+  html { color-scheme: light; }
+  html.dark { color-scheme: dark; --fg:#e6e6ea; --bg:#121214; --muted:#a0a0a8; --line:#34343b; --card:#1b1b1f; --accent:#ee6b62;
+          --g-bg:#16301e; --g-bd:#3fae63; --y-bg:#363012; --y-bd:#d9b11e; --r-bg:#3a1c1a; --r-bd:#e5584d; --i-bg:#222226; --i-bd:#6c6c75; }
+  body { margin:0; font:17px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; color:var(--fg); background:var(--bg); }
+  #bar { position:sticky; top:0; z-index:5; display:flex; justify-content:space-between; align-items:center; padding:8px 14px; background:var(--bg); border-bottom:1px solid var(--line); font-size:15px; }
+  #bar a { color:inherit; }
+  #themeBtn { font:inherit; font-size:15px; line-height:1; padding:4px 9px; margin-left:10px; background:transparent; color:var(--fg); border:1px solid var(--line); border-radius:8px; cursor:pointer; }
+  main { max-width:760px; margin:0 auto; padding:12px 14px 60px; }
+  h1 { font-size:1.4em; margin:10px 0 4px; }
+  h2 { font-size:1.12em; margin:26px 0 8px; display:flex; justify-content:space-between; gap:10px; align-items:baseline; }
+  .score { font-size:.85em; font-weight:400; color:var(--muted); white-space:nowrap; }
+  .muted { color:var(--muted); font-size:.92em; }
+  .sum { border:1px solid var(--line); background:var(--card); border-radius:12px; padding:12px 14px; margin:12px 0; }
+  .big { font-size:1.7em; font-weight:700; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+  .chip { padding:2px 10px; border-radius:999px; border:1px solid; font-size:.9em; }
+  .chip.g { background:var(--g-bg); border-color:var(--g-bd); } .chip.y { background:var(--y-bg); border-color:var(--y-bd); } .chip.r { background:var(--r-bg); border-color:var(--r-bd); }
+  .filters { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 0; }
+  .filters button { font:inherit; font-size:15px; padding:5px 12px; border:1px solid var(--line); border-radius:8px; background:transparent; color:var(--fg); cursor:pointer; }
+  .filters button.on { background:var(--fg); color:var(--bg); }
+  .row { display:flex; gap:10px; border-left:6px solid; border-radius:8px; padding:8px 10px; margin:7px 0; }
+  .row.g { background:var(--g-bg); border-color:var(--g-bd); } .row.y { background:var(--y-bg); border-color:var(--y-bd); }
+  .row.r { background:var(--r-bg); border-color:var(--r-bd); } .row.i { background:var(--i-bg); border-color:var(--i-bd); }
+  .n { flex:none; width:2.6em; font-weight:700; color:var(--muted); font-size:.9em; padding-top:2px; }
+  .body { flex:1; min-width:0; overflow-wrap:anywhere; }
+  .q { color:var(--muted); font-size:.92em; }
+  .a, .fix { margin-top:2px; }
+  .lbl { font-size:.8em; text-transform:uppercase; letter-spacing:.03em; color:var(--muted); margin-right:4px; }
+  .mark { font-weight:700; margin-right:4px; }
+  .g .mark { color:var(--g-bd); } .y .mark { color:var(--y-bd); } .r .mark { color:var(--r-bd); }
+  .fix b { font-weight:600; }
+  .note { margin-top:3px; font-size:.9em; color:var(--muted); }
+  .none { font-style:italic; color:var(--muted); }
+  body.f-err .row.g, body.f-err .row.i { display:none; }
+  body.f-red .row.g, body.f-red .row.y, body.f-red .row.i { display:none; }
+  .foot { margin-top:30px; font-size:.85em; color:var(--muted); }
+</style>
+</head>
+<body>
+<div id="bar"><span><a href="../../">← все уроки</a></span><span><a href="../../lessons/07/">страница урока</a><button id="themeBtn" type="button" onclick="spanishTheme.toggle()" aria-label="Светлая или тёмная тема">◐</button></span></div>
+<main>
+  <h1>Разбор ошибок: урок 07</h1>
+  <div class="muted">Спряжение правильных глаголов. Пройден 25.12.2026, 21:36, время на странице: 54 мин 4 с.</div>
+  <div class="sum">
+    <div class="big">Верно 56 из 85 — 66 %</div>
+    <div class="chips"><span class="chip g">✓ верно: 45</span><span class="chip y">≈ почти верно: 11</span><span class="chip r">✗ неверно: 29</span></div>
+    <div class="muted" style="margin-top:8px">Итог — по разбору урока: мелочи вне предмета задания (опечатка в слове, которое не проверялось, ¿ ?, заглавная) процент не снижают, поэтому такие пункты жёлтые и засчитаны. Красные — ошибки.</div>
+    <div class="filters" role="group" aria-label="Фильтр"><button type="button" class="on" data-f="">Все пункты</button><button type="button" data-f="f-err">Только ошибки и неточности</button><button type="button" data-f="f-red">Только неверные</button></div>
+  </div>
+<section class="task"><h2><span>Задание 1. Спряжение</span><span class="score">верно 14 из 18</span></h2><div class="row g" data-s="g"><div class="n">1.1</div><div class="body"><div class="q">escuchar — yo</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>escucho</div></div></div>
+<div class="row g" data-s="g"><div class="n">1.2</div><div class="body"><div class="q">escuchar — tú</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>escuchas</div></div></div>
+<div class="row g" data-s="g"><div class="n">1.3</div><div class="body"><div class="q">escuchar — él / ella / usted</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>escucha</div></div></div>
+<div class="row g" data-s="g"><div class="n">1.4</div><div class="body"><div class="q">escuchar — nosotros</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>escuchamos</div></div></div>
+<div class="row r" data-s="r"><div class="n">1.5</div><div class="body"><div class="q">escuchar — vosotros</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>escuchais</div><div class="fix"><span class="lbl">Верно</span><b>escucháis</b></div><div class="note">vosotros: окончание верное, но нет знака (часть проверяемой формы)</div></div></div>
+<div class="row g" data-s="g"><div class="n">1.6</div><div class="body"><div class="q">escuchar — ellos / ellas / ustedes</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>escuchan</div></div></div>
+<div class="row g" data-s="g"><div class="n">1.7</div><div class="body"><div class="q">aprender — yo</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>aprendo</div></div></div>
+<div class="row g" data-s="g"><div class="n">1.8</div><div class="body"><div class="q">aprender — tú</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>aprendes</div></div></div>
+<div class="row g" data-s="g"><div class="n">1.9</div><div class="body"><div class="q">aprender — él / ella / usted</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>aprende</div></div></div>
+<div class="row g" data-s="g"><div class="n">1.10</div><div class="body"><div class="q">aprender — nosotros</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>aprendemos</div></div></div>
+<div class="row r" data-s="r"><div class="n">1.11</div><div class="body"><div class="q">aprender — vosotros</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>aprendeis</div><div class="fix"><span class="lbl">Верно</span><b>aprendéis</b></div><div class="note">vosotros: нет знака (часть проверяемой формы)</div></div></div>
+<div class="row g" data-s="g"><div class="n">1.12</div><div class="body"><div class="q">aprender — ellos / ellas / ustedes</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>aprenden</div></div></div>
+<div class="row g" data-s="g"><div class="n">1.13</div><div class="body"><div class="q">escribir — yo</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>escribo</div></div></div>
+<div class="row r" data-s="r"><div class="n">1.14</div><div class="body"><div class="q">escribir — tú</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>escribis</div><div class="fix"><span class="lbl">Верно</span><b>escribes</b></div><div class="note">у -ir в форме tú окончание -es; -ís только у vosotros</div></div></div>
+<div class="row g" data-s="g"><div class="n">1.15</div><div class="body"><div class="q">escribir — él / ella / usted</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>escribe</div></div></div>
+<div class="row g" data-s="g"><div class="n">1.16</div><div class="body"><div class="q">escribir — nosotros</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>escribimos</div></div></div>
+<div class="row r" data-s="r"><div class="n">1.17</div><div class="body"><div class="q">escribir — vosotros</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>escribis</div><div class="fix"><span class="lbl">Верно</span><b>escribís</b></div><div class="note">vosotros: нет знака (часть проверяемой формы)</div></div></div>
+<div class="row g" data-s="g"><div class="n">1.18</div><div class="body"><div class="q">escribir — ellos / ellas / ustedes</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>escriben</div></div></div></section>
+<section class="task"><h2><span>Задание 2. Форма глагола</span><span class="score">верно 7 из 10</span></h2><div class="row g" data-s="g"><div class="n">2.1</div><div class="body"><div class="q">María y Pilar (trabajar) … en un banco.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>trabajan</div></div></div>
+<div class="row r" data-s="r"><div class="n">2.2</div><div class="body"><div class="q">(abrir, nosotros) … la ventana.</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>abriamos</div><div class="fix"><span class="lbl">Верно</span><b>abrimos</b></div><div class="note">основа abr- + -imos, лишняя -a-</div></div></div>
+<div class="row g" data-s="g"><div class="n">2.3</div><div class="body"><div class="q">¿(trabajar) … usted aquí?</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>trabaja</div></div></div>
+<div class="row g" data-s="g"><div class="n">2.4</div><div class="body"><div class="q">Yo no (fumar) … .</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>fumo</div></div></div>
+<div class="row g" data-s="g"><div class="n">2.5</div><div class="body"><div class="q">¿(ser) … joven tu amigo?</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>es</div></div></div>
+<div class="row g" data-s="g"><div class="n">2.6</div><div class="body"><div class="q">Él (descansar) … ahora.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>descansa</div></div></div>
+<div class="row r" data-s="r"><div class="n">2.7</div><div class="body"><div class="q">Paula (leer) … muchos libros.</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>lea</div><div class="fix"><span class="lbl">Верно</span><b>lee</b></div><div class="note">у -er в форме él/ella окончание -e, а не -a</div></div></div>
+<div class="row r" data-s="r"><div class="n">2.8</div><div class="body"><div class="q">¿(vender, vosotros) … el coche?</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>vendeis</div><div class="fix"><span class="lbl">Верно</span><b>vendéis</b></div><div class="note">vosotros: нет знака</div></div></div>
+<div class="row g" data-s="g"><div class="n">2.9</div><div class="body"><div class="q">Mis padres (родители) (creer) … en Dios.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>creen</div></div></div>
+<div class="row g" data-s="g"><div class="n">2.10</div><div class="body"><div class="q">Tú (comprar) … mucha ropa, ¿verdad?</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>compras</div></div></div></section>
+<section class="task"><h2><span>Задание 3. Перевод на русский</span><span class="score">верно 3 из 6</span></h2><div class="row g" data-s="g"><div class="n">3.1</div><div class="body"><div class="q">Trabajamos en una oficina.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>мы работаем в офисе</div></div></div>
+<div class="row y" data-s="y"><div class="n">3.2</div><div class="body"><div class="q">¿Habláis alemán?</div><div class="a"><span class="mark">≈</span><span class="lbl">Ответ</span>вы говорите по немецки?</div><div class="fix"><span class="lbl">Верно</span><b>вы говорите по-немецки?</b></div><div class="note">по немецки → по-немецки (пропущен дефис)</div></div></div>
+<div class="row g" data-s="g"><div class="n">3.3</div><div class="body"><div class="q">No, gracias, no bebo café.</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>нет, спасибо, я не пью кофе.</div></div></div>
+<div class="row r" data-s="r"><div class="n">3.4</div><div class="body"><div class="q">Usted vive en Londres, ¿no?</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>он живет в лондоне, нет?</div><div class="fix"><span class="lbl">Верно</span><b>Вы живёте в Лондоне, да?</b></div><div class="note">usted — «Вы», а не «он»</div></div></div>
+<div class="row r" data-s="r"><div class="n">3.5</div><div class="body"><div class="q">¿Estudias o trabajas?</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>вы учитесь или работает?</div><div class="fix"><span class="lbl">Верно</span><b>Ты учишься или работаешь?</b></div><div class="note">-as — всегда «ты»</div></div></div>
+<div class="row r" data-s="r"><div class="n">3.6</div><div class="body"><div class="q">Creo que lees poco.</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>я думаю, что читаю мало</div><div class="fix"><span class="lbl">Верно</span><b>Думаю, что ты мало читаешь.</b></div><div class="note">lees — «ты читаешь», «я читаю» — leo</div></div></div></section>
+<section class="task"><h2><span>Задание 4. Вопрос на «Вы» и ответ</span><span class="score">верно 10 из 10</span></h2><div class="row g" data-s="g"><div class="n">4.1</div><div class="body"><div class="q">trabajar en un banco — вопрос на «Вы»</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>¿trabaja usted en un banco?</div></div></div>
+<div class="row g" data-s="g"><div class="n">4.2</div><div class="body"><div class="q">trabajar en un banco — ответ «нет»</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>no, no trabajo en un banco.</div></div></div>
+<div class="row y" data-s="y"><div class="n">4.3</div><div class="body"><div class="q">estudiar idiomas — вопрос на «Вы»</div><div class="a"><span class="mark">≈</span><span class="lbl">Ответ</span>¿estudia usted ibiomas?</div><div class="fix"><span class="lbl">Верно</span><b>¿estudia usted idiomas?</b></div><div class="note">ibiomas → idiomas (опечатка в слове; в разборе засчитано верно)</div></div></div>
+<div class="row g" data-s="g"><div class="n">4.4</div><div class="body"><div class="q">estudiar idiomas — ответ «нет»</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>no, no estudio idiomas.</div></div></div>
+<div class="row g" data-s="g"><div class="n">4.5</div><div class="body"><div class="q">leer periódicos — вопрос на «Вы»</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>¿lee usted periódicos?</div></div></div>
+<div class="row g" data-s="g"><div class="n">4.6</div><div class="body"><div class="q">leer periódicos — ответ «нет»</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>no, no leo periódicos.</div></div></div>
+<div class="row g" data-s="g"><div class="n">4.7</div><div class="body"><div class="q">escuchar música — вопрос на «Вы»</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>¿escucha usted música?</div></div></div>
+<div class="row g" data-s="g"><div class="n">4.8</div><div class="body"><div class="q">escuchar música — ответ «нет»</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>no, no escucho música.</div></div></div>
+<div class="row g" data-s="g"><div class="n">4.9</div><div class="body"><div class="q">comprar ropa — вопрос на «Вы»</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>¿compra usted ropa?</div></div></div>
+<div class="row g" data-s="g"><div class="n">4.10</div><div class="body"><div class="q">comprar ropa — ответ «нет»</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>no, no compro ropa.</div></div></div></section>
+<section class="task"><h2><span>Задание 5. Новое подлежащее</span><span class="score">верно 4 из 6</span></h2><div class="row y" data-s="y"><div class="n">5.1</div><div class="body"><div class="q">Canto bien. → Usted …</div><div class="a"><span class="mark">≈</span><span class="lbl">Ответ</span>canta usted bien.</div><div class="fix"><span class="lbl">Верно</span><b>usted canta bien</b></div><div class="note">верно; обычнее порядок «Usted canta bien»</div></div></div>
+<div class="row g" data-s="g"><div class="n">5.2</div><div class="body"><div class="q">No fumas. → Ellos …</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>no fuman.</div></div></div>
+<div class="row r" data-s="r"><div class="n">5.3</div><div class="body"><div class="q">Abro la ventana. → Ella …</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>abra la ventana.</div><div class="fix"><span class="lbl">Верно</span><b>ella abre la ventana</b></div><div class="note">-ir → -e (как lee), а не -a</div></div></div>
+<div class="row g" data-s="g"><div class="n">5.4</div><div class="body"><div class="q">Estudiamos español. → Yo …</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>estudio español.</div></div></div>
+<div class="row r" data-s="r"><div class="n">5.5</div><div class="body"><div class="q">Trabajamos aquí. → Vosotros …</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>trabahais aquí.</div><div class="fix"><span class="lbl">Верно</span><b>trabajáis aquí</b></div><div class="note">в основе j (trabaj-ar) и знак ударения</div></div></div>
+<div class="row g" data-s="g"><div class="n">5.6</div><div class="body"><div class="q">No lees mucho. → Nosotros …</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>no leemos mucho.</div></div></div></section>
+<section class="task"><h2><span>Задание 6. Перевод на испанский</span><span class="score">верно 3 из 6</span></h2><div class="row r" data-s="r"><div class="n">6.1</div><div class="body"><div class="q">Я работаю в банке, а моя подруга учится в университете.</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>trabajo en un banco y mi amiga estudia en un universidad</div><div class="fix"><span class="lbl">Верно</span><b>trabajo en un banco y mi amiga estudia en la universidad</b></div><div class="note">universidad — ж. р.: la universidad; в ответе un universidad</div></div></div>
+<div class="row y" data-s="y"><div class="n">6.2</div><div class="body"><div class="q">Вы (usted) много читаете? — Да, я читаю газеты.</div><div class="a"><span class="mark">≈</span><span class="lbl">Ответ</span>¿lee usted mucho? sí, leo periodicos.</div><div class="fix"><span class="lbl">Верно</span><b>¿Lee usted mucho? — Sí, leo periódicos.</b></div><div class="note">periodicos → periódicos (знак вне предмета); строчные буквы</div></div></div>
+<div class="row r" data-s="r"><div class="n">6.3</div><div class="body"><div class="q">Мы не курим и не пьём кофе.</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>no fumamos y no bibamos cofe</div><div class="fix"><span class="lbl">Верно</span><b>No fumamos ni bebemos café.</b></div><div class="note">beber → bebemos (основа beb-), «кофе» — café; «и не» после отрицания — ni (можно y no)</div></div></div>
+<div class="row r" data-s="r"><div class="n">6.4</div><div class="body"><div class="q">Что вы (vosotros) пишете? — Мы пишем письмо.</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>¿que usted escribis? escribimos un carta.</div><div class="fix"><span class="lbl">Верно</span><b>¿Qué escribís? — Escribimos una carta.</b></div><div class="note">«вы» (vosotros) — escribís, usted не нужен; вопросительное слово сразу перед глаголом; carta — ж. р.: una carta</div></div></div>
+<div class="row y" data-s="y"><div class="n">6.5</div><div class="body"><div class="q">Где они живут? — Они живут в Москве.</div><div class="a"><span class="mark">≈</span><span class="lbl">Ответ</span>¿donde viven? viven en moscu</div><div class="fix"><span class="lbl">Верно</span><b>¿Dónde viven? — Viven en Moscú.</b></div><div class="note">donde → dónde, moscu → Moscú (знаки вне предмета); строчные буквы</div></div></div>
+<div class="row y" data-s="y"><div class="n">6.6</div><div class="body"><div class="q">Ты много работаешь и мало отдыхаешь.</div><div class="a"><span class="mark">≈</span><span class="lbl">Ответ</span>tu trabajas mucho y descansas poco.</div><div class="fix"><span class="lbl">Верно</span><b>Trabajas mucho y descansas poco.</b></div><div class="note">tu → tú (знак вне предмета); строчная буква</div></div></div></section>
+<section class="task"><h2><span>Задание 7. На «Вы»</span><span class="score">верно 0 из 6</span></h2><div class="row r" data-s="r"><div class="n">7.1</div><div class="body"><div class="q">Извините, Вы испанка?</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>perdone, ¿eres usted española?</div><div class="fix"><span class="lbl">Верно</span><b>Perdone, ¿es usted española?</b></div><div class="note">usted + форма él: es, а не eres</div></div></div>
+<div class="row r" data-s="r"><div class="n">7.2</div><div class="body"><div class="q">Вас зовут Мигель, правда?</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>¿se llama miguel, verdad?</div><div class="fix"><span class="lbl">Верно</span><b>Usted se llama Miguel, ¿verdad?</b></div><div class="note">нет слова usted (se llama верно)</div></div></div>
+<div class="row r" data-s="r"><div class="n">7.3</div><div class="body"><div class="q">Чем Вы занимаетесь? — Я врач. А Вы?</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>¿a que te dedicas? soy médico. y tu?</div><div class="fix"><span class="lbl">Верно</span><b>¿A qué se dedica usted? — Soy médico. ¿Y usted?</b></div><div class="note">форма «ты» te dedicas вместо se dedica usted; y tu → ¿Y usted?</div></div></div>
+<div class="row r" data-s="r"><div class="n">7.4</div><div class="body"><div class="q">Вы ведь не из Мадрида, правда?</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>¿no eres usted de madrid, verdad?</div><div class="fix"><span class="lbl">Верно</span><b>Usted no es de Madrid, ¿verdad?</b></div><div class="note">eres → es (usted + форма él)</div></div></div>
+<div class="row r" data-s="r"><div class="n">7.5</div><div class="body"><div class="q">Добрый вечер, сеньора! Как Вы поживаете?</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>buenas tardes, señora! ¿cómo estás?</div><div class="fix"><span class="lbl">Верно</span><b>¡Buenas tardes, señora! ¿Cómo está usted?</b></div><div class="note">estás → está usted; ¡ в начале восклицания</div></div></div>
+<div class="row r" data-s="r"><div class="n">7.6</div><div class="body"><div class="q">Вы живёте здесь?</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>¿usted vives aquí?</div><div class="fix"><span class="lbl">Верно</span><b>¿Vive usted aquí?</b></div><div class="note">vives → vive (usted + форма él)</div></div></div></section>
+<section class="task"><h2><span>Задание 8. Женский род и мн. ч.</span><span class="score">верно 5 из 6</span></h2><div class="row g" data-s="g"><div class="n">8.1</div><div class="body"><div class="q">Él es ruso. → Nosotras …</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>somos rusas</div></div></div>
+<div class="row g" data-s="g"><div class="n">8.2</div><div class="body"><div class="q">Él es mexicano. → Ellas …</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>son mexicanas</div></div></div>
+<div class="row r" data-s="r"><div class="n">8.3</div><div class="body"><div class="q">Ella es inglesa. → Ellos …</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>son inglesos</div><div class="fix"><span class="lbl">Верно</span><b>Ellos son ingleses</b></div><div class="note">inglés + es → ingleses, знак исчезает</div></div></div>
+<div class="row g" data-s="g"><div class="n">8.4</div><div class="body"><div class="q">Yo soy alto. → Nosotras …</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>somos altas</div></div></div>
+<div class="row y" data-s="y"><div class="n">8.5</div><div class="body"><div class="q">Él es simpático. → Ellas …</div><div class="a"><span class="mark">≈</span><span class="lbl">Ответ</span>son simpaticas</div><div class="fix"><span class="lbl">Верно</span><b>Ellas son simpáticas</b></div><div class="note">simpaticas → simpáticas (знак вне предмета)</div></div></div>
+<div class="row g" data-s="g"><div class="n">8.6</div><div class="body"><div class="q">Tú eres alemán. → Vosotras …</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>sois alemanas.</div></div></div></section>
+<section class="task"><h2><span>Задание 9. Род и прилагательное</span><span class="score">верно 4 из 6</span></h2><div class="row r" data-s="r"><div class="n">9.1</div><div class="body"><div class="q">mapa / nuevo (карта / новый)</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>la mapa nueva</div><div class="fix"><span class="lbl">Верно</span><b>el mapa nuevo</b></div><div class="note">mapa — м. р.</div></div></div>
+<div class="row y" data-s="y"><div class="n">9.2</div><div class="body"><div class="q">día / bonito (день / красивый)</div><div class="a"><span class="mark">≈</span><span class="lbl">Ответ</span>el dia bonito</div><div class="fix"><span class="lbl">Верно</span><b>el día bonito</b></div><div class="note">dia → día (знак вне предмета)</div></div></div>
+<div class="row g" data-s="g"><div class="n">9.3</div><div class="body"><div class="q">drama / aburrido (драма / скучный)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>el drama aburrido</div></div></div>
+<div class="row r" data-s="r"><div class="n">9.4</div><div class="body"><div class="q">mano / pequeño (рука / маленький)</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>el mano pequeño</div><div class="fix"><span class="lbl">Верно</span><b>la mano pequeña</b></div><div class="note">mano — ж. р.</div></div></div>
+<div class="row g" data-s="g"><div class="n">9.5</div><div class="body"><div class="q">foto / caro (фото, сокращение от fotografía / дорогой)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>la foto cara</div></div></div>
+<div class="row g" data-s="g"><div class="n">9.6</div><div class="body"><div class="q">clima / agradable (климат / приятный)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>el clima agradable</div></div></div></section>
+<section class="task"><h2><span>Задание 10. Мн. ч. и знак ударения</span><span class="score">верно 3 из 6</span></h2><div class="row g" data-s="g"><div class="n">10.1</div><div class="body"><div class="q">portugués (португалец)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>portugueses</div></div></div>
+<div class="row g" data-s="g"><div class="n">10.2</div><div class="body"><div class="q">botón (пуговица, кнопка)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>botones</div></div></div>
+<div class="row r" data-s="r"><div class="n">10.3</div><div class="body"><div class="q">origen (происхождение)</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>origines</div><div class="fix"><span class="lbl">Верно</span><b>orígenes</b></div><div class="note">знак появляется: o-RÍ-ge-nes, ударный слог — третий с конца</div></div></div>
+<div class="row r" data-s="r"><div class="n">10.4</div><div class="body"><div class="q">joven (молодой человек)</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>jovenes</div><div class="fix"><span class="lbl">Верно</span><b>jóvenes</b></div><div class="note">знак появляется: JÓ-ve-nes</div></div></div>
+<div class="row r" data-s="r"><div class="n">10.5</div><div class="body"><div class="q">árbol (дерево)</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>arboles</div><div class="fix"><span class="lbl">Верно</span><b>árboles</b></div><div class="note">знак в árbol остаётся: ÁR-bo-les</div></div></div>
+<div class="row g" data-s="g"><div class="n">10.6</div><div class="body"><div class="q">interés (интерес)</div><div class="a"><span class="mark">✓</span><span class="lbl">Ответ</span>intereses</div></div></div></section>
+<section class="task"><h2><span>Задание 11. Слоги</span><span class="score">верно 3 из 5</span></h2><div class="row r" data-s="r"><div class="n">11.1</div><div class="body"><div class="q">teatro</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>te at ro</div><div class="fix"><span class="lbl">Верно</span><b>te-a-tro</b></div><div class="note">e и a — две сильные гласные, два слога; tr не делится и начинает слог</div></div></div>
+<div class="row r" data-s="r"><div class="n">11.2</div><div class="body"><div class="q">Eduardo</div><div class="a"><span class="mark">✗</span><span class="lbl">Ответ</span>ed uar do</div><div class="fix"><span class="lbl">Верно</span><b>E-duar-do</b></div><div class="note">одиночная согласная d начинает слог, начальная E — отдельный слог; uar — ua + r</div></div></div>
+<div class="row y" data-s="y"><div class="n">11.3</div><div class="body"><div class="q">Europa</div><div class="a"><span class="mark">≈</span><span class="lbl">Ответ</span>eu ro pa</div><div class="fix"><span class="lbl">Верно</span><b>eu-ro-pa</b></div><div class="note">слоги через пробелы вместо дефисов</div></div></div>
+<div class="row y" data-s="y"><div class="n">11.4</div><div class="body"><div class="q">Bilbao</div><div class="a"><span class="mark">≈</span><span class="lbl">Ответ</span>bil ba o</div><div class="fix"><span class="lbl">Верно</span><b>bil-ba-o</b></div><div class="note">слоги через пробелы вместо дефисов</div></div></div>
+<div class="row y" data-s="y"><div class="n">11.5</div><div class="body"><div class="q">cuaderno</div><div class="a"><span class="mark">≈</span><span class="lbl">Ответ</span>cua der no</div><div class="fix"><span class="lbl">Верно</span><b>cua-der-no</b></div><div class="note">слоги через пробелы вместо дефисов</div></div></div></section>
+<section class="task"><h2><span>Задание 12. Вопросы и заметки</span></h2><div class="row i" data-s="i"><div class="n">12.1</div><div class="body"><div class="q">Вопросы</div><div class="a"><span class="mark">•</span><span class="lbl">Ответ</span>Тяжело воспринимать много текста, а только потом много заданий. Дели на темы. Объяснения + сразу задания на эту тему, чтобы проще было вернуться перечитать. Сделай темную тему. И добавь контрольные работы раз в неделю для закрепления всех тем пройденных за неделю.</div></div></div></section>
+  <p class="foot">Ответы — ровно как присланы; «Верно» — правильный вариант для жёлтых и красных пунктов.</p>
+</main>
+<script>
+  Array.prototype.forEach.call(document.querySelectorAll('.filters button'), function (b) {
+    b.addEventListener('click', function () {
+      document.body.className = b.getAttribute('data-f');
+      Array.prototype.forEach.call(document.querySelectorAll('.filters button'), function (x) { x.classList.toggle('on', x === b); });
+    });
+  });
+</script>
+</body>
+</html>
