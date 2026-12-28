@@ -1,0 +1,121 @@
+{
+ "_meta": {
+  "correct": 53,
+  "total": 66
+ },
+ "1.4": {
+  "q": "¿Cómo … tu novio? — Muy guapo.",
+  "a": "es"
+ },
+ "1.6": {
+  "s": "r",
+  "fix": "está",
+  "note": "сегодня устала — состояние, estar; и лицо: Elena = ella (eres — это «ты»)"
+ },
+ "1.7": {
+  "s": "r",
+  "fix": "son",
+  "note": "«откуда» — всегда ser: son de Sevilla"
+ },
+ "1.8": {
+  "s": "r",
+  "doubt": true,
+  "q": "Niñas, ¿dónde …? — En el salón.",
+  "a": "están",
+  "fix": "estáis",
+  "note": "«Niñas» — обращение: спрашиваем самих девочек, это vosotras → estáis. В подсказке к уроку 10 правило «лицо по подлежащему» было сформулировано неудачно, поэтому пункт спорный"
+ },
+ "1.9": {
+  "q": "¿Cómo … ustedes? — Bien, gracias.",
+  "a": "están"
+ },
+ "3.2": {
+  "s": "r",
+  "doubt": true,
+  "fix": "Vosotras estáis casadas.",
+  "note": "casadas — верно; у estáis нет знака ударения (vosotros — всегда со знаком). Засчитано ошибкой, как vivis в уроке 09"
+ },
+ "4.1": {
+  "s": "r",
+  "fix": "Está tumbado porque está cansado.",
+  "note": "«потому что» — porque (одно слово, без знака); por qué — «почему?» в вопросе"
+ },
+ "4.3": {
+  "q": "Анхель женат? — Да, но я не уверена.",
+  "a": "¿Ángel está casado? Sí, pero no estoy segura."
+ },
+ "4.4": {
+  "s": "y",
+  "fix": "¿Está enfermo? Eso está mal.",
+  "note": "лучше с eso: без него Está mal можно понять как «Ему плохо»"
+ },
+ "4.5": {
+  "s": "y",
+  "fix": "¿Está usted de acuerdo con Samuel?",
+  "note": "de acuerdo — верно; usted лучше написать: без него вопрос можно понять как «Он согласен?»"
+ },
+ "4.6": {
+  "s": "y",
+  "q": "Мама дома? — Нет (её нет).",
+  "a": "¿Mama está en casa? No, no está.",
+  "fix": "¿Está mamá en casa? — No, no está.",
+  "note": "mamá — со знаком (Mama без знака); en casa без артикля — верно"
+ },
+ "5.1": {
+  "s": "r",
+  "fix": "comen",
+  "note": "окончание -en верно, но знака нет: ударение на первом слоге, co-men"
+ },
+ "5.6": {
+  "s": "r",
+  "fix": "leéis",
+  "note": "leer на -er: vosotros → -éis (leéis); -áis — у глаголов на -ar"
+ },
+ "7.3": {
+  "s": "r",
+  "fix": "vende",
+  "note": "продолжаем про Хуану (она): vender → vende, как trabaja в (2)"
+ },
+ "8.2": {
+  "s": "r",
+  "fix": "yo también estoy en casa (или: estoy en casa también)",
+  "note": "новое подлежащее — yo, глагол в его лице: estoy, а не están"
+ },
+ "9.2": {
+  "s": "r",
+  "fix": "Él tampoco es estudiante.",
+  "note": "«тоже не» — tampoco, без no; también — только после «да»"
+ },
+ "9.3": {
+  "s": "y",
+  "fix": "¡Nosotros también leemos libros!",
+  "note": "нет ¡ ! в восклицании; слова и грамматика верны"
+ },
+ "9.5": {
+  "s": "r",
+  "fix": "¿De dónde es tu amigo?",
+  "note": "«откуда» — ser: ¿De dónde es…?; dónde — со знаком"
+ },
+ "9.7": {
+  "s": "r",
+  "fix": "Está triste porque ahora no trabaja.",
+  "note": "«потому что» — porque; no está trabaja — два глагола подряд, нужен один: no trabaja"
+ },
+ "10.1": {
+  "s": "y",
+  "q": "На каких языках ты говоришь? — На испанском, но плохо.",
+  "a": "¿En qué idiomas hablas?",
+  "fix": "¿En qué idiomas hablas? — En español, pero mal.",
+  "note": "вопрос верный; ответ (вторая часть) не переведён"
+ },
+ "10.2": {
+  "s": "y",
+  "fix": "¿Dónde trabaja tu padre?",
+  "note": "dónde в вопросе — со знаком; слова и лицо верны"
+ },
+ "11.2": {
+  "s": "r",
+  "fix": "a-cuer-do",
+  "note": "две согласные r + d делятся: r — в предыдущий слог, d — в следующий; ue — дифтонг"
+ }
+}
