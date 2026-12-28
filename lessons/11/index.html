@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок 11. Знакомство, рассказ о себе (1): разговорные слова, es difícil + инфинитив</title>
+<script>
+/* Тема: по системной настройке, кнопка ◐ запоминает выбор (общий ключ для всего сайта). */
+(function () {
+  var d = document.documentElement, K = 'spanish-course:theme', mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null, mem = null;
+  function saved() { if (mem) return mem; try { return localStorage.getItem(K); } catch (e) { return null; } }
+  function apply() { var t = saved(); d.classList.toggle('dark', t ? t === 'dark' : !!(mq && mq.matches)); }
+  apply();
+  if (mq) { if (mq.addEventListener) mq.addEventListener('change', apply); else if (mq.addListener) mq.addListener(apply); }
+  window.spanishTheme = { toggle: function () { mem = d.classList.contains('dark') ? 'light' : 'dark'; try { localStorage.setItem(K, mem); } catch (e) {} apply(); } };
+})();
+</script>
+<style>
+  :root { --fg:#1d1d1f; --muted:#6b6b70; --bg:#fff; --soft:#f4f4f6; --line:#dedee3; --accent:#b3261e; --ok:#1b7f3b; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; color-scheme: light; }
+  body { margin:0; font:17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; color:var(--fg); background:var(--bg); }
+  main { max-width: 760px; margin: 0 auto; padding: 12px 16px 80px; }
+  h1 { font-size: 1.45em; line-height:1.25; margin: 8px 0 4px; }
+  h2 { font-size: 1.2em; margin: 32px 0 8px; padding-top: 8px; border-top: 2px solid var(--line); }
+  h3 { font-size: 1.05em; margin: 20px 0 6px; }
+  p { margin: 8px 0; }
+  .muted { color: var(--muted); font-size: .92em; }
+  .es { font-style: italic; }
+  .w { font-style: italic; text-decoration: underline dotted #999; text-underline-offset: 3px; cursor: pointer; }
+  .w:active { background: #ffe9a8; }
+  .box { background: var(--soft); border-radius: 10px; padding: 10px 14px; margin: 10px 0; }
+  .nb { border-left: 4px solid var(--accent); }
+  .tablewrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 8px 0; }
+  table { border-collapse: collapse; font-size: .93em; min-width: 100%; }
+  th, td { border: 1px solid var(--line); padding: 5px 7px; vertical-align: top; text-align: left; }
+  th { background: var(--soft); }
+  td.l { font-weight: 700; white-space: nowrap; }
+  ul, ol { padding-left: 22px; }
+  li { margin: 3px 0; }
+  .plan li { margin: 2px 0; }
+  .bad { color: var(--accent); text-decoration: line-through; }
+  .good { color: var(--ok); font-weight: 700; }
+  .sample { background: #eef6ee; border-radius: 8px; padding: 6px 10px; margin: 6px 0; font-size: .95em; }
+  .block { scroll-margin-top: 44px; }
+  .block > h2 { border-top: 0; margin-top: 40px; padding: 8px 12px; border-radius: 10px; background: var(--soft); border-left: 5px solid var(--accent); }
+  .block > h2 small { display: block; font-size: .7em; font-weight: 400; color: var(--muted); }
+  .totop { display: block; text-align: right; font-size: .85em; margin-top: 4px; }
+  .task { background: #fafafa; border: 1px solid var(--line); border-radius: 12px; padding: 4px 14px 14px; margin: 18px 0; }
+  .task h3 { margin-top: 12px; }
+  .item { display: block; margin: 10px 0; }
+  .item .q { display: block; margin-bottom: 3px; }
+  input[type=text], textarea, select { width: 100%; font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid #c8c8ce; border-radius: 8px; background: #fff; color: var(--fg); }
+  textarea { min-height: 70px; resize: vertical; }
+  input:focus, textarea:focus, select:focus { outline: 2px solid #8ab4f8; border-color: #8ab4f8; }
+  .row { display: flex; gap: 10px; align-items: center; }
+  .row .q { flex: 0 0 auto; min-width: 7.5em; margin: 0; }
+  .row input, .row select { flex: 1 1 auto; }
+  #timer { position: sticky; top: 0; z-index: 5; background: rgba(255,255,255,.95); border-bottom: 1px solid var(--line); padding: 6px 16px; font-size: .9em; color: var(--muted); display: flex; justify-content: space-between; align-items: center; }
+  #timer b { color: var(--fg); font-variant-numeric: tabular-nums; }
+  button { font: inherit; font-size: 17px; padding: 12px 18px; border-radius: 10px; border: 0; background: var(--accent); color: #fff; cursor: pointer; }
+  button.secondary { background: var(--soft); color: var(--fg); border: 1px solid var(--line); font-size: 15px; padding: 8px 12px; }
+  #themeBtn { font-size: 15px; line-height: 1; padding: 4px 9px; margin-left: 10px; background: transparent; color: var(--fg); border: 1px solid var(--line); border-radius: 8px; }
+  #copyOut { margin-top: 12px; min-height: 220px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; display: none; }
+  #copyMsg { margin-top: 8px; font-weight: 600; }
+  #copyMsg.ok { color: var(--ok); }
+  .saved { color: var(--ok); font-size: .85em; }
+  a { color: #1a56c4; }
+  .pct td.n, .pct th.n { text-align: right; white-space: nowrap; }
+  .lo { color: var(--accent); font-weight: 700; }
+  .hi { color: var(--ok); font-weight: 700; }
+  @media (max-width: 420px) { .row { display: block; } .row .q { margin-bottom: 3px; } }
+  /* ---------- тёмная тема ---------- */
+  html.dark { color-scheme: dark; --fg:#e6e6ea; --muted:#a0a0a8; --bg:#121214; --soft:#1f1f24; --line:#34343b; --accent:#ee6b62; --ok:#5cc878; }
+  html.dark .w { text-decoration-color: #777; }
+  html.dark .w:active { background: #5c4a12; }
+  html.dark .sample { background: #17311f; }
+  html.dark .task { background: #18181c; }
+  html.dark input[type=text], html.dark textarea, html.dark select { background: #1c1c21; border-color: #3d3d45; color: var(--fg); }
+  html.dark #timer { background: rgba(18,18,20,.95); }
+  html.dark button { background: #c8443c; }
+  html.dark button.secondary { background: var(--soft); color: var(--fg); }
+  html.dark #themeBtn { background: transparent; }
+  html.dark a { color: #8ab4f8; }
+</style>
+</head>
+<body>
+<div id="timer"><span><a href="../../">← все уроки</a></span><span>⏱ <b id="timeVal">0:00</b><button id="themeBtn" type="button" onclick="spanishTheme.toggle()" aria-label="Светлая или тёмная тема">◐</button></span></div>
+<main>
+
+<h1 id="top">Урок 11. Знакомство, рассказ о себе (1): разговорные слова, es difícil + инфинитив</h1>
+<p class="muted">Источники: Дышлевая, «Курс испанского языка для начинающих» (2012) — Unidad 2: диалоги упр. 17 (с. 53–56), лексический комментарий, п. 1–10 (с. 56–57), упражнения 18–20 (с. 58–59). Упражнения адаптированы. Разбор урока 10 и задания на повторение — сверх учебника.</p>
+
+<div class="box nb">
+  <b>Сегодня новая тема:</b> диалоги знакомства и слова живой речи (<i>pues, claro que sí, bastante, además, todavía no…</i>), а ещё фразы «трудно работать», «мне сложно читать» — <i>Es difícil trabajar, Es difícil para mí leer</i>.<br>
+  <b>Контрольная 01:</b> ответов на неё пока нет. Если вы её уже прошли, пришлите ответы. Если нет, <a href="../../tests/01/">пройдите её</a> в любой другой день: разбор будет в уроке после ваших ответов.
+</div>
+
+<div class="box">
+  <b>План (~45 минут)</b>
+  <ol class="plan">
+    <li><a href="#b0">Разбор урока 10</a> и ответ на ваш вопрос про задание 7 — ~5 мин.</li>
+    <li><a href="#b1">Блок 1. ser или estar: «откуда», «сегодня», обращение</a> — задания 1–2, ~5 мин.</li>
+    <li><a href="#b2">Блок 2. porque / ¿por qué?; también / tampoco</a> — задания 3–4, ~6 мин.</li>
+    <li><a href="#b3">Блок 3. Окончания -er, -ir; текст; слоги</a> — задания 5–7, ~7 мин.</li>
+    <li><a href="#b4">Блок 4. Знакомство: диалоги и разговорные слова</a> — задания 8–10, ~13 мин.</li>
+    <li><a href="#b5">Блок 5. Es difícil + инфинитив; para mí, para ti</a> — задания 11–12, ~9 мин.</li>
+    <li><a href="#send">Отправка ответов</a>.</li>
+  </ol>
+  <p class="muted">У каждого задания есть <b>образец</b> (зелёная плашка). Ответы сохраняются сами. Начинайте предложения с заглавной буквы, в вопросах ставьте ¿ ?, в восклицаниях ¡ !</p>
+  <p class="muted" id="ttsNote">На подчёркнутое пунктиром испанское слово можно нажать, и браузер его произнесёт (это синтез речи телефона, а не диктор). Это необязательно.</p>
+</div>
+
+<div class="box">
+  <b>Как набрать á, ñ, ü, ¿ на телефоне.</b> Включите в клавиатуре испанский язык или <b>подержите палец</b> на букве: на <i>a</i> появится <i>á</i>, на <i>n</i> — <i>ñ</i>, на <i>?</i> — <i>¿</i>, на <i>!</i> — <i>¡</i>. Знак ударения в испанском — только <b>´</b> (наклон вправо).
+</div>
+
+<!-- ================= РАЗБОР УРОКА 10 ================= -->
+<section class="block" id="b0">
+<h2>Разбор урока 10</h2>
+<p>56 минут. <b>Общий результат: 53 из 66 — 80 %</b> (в уроках 08 и 09 — 74 %). Все задания были на повторение. <a href="../../errors/10/">Все ответы с подсветкой — на странице разбора ошибок</a>.</p>
+<div class="tablewrap">
+<table class="pct">
+  <tr><th>Задание</th><th>Верно</th><th>%</th></tr>
+  <tr><td>1. ser или estar</td><td class="n">7 из 10</td><td class="n">70 %</td></tr>
+  <tr><td>2. Перевод на русский</td><td class="n">4 из 4</td><td class="n hi">100 %</td></tr>
+  <tr><td>3. estar + прилагательное</td><td class="n">5 из 6</td><td class="n">83 %</td></tr>
+  <tr><td>4. Перевод на испанский: estar</td><td class="n">5 из 6</td><td class="n">83 %</td></tr>
+  <tr><td>5. Форма глагола</td><td class="n">6 из 8</td><td class="n">75 %</td></tr>
+  <tr><td>6. Вопрос на «ты» и на «Вы»</td><td class="n">4 из 4</td><td class="n hi">100 %</td></tr>
+  <tr><td>7. Текст: форма глагола</td><td class="n">9 из 10</td><td class="n">90 %</td></tr>
+  <tr><td>8. también / tampoco</td><td class="n">3 из 4</td><td class="n">75 %</td></tr>
+  <tr><td>9. Перевод на испанский</td><td class="n">4 из 7</td><td class="n lo">57 %</td></tr>
+  <tr><td>10. Перевод вопросов</td><td class="n">3 из 3</td><td class="n hi">100 %</td></tr>
+  <tr><td>11. Слоги</td><td class="n">3 из 4</td><td class="n">75 %</td></tr>
+  <tr><th>Всего</th><th class="n">53 из 66</th><th class="n">80 %</th></tr>
+</table>
+</div>
+<p><b>Что выросло.</b> Согласование после estar — 6 из 6: cansadas, ocupadas, segura (в уроке 09 после nosotras и vosotras было 0 из 2). <i>de acuerdo</i> — с de, <i>en casa</i> — без артикля. Перевод на русский — 4 из 4: ¿Cómo es? и ¿Cómo está? различены. Вопрос на «Вы» — 4 из 4. tampoco после «не» — в задании 8 везде верно. У vosotros появился знак: escucháis, escribís.</p>
+
+<h3>Главные ошибки</h3>
+<ul>
+  <li><b>porque и ¿por qué?</b> «Потому что» — <b>porque</b>, одним словом и без знака: <span class="bad">Está tumbado, por qué está cansado</span> → <span class="good">Está tumbado porque está cansado.</span> А <i>¿por qué?</i> — «почему?», только в вопросе. → <a href="#b2">блок 2</a>.</li>
+  <li><b>«Откуда» — всегда ser</b> (третий урок подряд): <span class="bad">Mis abuelos están de Sevilla</span> → <span class="good">Mis abuelos son de Sevilla</span>; <span class="bad">¿De donde está tu amigo?</span> → <span class="good">¿De dónde es tu amigo?</span> «Сегодня устала» — состояние, estar: <span class="bad">Hoy Elena eres cansada</span> → <span class="good">Hoy Elena está cansada.</span> → <a href="#b1">блок 1</a>.</li>
+  <li><b>Лицо глагола.</b> <span class="bad">…y yo están en casa también</span> → <span class="good">…y yo también estoy en casa</span>: новое подлежащее — yo. Если обращаемся к самим людям, это «вы»: <span class="bad">Niñas, ¿dónde están?</span> → <span class="good">Niñas, ¿dónde estáis?</span> → <a href="#b1">блок 1</a>.</li>
+  <li><b>«Тоже не» — tampoco:</b> <span class="bad">No es estudiante también</span> → <span class="good">Él tampoco es estudiante.</span> Два глагола подряд не ставим: <span class="bad">no está trabaja</span> → <span class="good">no trabaja</span>. → <a href="#b2">блок 2</a>.</li>
+  <li><b>-er у vosotros и знак:</b> <span class="bad">leáis</span> → <span class="good">leéis</span> (-áis — только у глаголов на -ar); <span class="bad">comén</span> → <span class="good">comen</span> (у -an, -en знака нет); <span class="bad">estais</span> → <span class="good">estáis</span>; <i>dónde, mamá</i> — со знаком. → <a href="#b3">блок 3</a>.</li>
+  <li>Слоги: <span class="bad">a-cue-rdo</span> → <span class="good">a-cuer-do</span> (r и d расходятся по разным слогам).</li>
+</ul>
+
+<h3>Ваш вопрос: что требовалось в задании 7</h3>
+<p><b>Вы поняли задание правильно: 9 из 10.</b> Это короткий рассказ мужчины («я») о его девушке Хуане. В каждый пропуск нужно было поставить глагол из скобок в настоящем времени, в лице того, кто в этом месте действует. Где подлежащего нет, действует тот же человек, что и в предыдущей фразе:</p>
+<div class="box es">Juana <b>es</b> mi novia. Es una chica muy buena. <b>Trabaja</b> en un banco, <b>vende</b> acciones. Juana y yo <b>vivimos</b> en una casa pequeña. Por las tardes nosotros <b>descansamos</b>: yo <b>leo</b> libros o <b>escribo</b> poesía, Juana <b>canta</b>, <b>baila</b> o <b>habla</b> por teléfono con las amigas.</div>
+<div class="tablewrap">
+<table>
+  <tr><th>Кто действует</th><th>Пропуски</th><th>Окончание</th></tr>
+  <tr><td>Хуана (она)</td><td>1 es (кто она — ser), 2 trabaja, 3 <b>vende</b>, 8 canta, 9 baila, 10 habla</td><td>-ar → -a, -er → -e</td></tr>
+  <tr><td>Хуана и я = мы</td><td>4 vivimos, 5 descansamos</td><td>-imos, -amos</td></tr>
+  <tr><td>я</td><td>6 leo, 7 escribo</td><td>-o</td></tr>
+</table>
+</div>
+<p>Единственная ошибка — (3): <span class="bad">vendere</span> → <span class="good">vende</span>, как trabaja в (2). Вопрос был по делу: глаголы стояли только в полях, а не в тексте, и в полях не было сказано, кто действует. В задании 6 ниже текст оформлен по-новому: у каждого пропуска в тексте стоит глагол, а в поле написано, кто действует.</p>
+<a class="totop" href="#top">↑ к плану урока</a>
+</section>
+
+<!-- ================= БЛОК 1 ================= -->
+<section class="block" id="b1">
+<h2>Блок 1. ser или estar: «откуда», «сегодня», обращение <small>повторение · задания 1–2</small></h2>
+<div class="box nb">
+  <b>«Откуда?» — всегда ser:</b> <span class="w">¿De dónde eres? — Soy de Rusia.</span> Даже если человек сейчас в другом месте: <i>Soy de Rusia, pero estoy en Madrid.</i><br>
+  <b>Состояние сейчас, сегодня</b> (устал, болен, грустный, занят) — <b>estar</b>: <i>Hoy estoy cansada.</i> <b>Характер, внешность</b> — <b>ser</b>: <i>Es muy simpática.</i>
+</div>
+<div class="box nb">
+  <b>Лицо глагола: о ком говорим — или к кому обращаемся?</b><br>
+  Говорим <b>о людях</b> — 3-е лицо: <i>Los niños están en el parque.</i> <i>¿Dónde están tus amigos?</i><br>
+  <b>Обращаемся к ним самим</b> («Дети, …», «Ребята, …», «Девочки, …») — это «вы», vosotros: <span class="w">Niños, ¿estáis bien?</span> <i>Chicos, ¿de dónde sois?</i> С ustedes — 3-е лицо, но слово ustedes обычно стоит в вопросе: <i>Señores, ¿son ustedes de aquí?</i>
+</div>
+
+<section class="task" data-task="1" data-title="ser или estar">
+  <h3>Задание 1. Выберите ser или estar в нужной форме</h3>
+  <p class="muted"><i>la profesora</i> — преподавательница; <i>chicas</i> — девушки, девочки; <i>señores</i> — господа.</p>
+  <div class="sample">Образец: <i>Juan … de Perú, pero ahora … en Rusia.</i> → <b>es</b>, <b>está</b></div>
+  <div id="t1"></div>
+</section>
+
+<section class="task" data-task="2" data-title="ser или estar: перевод на испанский">
+  <h3>Задание 2. Переведите на испанский</h3>
+  <p class="muted">«бабушка и дедушка» — <i>los abuelos</i>; Валенсия — <i>Valencia</i>; «ребята» (обращение) — <i>chicos</i>.</p>
+  <div class="sample">Образец: <i>Откуда твоя сестра? — Из Мадрида.</i> → <b>¿De dónde es tu hermana? — De Madrid.</b></div>
+  <div id="t2"></div>
+</section>
+<a class="totop" href="#top">↑ к плану урока</a>
+</section>
+
+<!-- ================= БЛОК 2 ================= -->
+<section class="block" id="b2">
+<h2>Блок 2. porque / ¿por qué?; también / tampoco <small>повторение · задания 3–4</small></h2>
+<div class="tablewrap">
+<table>
+  <tr><th></th><th>Пишется</th><th>Где</th><th>Пример</th></tr>
+  <tr><td>почему?</td><td><b>por qué</b> — два слова, со знаком</td><td>в вопросе</td><td><span class="w">¿Por qué estás aquí?</span></td></tr>
+  <tr><td>потому что</td><td><b>porque</b> — одно слово, без знака</td><td>в ответе, в объяснении</td><td><span class="w">Porque mi amiga vive aquí.</span></td></tr>
+</table>
+</div>
+<div class="box nb">
+  <b>«Тоже» после «да» — también, «тоже не» — tampoco</b> (перед глаголом, без no): <i>Yo tampoco soy de aquí.</i> <i>Pedro tampoco trabaja hoy.</i><br>
+  Глагол — в лице <b>нового</b> подлежащего: <i>Ellos estudian y yo también estudio.</i><br>
+  В одной части фразы — <b>один</b> глагол в форме: <i>no trabaja</i>, <i>está triste</i>, но не <span class="bad">no está trabaja</span>.
+</div>
+
+<section class="task" data-task="3" data-title="porque или por qué">
+  <h3>Задание 3. porque или por qué?</h3>
+  <p class="muted">Заглавная буква здесь не важна — выберите слово.</p>
+  <div class="sample">Образец: <i>¿… no bailas? — … estoy cansada.</i> → <b>por qué</b>, <b>porque</b></div>
+  <div id="t3"></div>
+</section>
+
+<section class="task" data-task="4" data-title="Перевод: también, tampoco, porque">
+  <h3>Задание 4. Переведите на испанский</h3>
+  <p class="muted">«врач» (о женщине) — <i>médica</i>; «грустный» — <i>triste</i>. «Он», «она», «я» можно не писать, если и так понятно, кто действует.</p>
+  <div class="sample">Образец: <i>Я тоже не из Москвы.</i> → <b>Yo tampoco soy de Moscú.</b></div>
+  <div id="t4"></div>
+</section>
+<a class="totop" href="#top">↑ к плану урока</a>
+</section>
+
+<!-- ================= БЛОК 3 ================= -->
+<section class="block" id="b3">
+<h2>Блок 3. Окончания -er, -ir; текст; слоги <small>повторение · задания 5–7</small></h2>
+<div class="tablewrap">
+<table>
+  <tr><th>Лицо</th><th>comer (-er)</th><th>leer (-er)</th><th>vivir (-ir)</th></tr>
+  <tr><td class="l">nosotros</td><td>comemos</td><td>leemos</td><td>vivimos</td></tr>
+  <tr><td class="l">vosotros</td><td><b>coméis</b></td><td><b>leéis</b></td><td><b>vivís</b></td></tr>
+  <tr><td class="l">ellos, ustedes</td><td>comen</td><td>leen</td><td>viven</td></tr>
+</table>
+</div>
+<div class="box nb">
+  <b>Буква в окончании vosotros — от группы глагола:</b> -ar → -<b>á</b>is, -er → -<b>é</b>is, -ir → -<b>í</b>s. <i>leáis</i> — это не та форма.<br>
+  <b>Знак:</b> у vosotros — всегда (-áis, -éis, -ís). У ellos и ustedes (-an, -en) — никогда: <i>comen, leen, viven</i> (ударение на предпоследнем слоге, слово на -n).
+</div>
+<div class="box nb">
+  <b>Слоги.</b> Две согласные между гласными делятся: одна в предыдущий слог, другая в следующий: <i>a-cuer-do, Mag-da-le-na</i>. ue, ie, ua — дифтонги, один слог.
+</div>
+
+<section class="task" data-task="5" data-title="Форма глагола">
+  <h3>Задание 5. Поставьте глагол в нужную форму</h3>
+  <p class="muted">Напишите только форму. <i>aprender</i> — учить, изучать; <i>comprender</i> — понимать; <i>la ventana</i> — окно.</p>
+  <div class="sample">Образец: <i>¿(comer, vosotros) … aquí?</i> → <b>coméis</b></div>
+  <div id="t5"></div>
+</section>
+
+<section class="task" data-task="6" data-title="Текст: форма глагола">
+  <h3>Задание 6. Дополните текст: глагол в нужной форме</h3>
+  <p class="muted">Рассказывает Клара (я). Прочитайте текст: у каждого пропуска — номер и глагол в скобках. В каждом поле напишите <b>только форму глагола</b> в настоящем времени — в лице того, кто указан в подписи поля («кто: …»).</p>
+  <div class="box es">Me llamo Clara y (1) … (ser) de Madrid. Mi amiga Marit (2) … (ser) alemana, de Múnich. Ahora Marit (3) … (vivir) en Madrid y (4) … (estudiar) conmigo en la universidad. Por las tardes Marit y yo (5) … (aprender) ruso o (6) … (escuchar) música.</div>
+  <div class="sample">Образец: <i>(0) trabajar (кто: Clara)</i> → <b>trabajo</b> (Клара говорит о себе — «я»)</div>
+  <div id="t6"></div>
+</section>
+
+<section class="task" data-task="7" data-title="Слоги">
+  <h3>Задание 7. Разделите на слоги через дефис</h3>
+  <div class="sample">Образец: <i>Carmen</i> → <b>Car-men</b></div>
+  <div id="t7"></div>
+</section>
+<a class="totop" href="#top">↑ к плану урока</a>
+</section>
+
+<!-- ================= БЛОК 4 ================= -->
+<section class="block" id="b4">
+<h2>Блок 4. Знакомство: диалоги и разговорные слова <small>новая тема · задания 8–10</small></h2>
+<p>В учебнике после грамматики Unidad 2 идут короткие диалоги: люди знакомятся, спрашивают, откуда собеседник, чем занимается, трудно ли ему. Прочитайте два диалога с переводом (К, упр. 17).</p>
+<div class="box">
+  <p class="es">— <span class="w">¿Dónde vives?</span><br>— <span class="w">Vivo en Madrid.</span><br>— <span class="w">¿Trabajas?</span><br>— <span class="w">No, estudio.</span><br>— <span class="w">¿Qué estudias?</span><br>— <span class="w">Idiomas.</span><br>— <span class="w">¿Y qué idiomas hablas?</span><br>— <span class="w">Inglés y francés.</span><br>— <span class="w">¿Es difícil?</span><br>— <span class="w">Pues, no, es bastante fácil.</span></p>
+  <p class="muted">— Где ты живёшь? — В Мадриде. — Работаешь? — Нет, учусь. — Что изучаешь? — Языки. — А на каких языках говоришь? — На английском и французском. — Это трудно? — Ну, нет, довольно легко.</p>
+</div>
+<div class="box">
+  <p class="es">Teresa: <span class="w">Hola, Helen. ¿Qué tal?</span><br>Helen: <span class="w">Hola, Teresa, bien, ¿y tú?</span><br>Teresa: <span class="w">Mira, te presento a mi amigo, Javier. Javier, esta es Helen.</span><br>Helen: <span class="w">Encantada.</span><br>Javier: <span class="w">Encantado. Eres amiga de Teresa, ¿no?</span><br>Helen: <span class="w">Sí, además, estudiamos juntas.</span><br>Javier: <span class="w">¿De dónde eres?</span><br>Helen: <span class="w">Soy danesa.</span><br>Javier: <span class="w">¡Vaya! Hablas muy bien el español.</span><br>Helen: <span class="w">Gracias.</span></p>
+  <p class="muted">Тереса: Привет, Хелен. Как дела? — Хелен: Привет, Тереса, хорошо, а у тебя? — Тереса: Слушай, познакомься, это мой друг Хавьер. Хавьер, это Хелен. — Хелен: Очень приятно. — Хавьер: Очень приятно. Ты подруга Тересы, да? — Хелен: Да, и к тому же мы вместе учимся. — Хавьер: Откуда ты? — Хелен: Я датчанка. — Хавьер: Ого! Ты очень хорошо говоришь по-испански. — Хелен: Спасибо.</p>
+  <p class="muted"><i>mira</i> — «смотри», здесь «слушай»; <i>te presento a …</i> — «представляю тебе …», «познакомься, это …»; <i>juntas</i> — вместе (о женщинах; о мужчинах — <i>juntos</i>); <i>¡Vaya!</i> — «Ого!», «Вот это да!»</p>
+</div>
+
+<h3>Слова живой речи (лексический комментарий)</h3>
+<div class="tablewrap">
+<table>
+  <tr><th>Слово</th><th>Значение</th><th>Пример</th></tr>
+  <tr><td><span class="w">pues</span></td><td>в начале ответа — «ну…»</td><td><i>Pues, soy rusa.</i> — Ну, я русская.</td></tr>
+  <tr><td><span class="w">claro</span></td><td>ясно, понятно, конечно</td><td><i>¿Está claro?</i> — Понятно?<br><i>¡Claro que sí!</i> — Конечно, да! <i>¡Claro que no!</i> — Конечно, нет!</td></tr>
+  <tr><td><span class="w">bastante</span></td><td>довольно, достаточно</td><td><i>bastante bien</i> — довольно хорошо</td></tr>
+  <tr><td><span class="w">mucho / poco</span></td><td>много / мало (после глагола)</td><td><i>Leo mucho.</i> — Я много читаю. <i>Comen poco.</i> — Они мало едят.</td></tr>
+  <tr><td><span class="w">un poco</span></td><td>немного</td><td><i>¿Hablas español? — Pues, un poco.</i></td></tr>
+  <tr><td><span class="w">además</span></td><td>кроме того, к тому же</td><td><i>Leo mucho, además escribo poesía.</i> — Я много читаю, кроме того, пишу стихи.</td></tr>
+  <tr><td><span class="w">entonces</span></td><td>тогда</td><td><i>¡Hasta la vista, entonces!</i> — Тогда до встречи!</td></tr>
+  <tr><td><span class="w">ahora</span></td><td>сейчас</td><td><i>¿Qué haces ahora?</i> — Что ты сейчас делаешь?</td></tr>
+  <tr><td><span class="w">todavía</span></td><td>всё ещё</td><td><i>Todavía hablo mal.</i> — Я всё ещё плохо говорю.</td></tr>
+  <tr><td><span class="w">todavía no</span></td><td>ещё нет, ещё не</td><td><i>Todavía no trabajo.</i> = <i>No trabajo todavía.</i> — Я ещё не работаю.</td></tr>
+</table>
+</div>
+<div class="box nb">
+  <b>mucho и poco</b> после глагола не меняются: <i>Ellas trabajan mucho.</i> <b>un poco</b> («немного») и <b>poco</b> («мало») — разные слова: <i>Hablo un poco de inglés</i> — немного говорю; <i>Hablo poco</i> — говорю мало.<br>
+  <b>además</b> — со знаком: a-de-<b>más</b>.
+</div>
+
+<section class="task" data-task="8" data-title="Диалоги: перевод на русский">
+  <h3>Задание 8. Прочитайте диалоги и переведите фразы на русский</h3>
+  <p class="muted">К, упр. 17, диалоги 6 и 11. <i>regular</i> — так себе; <i>suiza</i> — швейцарка; <i>de Rusia</i> — здесь «от России».</p>
+  <div class="box es">— Hola, Lola, ¿cómo te va? — Pues, regular. — ¿Trabajas mucho? — Sí, además estudio. — Ah, claro. ¿Estás cansada? — Sí, un poco. — Entonces, hasta la vista, Lola.</div>
+  <div class="box es">— Hola, ¿cómo te llamas? — Amalia. — ¿Eres de aquí, de Rusia? — ¡Claro que no! Soy suiza. — ¿No estás cansada de Rusia? — No, todavía no.</div>
+  <div class="sample">Образец: <i>¿Es difícil? — Sí, bastante.</i> → <b>Это трудно? — Да, довольно (трудно).</b></div>
+  <div id="t8"></div>
+</section>
+
+<section class="task" data-task="9" data-title="Разговорные слова">
+  <h3>Задание 9. Вставьте слово по подсказке в скобках</h3>
+  <p class="muted">Напишите только пропущенное слово (или два-три слова), как в таблице выше.</p>
+  <div class="sample">Образец: <i>¿Qué haces … (сейчас)?</i> → <b>ahora</b></div>
+  <div id="t9"></div>
+</section>
+
+<section class="task" data-task="10" data-title="Перевод: además">
+  <h3>Задание 10. Переведите на испанский: «кроме того» — además</h3>
+  <p class="muted">К, упр. 20. «учить испанский» — <i>estudiar español</i>; «интересная книга» — <i>un libro interesante</i>.</p>
+  <div class="sample">Образец: <i>Они читают, кроме того, пишут.</i> → <b>Leen, además escriben.</b></div>
+  <div id="t10"></div>
+</section>
+<a class="totop" href="#top">↑ к плану урока</a>
+</section>
+
+<!-- ================= БЛОК 5 ================= -->
+<section class="block" id="b5">
+<h2>Блок 5. Es difícil + инфинитив; para mí, para ti <small>новая тема · задания 11–12</small></h2>
+<p>Фразы вроде «трудно работать», «весело жить здесь» строятся так: <b>es + прилагательное + инфинитив</b> (глагол на -ar, -er, -ir). Слова «это» нет, подлежащего нет — только <b>es</b>.</p>
+<div class="tablewrap">
+<table>
+  <tr><th>Испанский</th><th>Русский</th></tr>
+  <tr><td><span class="w">Es difícil hablar español.</span></td><td>Трудно говорить по-испански.</td></tr>
+  <tr><td><span class="w">No es fácil estudiar y trabajar.</span></td><td>Нелегко учиться и работать.</td></tr>
+  <tr><td><span class="w">Es divertido estudiar español.</span></td><td>Весело учить испанский.</td></tr>
+  <tr><td><span class="w">Es triste estar solo.</span></td><td>Грустно быть одному.</td></tr>
+  <tr><td><span class="w">¿Es difícil?</span> — <span class="w">¿Es fácil?</span></td><td>Это трудно? — Это легко?</td></tr>
+</table>
+</div>
+<div class="box nb">
+  <b>Прилагательное не меняется:</b> всегда мужской род, единственное число — <i>es difícil, es divertido, es interesante</i>.<br>
+  <b>«Мне трудно», «тебе трудно»</b> — добавляем <b>para</b> + мí, ti…: <i>Es difícil <b>para mí</b> leer en italiano.</i> — Мне сложно читать по-итальянски. Можно и в начале: <i>Para mí es difícil…</i><br>
+  <b>para mí</b> — со знаком (mi без знака — «мой»). <b>para ti</b> — без знака. Дальше: para él, para ella, para usted, para nosotros…
+</div>
+<div class="sample">Мини-диалог (К, упр. 18): <i>¿Es difícil (para ti) estudiar español?</i> — <i>Pues, no, para mí es bastante fácil.</i> или <i>Pues, sí, es bastante difícil.</i></div>
+
+<section class="task" data-task="11" data-title="Мини-диалоги">
+  <h3>Задание 11. Ответьте по образцу мини-диалога</h3>
+  <p class="muted">К, упр. 18. Ответ — «да» или «нет», как вам на самом деле. Начните с <i>Pues, sí,…</i> или <i>Pues, no,…</i>, используйте bastante.</p>
+  <div class="sample">Образец: <i>¿Es fácil estudiar idiomas?</i> → <b>Pues, no, para mí es bastante difícil.</b></div>
+  <div id="t11"></div>
+</section>
+
+<section class="task" data-task="12" data-title="Перевод: es difícil + инфинитив">
+  <h3>Задание 12. Переведите на испанский</h3>
+  <p class="muted">К, упр. 19. «об этом» — <i>de eso</i>; «письмо» — <i>una carta</i>; «одной» (говорит женщина) — <i>sola</i>; «правда?» в конце — <i>¿verdad?</i></p>
+  <div class="sample">Образец: <i>Ему сложно работать.</i> → <b>Es difícil para él trabajar.</b></div>
+  <div id="t12"></div>
+</section>
+<a class="totop" href="#top">↑ к плану урока</a>
+</section>
+
+<section class="block" id="b6">
+<section class="task" data-task="13" data-title="Вопросы и заметки">
+  <h3>Вопросы и заметки (необязательно)</h3>
+  <label class="item"><span class="q">Что осталось непонятным? Какое задание было неясно сформулировано?</span><textarea data-q="1" data-label="Вопросы"></textarea></label>
+</section>
+</section>
+
+<h2 id="send">Отправка ответов</h2>
+<p>Нажмите кнопку — в буфер обмена скопируется текст с номером урока, датой, временем на странице и ответами из всех блоков. Вставьте его в сообщение и отправьте.</p>
+<button id="copyBtn" type="button">Скопировать ответы</button>
+<div id="copyMsg" role="status"></div>
+<textarea id="copyOut" readonly></textarea>
+<p class="muted" style="margin-top:24px">Ответы сохраняются в этом браузере автоматически <span class="saved" id="savedMark"></span>. <button class="secondary" id="resetBtn" type="button">Очистить ответы</button></p>
+
+</main>
+<script>
+(function () {
+  'use strict';
+  var LESSON = '11';
+  var TITLE = 'Знакомство, рассказ о себе (1): разговорные слова, es difícil + инфинитив';
+  var KEY = 'spanish-course:lesson-' + LESSON;
+
+  // ---------- генерация однотипных заданий ----------
+  function el(html) { var d = document.createElement('div'); d.innerHTML = html.trim(); return d.firstChild; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function selectRow(n, labelHtml, label, opts) {
+    var o = '<option value="">— выберите —</option>' + opts.map(function (x) { return '<option>' + esc(x) + '</option>'; }).join('');
+    return '<label class="item"><span class="q">' + n + ') ' + labelHtml + '</span><select data-q="' + n + '" data-label="' + esc(label) + '">' + o + '</select></label>';
+  }
+  function inputRow(n, labelHtml, label, wide) {
+    return '<label class="item' + (wide ? '' : ' row') + '"><span class="q">' + n + ') ' + labelHtml + '</span><input type="text" data-q="' + n + '" data-label="' + esc(label) + '" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label>';
+  }
+  // items: [labelHtml, label] или строка (тогда labelHtml = <span class="es">строка</span>)
+  function norm(it) { return typeof it === 'string' ? ['<span class="es">' + esc(it) + '</span>', it] : it; }
+  function fillInputs(id, items, wide, start) {
+    var box = document.getElementById(id);
+    items.forEach(function (it, i) { it = norm(it); box.appendChild(el(inputRow((start || 0) + i + 1, it[0], it[1], wide))); });
+  }
+  function fillSelects(id, items, opts, start) {
+    var box = document.getElementById(id);
+    items.forEach(function (it, i) { it = norm(it); box.appendChild(el(selectRow((start || 0) + i + 1, it[0], it[1], opts))); });
+  }
+  // испанское слово + русский перевод: ['museo', 'музей'] → «museo (музей)»
+  function gl(p) { return ['<span class="es">' + esc(p[0]) + '</span> <span class="muted">(' + esc(p[1]) + ')</span>', p[0] + ' (' + p[1] + ')']; }
+  // испанская фраза + русская подсказка в скобках
+  function hint(p) { return ['<span class="es">' + esc(p[0]) + '</span> <span class="muted">(' + esc(p[1]) + ')</span>', p[0] + ' (' + p[1] + ')']; }
+  // русская подпись без курсива
+  function ru(s) { return [esc(s), s]; }
+
+  // Блок 1
+  fillSelects('t1', ['Mi profesora … de Argentina.', 'Chicas, ¿… cansadas?', 'Hoy yo … triste.', 'Tus padres … muy simpáticos.',
+    '¿De dónde … vosotros?', 'Señores, ¿… ustedes de acuerdo?', 'Pablo … enfermo hoy, no trabaja.'],
+    ['soy', 'eres', 'es', 'somos', 'sois', 'son', 'estoy', 'estás', 'está', 'estamos', 'estáis', 'están']);
+  fillInputs('t2', ['Откуда твои бабушка и дедушка? Из Валенсии.', 'Ребята, вы устали? (обращение к друзьям)'].map(ru), true);
+
+  // Блок 2
+  fillSelects('t3', ['¿… estudias español?', 'Estudio español … vivo en Madrid.', 'No trabajo hoy … estoy enfermo.', '¿… no estáis de acuerdo?'],
+    ['porque', 'por qué']);
+  fillInputs('t4', ['Она тоже не врач.', 'Мои друзья дома, и я тоже (дома).', 'Мы тоже не устали.',
+    'Почему ты грустная? Потому что я сейчас не работаю.'].map(ru), true);
+
+  // Блок 3
+  fillInputs('t5', ['¿(beber, vosotros) … café?', 'Ellos (vender) … coches.', '¿(aprender, vosotras) … español?',
+    'Ustedes (comprender) … bien.', '¿(abrir, vosotros) … la ventana?'], true);
+  fillInputs('t6', ['(1) ser (кто: Clara)', '(2) ser (кто: Marit)', '(3) vivir (кто: Marit)', '(4) estudiar (кто: Marit)',
+    '(5) aprender (кто: Marit y yo)', '(6) escuchar (кто: Marit y yo)']);
+  fillInputs('t7', ['tarde', 'puerta', 'Alberto']);
+
+  // Блок 4
+  fillInputs('t8', ['Hola, Lola, ¿cómo te va? Pues, regular.', '¿Trabajas mucho? Sí, además estudio.', 'Entonces, hasta la vista, Lola.',
+    '¿Eres de aquí, de Rusia? ¡Claro que no! Soy suiza.', '¿No estás cansada de Rusia? No, todavía no.'], true);
+  fillInputs('t9', [['¿Eres española? ¡… <span class="muted">(конечно, нет)</span>! Soy rusa.', '¿Eres española? ¡… (конечно, нет)! Soy rusa.'],
+    ['¿Estás cansada? Sí, … <span class="muted">(немного)</span>.', '¿Estás cansada? Sí, … (немного).'],
+    ['El español es … <span class="muted">(довольно)</span> fácil.', 'El español es … (довольно) fácil.'],
+    ['Trabajo en un banco; … <span class="muted">(кроме того)</span> estudio idiomas.', 'Trabajo en un banco; … (кроме того) estudio idiomas.'],
+    ['¿Hablas bien el español? … <span class="muted">(ещё нет)</span>, hablo mal.', '¿Hablas bien el español? … (ещё нет), hablo mal.'],
+    ['… <span class="muted">(ну)</span>, soy de Moscú, pero vivo en Valencia.', '… (ну), soy de Moscú, pero vivo en Valencia.'],
+    ['¿Lees mucho? No, leo … <span class="muted">(мало)</span>.', '¿Lees mucho? No, leo … (мало).'],
+    ['Hasta mañana, … <span class="muted">(тогда)</span>.', 'Hasta mañana, … (тогда).']].map(function (p) { return ['<span class="es">' + p[0] + '</span>', p[1]]; }));
+  fillInputs('t10', ['Я учусь, кроме того, работаю.', 'Она грустная, кроме того, она устала.',
+    'Мы говорим по-английски, кроме того, учим испанский.', 'Он слушает музыку, кроме того, читает интересную книгу.'].map(ru), true);
+
+  // Блок 5
+  fillInputs('t11', ['¿Es difícil hablar inglés?', '¿Es fácil vivir en Rusia?', '¿Es difícil leer en alemán?', '¿Es difícil trabajar y estudiar?'], true);
+  fillInputs('t12', ['Мне сложно говорить об этом.', 'Тебе сложно написать письмо?', 'Мне грустно отдыхать одной.',
+    'Мне не сложно учиться.', 'Интересно учить языки, правда?'].map(ru), true);
+
+  // ---------- хранение ----------
+  var state;
+  try { state = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { state = {}; }
+  state.answers = state.answers || {};
+  state.seconds = state.seconds || 0;
+  var storageOk = true;
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); storageOk = true; } catch (e) { storageOk = false; }
+  }
+  function fieldId(f) { return f.closest('[data-task]').getAttribute('data-task') + '.' + f.getAttribute('data-q'); }
+  var fields = Array.prototype.slice.call(document.querySelectorAll('[data-task] [data-q]'));
+  fields.forEach(function (f) {
+    var id = fieldId(f);
+    if (state.answers[id] != null) f.value = state.answers[id];
+    var h = function () {
+      state.answers[id] = f.value; save();
+      var m = document.getElementById('savedMark'); m.textContent = storageOk ? '✓ сохранено' : '⚠ не удалось сохранить (приватный режим?)';
+    };
+    f.addEventListener('input', h); f.addEventListener('change', h);
+  });
+
+  // ---------- таймер (только когда вкладка видима) ----------
+  var timeVal = document.getElementById('timeVal');
+  function fmt(s) {
+    s = Math.floor(s); var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), ss = s % 60;
+    return (h ? h + ':' + (m < 10 ? '0' : '') : '') + m + ':' + (ss < 10 ? '0' : '') + ss;
+  }
+  function fmtLong(s) {
+    s = Math.floor(s); var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), ss = s % 60;
+    return (h ? h + ' ч ' : '') + m + ' мин ' + ss + ' с';
+  }
+  var last = Date.now();
+  function tick() {
+    var now = Date.now();
+    if (document.visibilityState === 'visible') {
+      var d = (now - last) / 1000;
+      if (d > 0 && d < 5) { state.seconds += d; save(); } // большие разрывы (сон устройства) не считаем
+    }
+    last = now;
+    timeVal.textContent = fmt(state.seconds);
+  }
+  document.addEventListener('visibilitychange', function () { last = Date.now(); if (document.visibilityState !== 'visible') save(); });
+  window.addEventListener('pagehide', save);
+  timeVal.textContent = fmt(state.seconds);
+  setInterval(tick, 1000);
+
+  // ---------- копирование ответов ----------
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function buildText() {
+    var d = new Date();
+    var lines = [
+      'Урок ' + LESSON + '. ' + TITLE,
+      'Дата: ' + pad(d.getDate()) + '.' + pad(d.getMonth() + 1) + '.' + d.getFullYear() + ', ' + pad(d.getHours()) + ':' + pad(d.getMinutes()),
+      'Время на странице: ' + fmtLong(state.seconds)
+    ];
+    Array.prototype.forEach.call(document.querySelectorAll('[data-task]'), function (sec) {
+      lines.push('');
+      lines.push('Задание ' + sec.getAttribute('data-task') + '. ' + sec.getAttribute('data-title'));
+      Array.prototype.forEach.call(sec.querySelectorAll('[data-q]'), function (f) {
+        var v = (f.value || '').trim();
+        lines.push(sec.getAttribute('data-task') + '.' + f.getAttribute('data-q') + ') ' + f.getAttribute('data-label') + ' — ' + (v ? v.replace(/\s*\n\s*/g, ' / ') : '(нет ответа)'));
+      });
+    });
+    return lines.join('\n');
+  }
+  var out = document.getElementById('copyOut'), msg = document.getElementById('copyMsg');
+  function fallback(text) {
+    out.style.display = 'block'; out.value = text;
+    out.focus(); out.select(); try { out.setSelectionRange(0, text.length); } catch (e) {}
+    var ok = false; try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    if (ok) { msg.className = 'ok'; msg.textContent = 'Скопировано ✓ Вставьте текст в сообщение.'; }
+    else { msg.className = ''; msg.textContent = 'Автоматически скопировать не получилось. Текст ниже выделен — скопируйте его вручную (долгое нажатие → «Копировать»).'; }
+  }
+  document.getElementById('copyBtn').addEventListener('click', function () {
+    tick();
+    var text = buildText();
+    out.value = text;
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () {
+        out.style.display = 'block';
+        msg.className = 'ok'; msg.textContent = 'Скопировано ✓ Вставьте текст в сообщение. Ниже — что именно скопировано.';
+      }, function () { fallback(text); });
+    } else { fallback(text); }
+  });
+  document.getElementById('resetBtn').addEventListener('click', function () {
+    if (!confirm('Удалить все ответы этого урока? Время на странице сохранится.')) return;
+    state.answers = {}; save();
+    fields.forEach(function (f) { f.value = ''; });
+  });
+
+  // ---------- озвучка (Web Speech API, если есть) ----------
+  var synth = window.speechSynthesis;
+  if (!synth || typeof SpeechSynthesisUtterance === 'undefined') {
+    var n = document.getElementById('ttsNote'); if (n) n.style.display = 'none';
+    Array.prototype.forEach.call(document.querySelectorAll('.w'), function (w) { w.className = 'es'; });
+    return;
+  }
+  var voice = null;
+  function pickVoice() {
+    var vs = synth.getVoices() || [];
+    voice = vs.filter(function (v) { return /^es[-_]ES/i.test(v.lang); })[0] || vs.filter(function (v) { return /^es/i.test(v.lang); })[0] || null;
+  }
+  pickVoice();
+  if (synth.addEventListener) synth.addEventListener('voiceschanged', pickVoice); else synth.onvoiceschanged = pickVoice;
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target.closest('.w') : null;
+    if (!t) return;
+    e.preventDefault();
+    var u = new SpeechSynthesisUtterance(t.textContent.replace(/[—\/]/g, ', '));
+    u.lang = 'es-ES'; u.rate = 0.8; if (voice) u.voice = voice;
+    synth.cancel(); synth.speak(u);
+  });
+})();
+</script>
+</body>
+</html>
