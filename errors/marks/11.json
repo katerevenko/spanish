@@ -1,0 +1,159 @@
+{
+ "_meta": {
+  "correct": 37,
+  "total": 57
+ },
+ "1.6": {
+  "s": "r",
+  "fix": "están",
+  "note": "с ustedes — 3-е лицо мн. ч., как с «они»: ustedes están; estáis — это vosotros"
+ },
+ "2.1": {
+  "s": "y",
+  "fix": "¿De dónde son tus abuelos? — De Valencia.",
+  "note": "вопрос верный (ser de); «Из Валенсии» — ответ, а не вопрос, без ¿ ?"
+ },
+ "2.2": {
+  "s": "r",
+  "fix": "Chicos, ¿estáis cansados?",
+  "note": "лицо (vosotros) и estar верны, но у estáis нет знака — засчитано ошибкой, как в уроке 10; cansados — через s; нет ¿ ?"
+ },
+ "4.1": {
+  "s": "y",
+  "fix": "Ella tampoco es médica.",
+  "note": "tampoco — верно; médica — со знаком"
+ },
+ "4.2": {
+  "s": "r",
+  "fix": "Mis amigos están en casa, y yo también.",
+  "note": "мн. ч.: mis amigos; «дома» — en casa, без артикля (un casa — ещё и не тот род). y yo también — верно"
+ },
+ "4.3": {
+  "s": "r",
+  "fix": "Nosotras tampoco estamos cansadas.",
+  "note": "tampoco — верно; прилагательное в роде подлежащего: nosotras → cansadas (или nosotros → cansados)"
+ },
+ "4.4": {
+  "s": "r",
+  "fix": "¿Por qué estás triste? — Porque ahora no trabajo.",
+  "note": "por qué / porque — верно; «я не работаю» — один глагол: no trabajo (soy trabajo — «я есть работа»)"
+ },
+ "5.1": {
+  "s": "r",
+  "fix": "bebéis",
+  "note": "-er, vosotros → -éis: знак над e (be-BÉIS), а не над i"
+ },
+ "5.2": {
+  "s": "r",
+  "fix": "venden",
+  "note": "у ellos и ustedes (-an, -en) знака нет: VEN-den"
+ },
+ "5.3": {
+  "s": "r",
+  "fix": "aprendéis",
+  "note": "-er, vosotros → -éis: знак над e, а не над i"
+ },
+ "6.4": {
+  "s": "r",
+  "fix": "estudia",
+  "note": "учится Марит (она): Marit vive en Madrid y estudia conmigo; «мы» — только в (5) и (6)"
+ },
+ "7.1": {
+  "s": "y",
+  "fix": "tar-de",
+  "note": "слоги верны, через пробел вместо дефиса"
+ },
+ "7.2": {
+  "s": "r",
+  "fix": "puer-ta",
+  "note": "r + t между гласными делятся: r — в предыдущий слог, t — в следующий; ue — дифтонг"
+ },
+ "7.3": {
+  "s": "y",
+  "fix": "Al-ber-to",
+  "note": "слоги верны, через пробел вместо дефиса"
+ },
+ "8.4": {
+  "s": "r",
+  "fix": "Ты местная, из России? — Конечно, нет! Я швейцарка.",
+  "note": "suiza — швейцарка (шведка — sueca); de aquí — «отсюда, местная»"
+ },
+ "8.5": {
+  "s": "r",
+  "fix": "Ты не устала от России? — Нет, ещё нет.",
+  "note": "estás — «ты» («Вы» — está usted); в вопросе есть no — «не устала»"
+ },
+ "9.1": {
+  "s": "r",
+  "fix": "Claro que no",
+  "note": "«конечно, нет» — ¡Claro que no!; todavía — «всё ещё»"
+ },
+ "9.6": {
+  "s": "y",
+  "fix": "Pues",
+  "note": "pues — верно; bueno тоже бывает «ну, ладно», но нужно одно слово"
+ },
+ "9.7": {
+  "s": "r",
+  "fix": "poco",
+  "note": "«мало» — poco; un poco — «немного»"
+ },
+ "9.8": {
+  "s": "r",
+  "fix": "entonces",
+  "note": "опечатка в проверяемом слове: en-ton-ces"
+ },
+ "10.4": {
+  "s": "r",
+  "fix": "Escucha música, además lee un libro interesante.",
+  "note": "leer, él → lee (lea — другая форма); «интересную книгу» — un libro interesante, с артиклем; música — со знаком"
+ },
+ "11.1": {
+  "s": "y",
+  "fix": "Pues, sí, para mí es bastante difícil.",
+  "note": "ответ по образцу — верно; difícil пишется через c"
+ },
+ "11.2": {
+  "s": "y",
+  "fix": "Pues, no, para mí es bastante difícil.",
+  "note": "ответ по образцу — верно; difícil: ударение di-FÍ-cil, знак над первой i"
+ },
+ "11.3": {
+  "s": "y",
+  "fix": "Pues, sí, para mí es bastante difícil.",
+  "note": "ответ по образцу — верно; difícil: знак над первой i"
+ },
+ "11.4": {
+  "s": "y",
+  "fix": "Pues, sí, para mí es bastante difícil.",
+  "note": "ответ по образцу — верно; difícil: знак над первой i"
+ },
+ "12.1": {
+  "s": "r",
+  "fix": "Es difícil para mí hablar de eso.",
+  "note": "после es difícil — инфинитив (hablar), а не «я говорю» (hablo); difícil — знак над первой i"
+ },
+ "12.2": {
+  "s": "r",
+  "fix": "¿Es difícil para ti escribir una carta?",
+  "note": "после es difícil — инфинитив: escribir (escribis — не форма); порядок Para ti es difícil… тоже верен"
+ },
+ "12.3": {
+  "s": "r",
+  "fix": "Para mí es triste descansar sola.",
+  "note": "конструкция верна; говорит женщина — sola (было в подсказке)"
+ },
+ "12.4": {
+  "s": "y",
+  "fix": "Para mí no es difícil estudiar.",
+  "note": "конструкция верна; difícil — знак над первой i"
+ },
+ "12.5": {
+  "s": "r",
+  "fix": "Es interesante estudiar idiomas, ¿verdad?",
+  "note": "та же схема: es + прилагательное + инфинитив; «языки» — idiomas; ¿verdad? — с ¿ ?"
+ },
+ "13.1": {
+  "s": "i"
+ }
+}
